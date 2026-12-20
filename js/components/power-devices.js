@@ -11,7 +11,7 @@
  *                   "phases":[ {"pin":"l1","angle":0}, {"pin":"l2","angle":120},
  *                              {"pin":"l3","angle":-120}, {"pin":"n","magnitude":0} ] }
  *   DC: "source": { "type":"dc", "voltage":24, "pins": { "v+": 1, "v-": 0 } }
- * 整流器输入判定： "input": { "pins":["l","n"], "voltage":220, "tolerance":0.15 }
+ * 整流器输入判定： "input": { "type":"ac", "pins":["l","n"], "voltage":220, "tolerance":0.15 }
  *
  * 功率反射（power reflection）：整流器/变压器初级可配 loads 条目 computed:"reflect"，
  *   用上一 tick 次级输出复功率折算初级等效阻抗 Z_in = |V_in|² / conj(S_out)
@@ -176,6 +176,19 @@ export class RectifierInstance extends PowerSupplyBase {
     this.inputOk = false;
   }
 
+  // 导入工程或放置场景会直接写入 params，需与参数面板遵守同一电压范围。
+  onParamsChanged() {
+    const specs = this.definition.params;
+    if (!specs.some(p => p.id === 'inputVoltage')) delete this.params.inputVoltage;
+    const out = specs.find(p => p.id === 'outputVoltage');
+    if (out) {
+      const v = Number(this.params.outputVoltage);
+      this.params.outputVoltage = Number.isFinite(v)
+        ? Math.max(out.min ?? -Infinity, Math.min(out.max ?? Infinity, v))
+        : out.default;
+    }
+  }
+
   /** 输入电压额定值：params.inputVoltage 可调优先，配置 input.voltage 兜底 */
   _inputVoltage() {
     const pv = this.params && this.params.inputVoltage;
@@ -208,7 +221,8 @@ export class RectifierInstance extends PowerSupplyBase {
       const ts = input.pins.map(id => this.terminals.find(t => t.id === id));
       if (ts.every(Boolean)) {
         const u = solve.voltageBetween(ts[0], ts[1]);   // 异岛/悬空 → null
-        if (u !== null) {
+        // voltageBetween 已检查两端参考系。未指定 type 的旧配置仍只检查幅值。
+        if (u !== null && (!input.type || solve.domainOf(ts[0])?.startsWith(input.type))) {
           const vin = this._inputVoltage(), tol = this._inputTolerance();
           inputOk = u >= vin * (1 - tol) && u <= vin * (1 + tol);
         }
@@ -217,7 +231,7 @@ export class RectifierInstance extends PowerSupplyBase {
     this.inputOk = inputOk;
     const working = inputOk && this.params.switch && !this.params.short_circuit;
 
-    if (this.working !== working) {
+    if (this.working !== working || this.params.energized !== working) {
       this.working = working;
       this.params.energized = working;   // 显示键契约：电源统一 energized
       this.refreshDisplay();   // 显示键变化才刷新（其余每 tick 无显示变化）

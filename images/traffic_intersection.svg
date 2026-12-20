@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="396" height="440" viewBox="0 0 396 440">
+  <title>十字路口交通灯，顶部东西向，底部南北向</title>
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#f5f7f8"/>
+      <stop offset=".5" stop-color="#b4c2cd"/>
+      <stop offset="1" stop-color="#e7edf0"/>
+    </linearGradient>
+    <radialGradient id="socket">
+      <stop offset=".42" stop-color="#14202c"/>
+      <stop offset=".52" stop-color="#08131e"/>
+      <stop offset=".56" stop-color="#99a6af"/>
+      <stop offset=".77" stop-color="#f1f5f8"/>
+      <stop offset=".81" stop-color="#5c6a77"/>
+      <stop offset="1" stop-color="#24323e"/>
+    </radialGradient>
+    <g id="pair">
+      <rect x="-61" y="-20" width="122" height="40" rx="6" fill="#fafbfc" stroke="#a8b5bf"/>
+      <path d="M-22 13H22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-43" r="10" fill="url(#socket)"/>
+      <circle cx="43" r="10" fill="url(#socket)"/>
+    </g>
+    <g id="bank">
+      <use xlink:href="#pair" x="68" color="#df3745"/>
+      <use xlink:href="#pair" x="198" color="#f5b516"/>
+      <use xlink:href="#pair" x="328" color="#009967"/>
+    </g>
+    <g id="tree">
+      <circle cx="2" cy="3" r="12" fill="#386550" opacity=".35"/>
+      <circle r="12" fill="#317458"/>
+      <circle cx="-1" cy="-2" r="10" fill="#479a6e"/>
+      <circle cx="-4" cy="-5" r="6" fill="#68b17d"/>
+    </g>
+    <!-- 西北角的人行道、草坪和街树，旋转或镜像到其余三个街角。 -->
+    <g id="corner">
+      <path d="M8 56H146V137Q146 168 115 168H8Z" fill="#dce0da"/>
+      <path d="M8 56H135V134Q135 157 112 157H8Z" fill="#a3c595"/>
+      <path d="M8 56H120V123Q120 142 100 142H8Z" fill="#91b986"/>
+      <path d="M146 56V137Q146 168 115 168H8" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M135 56V134Q135 157 112 157H8" fill="none" stroke="#899d91"/>
+      <path d="M135 92H145M135 121H145M128 151l7 9M90 157v10M60 157v10M30 157v10" stroke="#b3beb9"/>
+      <use xlink:href="#tree" x="39" y="119"/>
+      <use xlink:href="#tree" transform="translate(66 127) scale(.72)"/>
+      <use xlink:href="#tree" transform="translate(106 84) scale(1.13)"/>
+      <use xlink:href="#tree" transform="translate(111 114) scale(.78)"/>
+    </g>
+    <g id="crossing" fill="none" stroke="#f5f5ec">
+      <path d="M-45 0H45" stroke-width="16" stroke-dasharray="6 4"/>
+      <path d="M-47 -16H-4" stroke-width="3"/>
+    </g>
+    <path id="arrow" d="M-2.5 10V0H-7L0 -11L7 0H2.5V10Z" fill="#e4eaed"/>
+    <!-- 暗灯保留镜片底色。通电后由对应的独立图层覆盖两个同色镜片。 -->
+    <g id="head">
+      <rect x="-44" y="-16" width="88" height="32" rx="9" fill="#111923" stroke="#d3dae1" stroke-width="1.5"/>
+      <rect x="-41" y="-13" width="82" height="26" rx="7" fill="#293540"/>
+      <g stroke="#080f16" stroke-width="2.5">
+        <circle cx="-28" r="11" fill="#712e37"/>
+        <circle r="11" fill="#725722"/>
+        <circle cx="28" r="11" fill="#155446"/>
+      </g>
+      <path d="M-34 -4q6 -7 12 0M-6 -4q6 -7 12 0M22 -4q6 -7 12 0" stroke="#fff" opacity=".2" fill="none" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="394" height="438" rx="10" fill="url(#rim)" stroke="#697b8a" stroke-width="2"/>
+  <g font-family="Microsoft YaHei, sans-serif" text-anchor="middle" font-weight="bold" font-size="15" fill="#203245">
+    <use xlink:href="#bank" y="27"/>
+    <text x="68" y="31">东西红</text><text x="198" y="31">东西黄</text><text x="328" y="31">东西绿</text>
+    <use xlink:href="#bank" y="413"/>
+    <text x="68" y="417">南北红</text><text x="198" y="417">南北黄</text><text x="328" y="417">南北绿</text>
+  </g>
+  <rect x="8" y="56" width="380" height="328" fill="#495661"/>
+  <use xlink:href="#corner"/>
+  <use xlink:href="#corner" transform="translate(396 0) scale(-1 1)"/>
+  <use xlink:href="#corner" transform="translate(0 440) scale(1 -1)"/>
+  <use xlink:href="#corner" transform="translate(396 440) scale(-1 -1)"/>
+  <path d="M196 116V134M200 116V134M196 306V324M200 306V324M69 218H101M69 222H101M295 218H327M295 222H327" stroke="#f8cc59" stroke-width="2"/>
+  <use xlink:href="#crossing" transform="translate(198 148)"/>
+  <use xlink:href="#crossing" transform="translate(198 292) rotate(180)"/>
+  <use xlink:href="#crossing" transform="translate(115 220) rotate(-90)"/>
+  <use xlink:href="#crossing" transform="translate(281 220) rotate(90)"/>
+  <use xlink:href="#arrow" transform="translate(84 246) rotate(90)"/>
+  <use xlink:href="#arrow" transform="translate(84 194) rotate(-90)"/>
+  <use xlink:href="#arrow" transform="translate(312 246) rotate(90)"/>
+  <use xlink:href="#arrow" transform="translate(312 194) rotate(-90)"/>
+  <path d="M172 164Q172 194 142 194M224 164Q224 194 254 194M172 276Q172 246 142 246M224 276Q224 246 254 246" fill="none" stroke="#b4c0c6" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <!-- 面向路口对面的灯，驾驶员左侧为红灯，右侧为绿灯。 -->
+  <use xlink:href="#head" transform="translate(198 101)"/>
+  <use xlink:href="#head" transform="translate(198 339) scale(-1 1)"/>
+  <use xlink:href="#head" transform="translate(53 220) rotate(-90)"/>
+  <use xlink:href="#head" transform="translate(343 220) rotate(90)"/>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="white">
+    <text x="198" y="78">北</text><text x="198" y="377">南</text>
+    <text x="22" y="226">西</text><text x="374" y="226">东</text>
+  </g>
+  <rect x="7" y="55" width="382" height="330" rx="2" stroke="#5a6873" stroke-width="2" fill="none"/>
+</svg>

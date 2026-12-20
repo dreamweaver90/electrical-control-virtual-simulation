@@ -1,0 +1,145 @@
+{
+  "class": "IndicatorInstance",
+  "category": "家用照明与插座",
+  "id": "ballast_tube",
+  "name": "荧光灯",
+  "description": "18 W 灯管，默认交流 220 V。顶部 L、N 两个供电端子，镇流器与灯管间四根线均为内部固定连接。",
+  "size": {
+    "width": 276,
+    "height": 260
+  },
+  "terminalHitRadius": 12,
+  "image": [
+    {
+      "id": "default",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='276' height='260' viewBox='0 0 276 260'><image href='images/household_ballast.png' x='91' y='25' width='94' height='175' preserveAspectRatio='none'/><image href='images/household.svg#ballast' width='276' height='260'/></svg>"
+    },
+    {
+      "id": "light",
+      "bind": "lit",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='276' height='260' viewBox='0 0 276 260'><image href='images/household.svg#tube-on' width='276' height='260'/></svg>"
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "l": { "x": 117, "y": 13, "dir": "up", "tip": "镇流器 L" },
+        "n": { "x": 159, "y": 13, "dir": "up", "tip": "镇流器 N" },
+        "a1": { "x": 115, "y": 174, "isHidden": true, "connectLimit": 0 },
+        "a2": { "x": 130, "y": 174, "isHidden": true, "connectLimit": 0 },
+        "b1": { "x": 146, "y": 174, "isHidden": true, "connectLimit": 0 },
+        "b2": { "x": 161, "y": 174, "isHidden": true, "connectLimit": 0 },
+        "left1": { "x": 20, "y": 242, "isHidden": true, "connectLimit": 0 },
+        "left2": { "x": 20, "y": 231, "isHidden": true, "connectLimit": 0 },
+        "right1": { "x": 256, "y": 242, "isHidden": true, "connectLimit": 0 },
+        "right2": { "x": 256, "y": 231, "isHidden": true, "connectLimit": 0 }
+      },
+      "permanent": {
+        "supply": {
+          "pairs": [
+            ["l", "a1"],
+            ["n", "b1"]
+          ]
+        },
+        "leads": {
+          "pairs": [
+            ["a1", "left1"],
+            ["a2", "left2"],
+            ["b1", "right1"],
+            ["b2", "right2"]
+          ]
+        },
+        "ends": {
+          "pairs": [
+            ["left1", "left2"],
+            ["right1", "right2"]
+          ]
+        }
+      },
+      "loads": {
+        "tube": {
+          "pins": ["left1", "right1"],
+          "state": "lit",
+          "fault": {
+            "level": 1,
+            "types": ["open"]
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    "家用",
+    "日光灯",
+    "荧光灯",
+    "灯管",
+    "镇流器",
+    "18W"
+  ],
+  "params": [
+    {
+      "id": "lampType",
+      "label": "电源类型",
+      "type": "select",
+      "options": [
+        {
+          "value": "ac",
+          "label": "交流"
+        },
+        {
+          "value": "dc",
+          "label": "直流"
+        }
+      ],
+      "default": "ac",
+      "adjustable": true
+    },
+    {
+      "id": "lampVoltage",
+      "label": "额定电压",
+      "type": "number",
+      "unit": "V",
+      "min": 1,
+      "max": 690,
+      "step": 1,
+      "default": 220,
+      "adjustable": true
+    },
+    {
+      "id": "ratedPower",
+      "label": "220 V 下额定功率",
+      "type": "number",
+      "unit": "W",
+      "default": 18,
+      "decimals": 0,
+      "readonly": true
+    },
+    {
+      "id": "impedance",
+      "label": "等效电阻",
+      "type": "number",
+      "default": 2688.888889,
+      "unit": "Ω",
+      "readonly": true,
+      "decimals": 2
+    },
+    {
+      "id": "lit",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "name",
+      "label": "名称",
+      "type": "text",
+      "default": "",
+      "adjustable": true,
+      "display": {
+        "x": 138,
+        "y": 148,
+        "fontSize": 13,
+        "class": "yellow-plate"
+      }
+    }
+  ]
+}

@@ -6,13 +6,12 @@
  *     format: "project", version: 2,
  *     layout: "duct" | "free",                  // 导出时的布局模式（导入优先按它）
  *     components: [{ id, row, left, x, y,      // 双位置都记录：当前模式为精确值，
- *                    params, label }],           //   另一模式为估算值（fallback 自动修正）
- *     wires:      [{ from:[组件索引,端子id], to:[...], color, media, label? }]
+ *                    params }],           //   另一模式为估算值（fallback 自动修正）
+ *     wires:      [{ from:[组件索引,端子id], to:[...], color, media, label?, mode?, waypoints?, widthAtDraw? }]
  *   }
  * 规则：
- *   - 导线一律按 auto 恢复（丢弃 manual 轨迹，重铺后随端子位置推导，跨机器宽度差异天然兼容）；
- *   - media 字段为气路预留（当前仅 electrical）；
- *   - 快照含全量 params/label，导入时逐项恢复；
+ *   - 手动导线记录中间拐点和绘制宽度，旧工程及自动导线按端子位置布线；
+ *   - 仅内存历史包含 uid，工程文件中的引用仍使用组件索引；
  *   - bind 参数持久化值 = "@组件数组索引"（运行期 instanceId 是会话内计数器，跨会话无意义）：
  *     导出时自动改写，导入时由 App.applyLayout 统一解析回新 instanceId（resolveParamsForImport）。
  */
@@ -82,7 +81,7 @@ export function resolveParamsForImport(comp, index, placed) {
  * 收集当前配电盘快照（布局定义对象）。
  * @returns {{format,version,layout,components,wires}|null} 空盘返回 null
  */
-export function collectSnapshot() {
+export function collectSnapshot({ history = false } = {}) {
   const panel = G.panel, wm = G.wiring;
   if (!panel || !wm || panel.instances.size === 0) return null;
 
@@ -94,6 +93,7 @@ export function collectSnapshot() {
   // ② 生成组件条目
   for (const inst of panel.instances.values()) {
     const c = { id: inst.definition.id };
+    if (history) c.uid = inst.instanceId;
     // 双位置：当前模式的精确值 + 另一模式的估算值（切换布局时由 fallback 修正）
     if (panel.useDuct) {
       c.row = inst.rowIndex; c.left = inst.left;
@@ -117,6 +117,11 @@ export function collectSnapshot() {
       media: w.media || 'electrical',
     };
     if (w.label) { item.label = w.label; if (w.labelSide && w.labelSide !== 'both') item.labelSide = w.labelSide; }   // 线标 + 显示位置（非 both 才记录）
+    if (w.mode === 'manual') {
+      item.mode = 'manual';
+      item.waypoints = w.path.slice(1, -1).map(({ x, y }) => ({ x, y }));
+      item.widthAtDraw = w.widthAtDraw;
+    }
     wires.push(item);
   }
 
@@ -158,6 +163,6 @@ export function importProject(jsonText) {
     name: '工程',
     layout: data.layout || null,
     components: data.components,
-    wires: data.wires || [],
+    wires: data.wires ?? [],
   });
 }

@@ -4,7 +4,7 @@
  * 管理所有导线、端子选中状态机、三种接线模式、导线悬停与删除。
  */
 
-import { Wire, wireCornerRadius } from './wire.js';
+import { Wire, catenaryPath, wireCurve, sampleWirePath, wireCornerRadius } from './wire.js';
 import { G } from './globals.js';
 import { isTerminalLive, invalidateGraphCache } from './graph.js';
 import { isTerminalPressurized } from './pneumatic.js';
@@ -18,7 +18,7 @@ export class WiringManager {
     /** 当前选中的端子（等待连接另一端），null 表示空闲 */
     this.selectedTerminal = null;
 
-    /** 接线模式: "manual" | "auto" */
+    /** 两种布局共用敷设开关，仅影响新接的电气导线。 */
     this.connectMode = 'auto';
 
     /** 当前选中的导线颜色（默认 = 主配置 wiring.electrical.defaultColor） */
@@ -44,8 +44,15 @@ export class WiringManager {
     this._cursor      = null;
   }
 
-  /** 切换接线模式 */
-  setMode(m) { this.connectMode = m; this.cancelSelection(); }
+  setMode(m) {
+    this.connectMode = m;
+    this.cancelSelection();
+  }
+
+  /** 两种布局中的气管均直接连接两端，不参与手动布线。 */
+  _wireMode(media, mode = this.connectMode) {
+    return media === 'pneumatic' ? 'auto' : mode;
+  }
 
   /** 设置导线颜色 */
   setColor(c) { this.currentColor = c; }
@@ -53,10 +60,6 @@ export class WiringManager {
   /** 设置气管颜色（气路独立选色） */
   setPneuColor(c) { this.currentPneuColor = c; }
 
-  /** 当前是否为自动有槽模式 */
-  get isDuctMode() {
-    return this.connectMode === 'auto' && G.panel && G.panel.useDuct;
-  }
 
   /** 是否处于「手动敷设 · 拐点布线」中（已选中起点端子，正在逐个落拐点） */
   get isManualPlacing() {
@@ -81,23 +84,30 @@ export class WiringManager {
     }
 
     // 带电/带压检测
-    if (this._isLive(term)) {
+    const start = this.selectedTerminal;
+    // 两次点击之间可能删掉起点、合闸或打开气源。
+    if (start && G.panel.instances.get(start.parentInst.instanceId) !== start.parentInst) {
+      this.cancelSelection();
+      return;
+    }
+    if (this._isLive(term) || (start && start.type === term.type && this._isLive(start))) {
       this._toast(term.type === 'pneumatic' ? '⚠ 禁止带压接线！请先关闭气源' : '⚠ 禁止带电接线！');
       this.cancelSelection(); return;
     }
 
     // 已有选中的端子 → 尝试连接
-    if (this.selectedTerminal) {
-      if (this.selectedTerminal === term) { this.cancelSelection(); return; }
+    if (start) {
+      if (start === term) { this.cancelSelection(); return; }
 
       // 校验
-      if (this.selectedTerminal.type !== term.type) {
+      if (start.type !== term.type) {
         this._toast('⚠ 电路和气动端子不能混接'); this.cancelSelection(); return;
       }
-      if (!this.selectedTerminal.canConnect() || !term.canConnect()) {
-        this._toast('⚠ 端子已接满(最多' + term.connectLimit + '根)'); this.cancelSelection(); return;
+      if (!start.canConnect() || !term.canConnect()) {
+        const full = start.canConnect() ? term : start;
+        this._toast('⚠ 端子已接满(最多' + full.connectLimit + '根)'); this.cancelSelection(); return;
       }
-      for (const w of this.selectedTerminal.connections) {
+      for (const w of start.connections) {
         if (w.t1 === term || w.t2 === term) {
           this._toast('⚠ 已存在连接'); this.cancelSelection(); return;
         }
@@ -106,25 +116,20 @@ export class WiringManager {
       // ★ 撤回快照：创建前记（快照 = 接线前状态；校验已全部通过，失败不会留下无效快照）
       if (G.app && G.app._pushUndo && !G.app._restoring) G.app._pushUndo();
 
-      this._createWire(this.selectedTerminal, term);
+      this._createWire(start, term);
       return;
     }
 
     // 空闲 → 选中端子
     this.selectedTerminal = term;
     term.dotEl && term.dotEl.classList.add('selected');
-    this._setStatus(this.connectMode === 'manual' && term.type !== 'pneumatic'
+    const manual = this._wireMode(term.type) === 'manual';
+    this._setStatus(manual
       ? '已选中 ' + termId + '，点击下一个拐点（左键落点），或直接点第二个端子完成'
       : '已选中 ' + termId + '，请点击另一个端子');
 
-    if (this.connectMode === 'manual') {
-      // 气管恒悬链线：手动拐点布线仅电路导线使用
-      if (term.type === 'pneumatic') this._startCatenaryPreview(term);
-      else this._startWaypointTrace(term);
-    } else if (this.connectMode === 'auto' && (!G.panel.useDuct || term.type === 'pneumatic')) {
-      // 气路无论有/无线槽都用悬链线预览
-      this._startCatenaryPreview(term);
-    }
+    if (manual) this._startWaypointTrace(term);
+    else if (!G.panel.useDuct || term.type === 'pneumatic') this._startCatenaryPreview(term);
   }
 
   /** 取消当前选中 */
@@ -163,15 +168,14 @@ export class WiringManager {
    * ② 路径：电路按当前模式（线槽路由/悬链线/手动拐点折线）；气路无论有/无线槽恒悬链线；
    * ③ 双向绑定端子 connections（容量/重复校验在 onTerminalClick 完成）；
    * ④ 记录 widthAtDraw（窗口缩放时 manual 拐点重映射的基准宽度）→ 重绘 + 状态提示。
-   * @param {Object} [opts] {media, color}（导入场景时覆盖当前选色/介质）
+   * @param {Object} [opts] {color, mode, waypoints, widthAtDraw, batch} 批量恢复后由调用方统一重绘
    */
   _createWire(t1, t2, opts = {}) {
-    const media = opts.media || t1.type;
+    const media = t1.type;
     const wcfg  = (G.config.wiring && G.config.wiring[media]) || G.config.wiring.electrical;
     const color = opts.color || (media === 'pneumatic' ? this.currentPneuColor : this.currentColor);
-    // 气管恒悬链线：不进线槽、不用手动轨迹（mode 强制 auto，路径由端子位置推导）
-    const mode  = media === 'pneumatic' ? 'auto' : this.connectMode;
-    const isDuct = this.isDuctMode && media !== 'pneumatic';
+    const mode = this._wireMode(media, opts.mode);
+    const isDuct = mode === 'auto' && G.panel.useDuct && media !== 'pneumatic';
     const wire = new Wire(t1, t2, color, wcfg.thickness || 2, mode, media);
     wire.widthAtDraw = G.panel ? G.panel._pw : 0;   // 绘制基准宽度（窗口缩放时 manual 拐点重映射用）
 
@@ -180,7 +184,15 @@ export class WiringManager {
       wire.offset2 = t2.claimOffset();
     }
 
-    wire.path = this._computePath(t1, t2, isDuct, wire);
+    if (mode === 'manual') {
+      // 工程和场景只使用自身的拐点。自由布局的拐点始终使用绝对坐标。
+      const mids = opts.waypoints ?? (opts.batch ? [] : this._waypoints.slice(1));
+      const k = G.panel.useDuct && opts.widthAtDraw > 0 ? wire.widthAtDraw / opts.widthAtDraw : 1;
+      const points = mids.map(({ x, y }) => ({ x: x * k, y }));
+      wire.path = [t1.panelPos(), ...points, t2.panelPos()];
+    } else {
+      wire.path = isDuct ? this._ductRoute(t1, t2, wire) : catenaryPath(t1.panelPos(), t2.panelPos());
+    }
 
     // 绑定
     t1.connections.push(wire);
@@ -197,37 +209,13 @@ export class WiringManager {
       t2.parentInst._updateWiredState();
     }
 
+    if (opts.batch) return wire;
     this.cancelSelection();
-    G.panel._redrawWires();
     this._setStatus('已连接: ' + t1.id + ' → ' + t2.id);
     return wire;
   }
 
-  /** 按当前模式计算路径：气管恒悬链线（不走线槽/不用手动轨迹）；电路=手动拐点折线/线槽路由/悬链线 */
-  _computePath(t1, t2, isDuct, wire) {
-    if (wire.media === 'pneumatic') return this._catenaryPath(t1.panelPos(), t2.panelPos());
-    if (this.connectMode === 'manual') {
-      // 拐点折线：起点端子实时坐标 + 用户落下的拐点 + 终点端子实时坐标
-      // （_waypoints[0] 只是选端子当时的位置，这里用 t1.panelPos() 取实时值）
-      const mids = this._waypoints.slice(1).map(p => ({ x: p.x, y: p.y }));   // 拷贝：导线路径不引用拐点对象
-      return this._cleanPath([t1.panelPos(), ...mids, t2.panelPos()]);
-    }
-    if (!isDuct) return this._catenaryPath(t1.panelPos(), t2.panelPos());
-    return this._ductRoute(t1, t2, wire);
-  }
-
   /* ---- 路径算法 ---- */
-
-  _catenaryPath(p1, p2) {
-    const dx = p2.x - p1.x, dy = p2.y - p1.y;
-    const dist = Math.hypot(dx, dy), sag = dist * 0.35 * 0.7;
-    return [
-      { x: p1.x, y: p1.y },
-      { x: p1.x + dx * 0.3, y: p1.y + sag * 0.7 },
-      { x: p1.x + dx * 0.7, y: p2.y + sag * 0.7 },
-      { x: p2.x, y: p2.y },
-    ];
-  }
 
   _ductRoute(t1, t2, wire) {
     const P = G.panel;
@@ -350,11 +338,10 @@ export class WiringManager {
   /* ---- 手动敷设：拐点式布线 / 悬链线预览 ---- */
 
   /**
-   * 手动敷设（电路导线）的拐点布线状态机：
+   * 手动敷设的拐点布线状态机：
    *   选中起点端子 → _waypoints = [端子坐标]；移动鼠标实时预览「已落拐点 + 光标」橡皮筋；
    *   面板空白处左键 = 落一个拐点（onPanelClick）；右键 / Backspace = 撤销上一个拐点（undoWaypoint）；
-   *   左键点第二个端子 = onTerminalClick 走校验 → _createWire 用 _computePath 收尾。
-   * 预览路径已按 wiring.electrical.cornerRadius 圆角化（画布上直接折线连，即所见即所得）。
+   *   左键点第二个端子 = onTerminalClick 走校验 → _createWire 收尾。
    */
   _startWaypointTrace(term) {
     this._stopMouseTrack();
@@ -374,16 +361,13 @@ export class WiringManager {
     document.addEventListener('mousemove', onMove);
   }
 
-  /** 预览原始折线：已落拐点 + 当前光标（无光标时只有起点，画不出预览也无所谓） */
-  _previewCorners() {
-    const pts = this._waypoints.slice();
-    if (this._cursor) pts.push({ x: this._cursor.x, y: this._cursor.y });
-    return pts;
-  }
-
-  /** 重算预览路径（圆角化后存 tempPath；渲染层按普通折线绘制） */
+  /** 手动预览和成线使用相同的圆角折线。 */
   _updateWaypointPreview() {
-    this.tempPath = roundCorners(this._previewCorners(), wireCornerRadius());
+    const pts = this._waypoints.slice();
+    pts[0] = this.selectedTerminal.panelPos();
+    const last = pts[pts.length - 1];
+    if (this._cursor && (this._cursor.x !== last.x || this._cursor.y !== last.y)) pts.push(this._cursor);
+    this.tempPath = roundCorners(pts, wireCornerRadius());
   }
 
   /**
@@ -422,13 +406,8 @@ export class WiringManager {
   _startCatenaryPreview(term) {
     this._stopMouseTrack();
     const onMove = e => {
-      const pr = G.panel.panelEl.getBoundingClientRect();
-      const z = G.panel.zoom || 1;   // 缩放适配
       this._previewMode = 'catenary';
-      this.tempPath = this._catenaryPath(term.panelPos(), {
-        x: (e.clientX - pr.left) / z + G.panel.panelEl.scrollLeft / z,
-        y: (e.clientY - pr.top)  / z + G.panel.panelEl.scrollTop  / z,
-      });
+      this.tempPath = catenaryPath(term.panelPos(), G.panel.clientToPanel(e.clientX, e.clientY));
       G.panel._redrawWiresSoon();   // mousemove 高频路径：rAF 合帧，每帧最多重画一次
     };
     this._mouseH = onMove;
@@ -463,6 +442,7 @@ export class WiringManager {
   clearAllWires() {
     for (const w of this.wires.values()) this._detachWire(w);
     this.wires.clear();
+    this.hoveredWireId = null;
     invalidateGraphCache();   // 结构变化 → 连通图缓存失效
     this.cancelSelection();
     G.panel._redrawWires();
@@ -483,17 +463,6 @@ export class WiringManager {
 
   /* ---- 导线悬停 ---- */
 
-  /** 三次贝塞尔采样点（与 _dw 渲染的 bezierCurveTo 一致，悬链线 4 点路径用） */
-  _bezierSample(path, t) {
-    const p0 = path[0], p1 = path[1], p2 = path[2], p3 = path[3];
-    const mt = 1 - t;
-    const a = mt * mt * mt, b = 3 * mt * mt * t, c = 3 * mt * t * t, d = t * t * t;
-    return {
-      x: a * p0.x + b * p1.x + c * p2.x + d * p3.x,
-      y: a * p0.y + b * p1.y + c * p2.y + d * p3.y,
-    };
-  }
-
   /** 检测鼠标位置是否在某导线上，返回 wireId 或 null（命中阈值按线宽自适应：粗气管更容易点中） */
   checkWireHover(clientX, clientY) {
     if (G.panel && G.panel.hideWires) return null;   // 连接线隐藏：悬停/右键/双击/排故点击全部失效（看不到线不可交互）
@@ -503,9 +472,10 @@ export class WiringManager {
     for (const w of this.wires.values()) {
       if (!w.path || w.path.length < 2) continue;
       const threshold = Math.max(6, ((w.thickness || 5) / 2) + 4);
-      // 粗筛：光标远离包围盒直接跳过（圆角弧恒落在折线包围盒内）→ 避免对每根线都做圆角化
+      // 自动悬链线的路径已包含两个控制点，可直接计算包围盒。
+      const curve = wireCurve(w, G.panel.useDuct);
       let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      for (const p of w.path) {
+      for (const p of curve || w.path) {
         if (p.x < minX) minX = p.x;
         if (p.x > maxX) maxX = p.x;
         if (p.y < minY) minY = p.y;
@@ -513,22 +483,12 @@ export class WiringManager {
       }
       if (px < minX - threshold || px > maxX + threshold ||
           py < minY - threshold || py > maxY + threshold) continue;
+      const pts = sampleWirePath(w, G.panel.useDuct, curve);
       let hit = false;
-      if (G.panel.isCatenaryWire(w)) {
-        // 悬链线：渲染为三次贝塞尔曲线，折线段检测会与曲线偏差（误判/漏判）
-        // → 按曲线 16 段采样逐段检测（与渲染同一条曲线，误差 < 1px）
-        const STEP = 16;
-        let prev = this._bezierSample(w.path, 0);
-        for (let i = 1; i <= STEP; i++) {
-          const cur = this._bezierSample(w.path, i / STEP);
-          if (pointToSegment(px, py, prev.x, prev.y, cur.x, cur.y) < threshold) { hit = true; break; }
-          prev = cur;
-        }
-      } else {
-        // 手动导线渲染时拐点已圆角化 → 命中检测必须按同一条圆角曲线（尖角折线在圆角处会偏几像素）
-        const pts = w.mode === 'manual' ? roundCorners(w.path, wireCornerRadius()) : w.path;
-        for (let i = 1; i < pts.length; i++) {
-          if (pointToSegment(px, py, pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y) < threshold) { hit = true; break; }
+      for (let i = 1; i < pts.length; i++) {
+        if (pointToSegment(px, py, pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y) < threshold) {
+          hit = true;
+          break;
         }
       }
       if (hit) { found = w.id; break; }

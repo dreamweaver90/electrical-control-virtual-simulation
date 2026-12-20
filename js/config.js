@@ -35,9 +35,13 @@ export class ConfigLoader {
   }
 
   static async _loadOne(url) {
-    const resp = await fetch(url);
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    return await resp.json();
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      return await resp.json();
+    } catch (error) {
+      throw new Error(url + ' 加载失败（' + error.message + '）');
+    }
   }
 }
 

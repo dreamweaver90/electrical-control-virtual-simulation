@@ -3,7 +3,7 @@
   "category": "开关",
   "id": "schneider_breaker1_3p",
   "name": "断路器",
-  "description": "施耐德3极断路器",
+  "description": "施耐德3极断路器，支持短路跳闸和定时过载保护。右键可调整额定电流和过载延时。",
   "tags": [
     "断路器",
     "施耐德",
@@ -19,14 +19,14 @@
       "id": "断开",
       "x": 0,
       "y": 0,
-      "string": "<div><img src='images/施耐德断路器1.png' width='164' height='300'></div>",
+      "string": "<img src='images/schneider_breaker1_3p.svg#off' width='164' height='300' alt='三极断路器分闸'>",
       "bind": "!switch"
     },
     {
       "id": "闭合",
       "x": 0,
       "y": 0,
-      "string": "<div><img src='images/施耐德断路器1_闭合.png' width='164' height='300'></div>",
+      "string": "<img src='images/schneider_breaker1_3p.svg#on' width='164' height='300' alt='三极断路器合闸'>",
       "bind": "switch"
     }
   ],
@@ -36,10 +36,10 @@
       "event": "click",
       "action": "toggle",
       "state": "switch",
-      "tips": "点击合闸或分闸",
+      "tips": "点击手柄合闸或分闸",
       "x": 116,
-      "y": 105,
-      "r": 20
+      "y": 106,
+      "r": 39
     }
   ],
   "terminals": {
@@ -123,10 +123,6 @@
   },
   "params": [
     {
-      "id": "switch",
-      "default": false
-    },
-    {
       "id": "name",
       "label": "名称",
       "type": "text",
@@ -138,6 +134,36 @@
         "fontSize": 16,
         "class": "yellow-plate"
       }
+    },
+    {
+      "id": "switch",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "overloaded",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "ratedCurrent",
+      "label": "额定电流",
+      "type": "number",
+      "unit": "A",
+      "min": 0.1,
+      "step": 0.1,
+      "default": 6.3,
+      "adjustable": true
+    },
+    {
+      "id": "overloadDelay",
+      "label": "过载延时",
+      "type": "number",
+      "unit": "s",
+      "min": 0.05,
+      "step": 0.05,
+      "default": 1,
+      "adjustable": true
     }
   ]
 }

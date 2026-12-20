@@ -3,11 +3,11 @@
  * 笔尖坐标来自配置 tipX/tipY，用于端子定位。
  */
 import { G } from './globals.js';
-import { buildGraph, isTerminalLive, pairKeyOf } from './graph.js';
+import { isTerminalLive } from './graph.js';
+import { equivalentResistance } from './solver.js';
 
 export class Multimeter {
-  constructor(faultManager, imgs) {
-    this.fm = faultManager;
+  constructor(imgs) {
     this.active = true;
     this.mode = 'resistance';
     this._imgs = imgs;
@@ -162,28 +162,21 @@ export class Multimeter {
 
   /* ---- 刷新 ---- */
   _refresh() {
-	if (!this.active) return;
-	
-	if(this.mode === 'resistance'){
-		let rawR = null;   // 导通测试蜂鸣：电阻 < 10Ω 响
-		if(this._isLive(this.red.term) || this._isLive(this.black.term)){
-			this._lastResult = '带电';
-		}else if((!this.red.term) || (!this.black.term)){
-			this._lastResult = 'OL';
-		}else{
-			rawR = this._resist(this.red.term, this.black.term, true);
-			this._lastResult = (rawR === Infinity) ? 'OL' : (rawR < 0.1 ? '0.0 Ω' : rawR.toFixed(1) + ' Ω');
-		}
-		if (rawR !== null && rawR < 10) this._startBeep();
-		else this._stopBeep();
-	}else{
-		if(!this.red.term || !this.black.term){
-			this._lastResult = '0.0V';
-		}else{
-			this._lastResult = this._measure(this.red.term, this.black.term);
-		}
-	}
-	
+    if (!this.active) return;
+    const red = this.red.term, black = this.black.term;
+    if (this.mode === 'resistance') {
+      let resistance = Infinity;
+      if (this._isLive(red) || this._isLive(black)) {
+        this._lastResult = '带电';
+      } else {
+        resistance = equivalentResistance(red, black);
+        this._lastResult = this._formatResistance(resistance);
+      }
+      if (resistance < 10) this._startBeep();
+      else this._stopBeep();
+    } else {
+      this._lastResult = red && black ? this._measure(red, black) : '0.0V';
+    }
     const el = document.getElementById('meterDisplay');
     if (el) el.textContent = this._lastResult;
   }
@@ -193,203 +186,16 @@ export class Multimeter {
     return !!term && isTerminalLive(term);
   }
 
+  _formatResistance(r) {
+    if (!Number.isFinite(r)) return 'OL';
+    return (r < 0.1 ? '0.0' : r.toFixed(1)) + ' Ω';
+  }
+
   _measure(t1, t2) {
     if (this.mode === 'ac_voltage') return this._volt(t1, t2, 'ac');
     if (this.mode === 'dc_voltage') return this._volt(t1, t2, 'dc');
     return '---';
   }
-
-_resist(t1, t2, raw = false) {
-  // ========== 常量配置 ==========
-  const MAX_ITER = 20;          // 最大化简迭代轮次，防止环路死循环
-  const SHORT_THRESHOLD = 0.1;  // 小于该值统一显示0.0 Ω
-  const EPS = 1e-9;             // 浮点精度容错
-
-  // ========== 工具函数：端子唯一标识 ==========
-  // 单端键；双端无向边键统一复用 graph.js 的 pairKeyOf（与求解器/图构建同源）
-  const getTermKey = (term) => `${term.parentInst.instanceId}|${term.id}`;
-
-  // ========== 阶段1：压缩0电阻通路（导线+触点+恒连，含故障注入） ==========
-  const uf = buildGraph();
-  const nodeStart = uf.find(t1);
-  const nodeEnd = uf.find(t2);
-  // 两点等电位，纯短路无负载
-  if (nodeStart === nodeEnd) return raw ? 0 : '0.0 Ω';
-
-  // ========== 阶段2：提取全部有效电阻边 ==========
-  // 统一复用 numericBranches()（与数值求解同一支路来源）：
-  //   loads 支路 zdc = params.dcResistance（电机/线圈/指示灯）或 z.re；computed（电机）已算好；
-  //   sensors 支路 z.re = resistance；闭合 contacts 支路 z.re = 触头电阻；
-  //   open 故障（对级）已由 numericBranches 跳过；contacts 对级 open（exclude）在此排除。
-  // 欧姆档一律用直流电阻（zdc 优先，缺省 z.re）。
-  let resistorEdges = [];
-  const isExPair = (inst, a, b) => {
-    const mod = this.fm ? this.fm.getFaultModifications(inst) : { exclude: [] };
-    return mod.exclude.some(p => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a));
-  };
-  for (const inst of G.panel.instances.values()) {
-    for (const b of inst.numericBranches()) {
-      if (!b || !b.a || !b.b) continue;
-      const n1 = uf.find(b.a), n2 = uf.find(b.b);
-      if (n1 === n2) continue;
-      if (b.key && b.key.startsWith('contact:') && isExPair(inst, b.a, b.b)) continue;
-      const r = b.zdc ? b.zdc.re : b.z.re;
-      if (!r || r <= 0) continue;
-      resistorEdges.push({ n1, n2, r });
-    }
-  }
-  // 无任何负载电阻，开路
-  if (resistorEdges.length === 0) return raw ? Infinity : 'OL';
-
-  // ========== 阶段3：循环迭代化简（并联 → 串联） ==========
-  let changed;
-  let iterCount = MAX_ITER;
-  do {
-    changed = false;
-    iterCount--;
-    if (iterCount <= 0) break;
-
-    // 3.1 并联合并：同一节点对多条电阻合并
-    const parallelGroupMap = new Map();
-    for (const edge of resistorEdges) {
-      const key = pairKeyOf(edge.n1, edge.n2);
-      if (!parallelGroupMap.has(key)) parallelGroupMap.set(key, []);
-      parallelGroupMap.get(key).push(edge);
-    }
-
-    const afterParallel = [];
-    for (const group of parallelGroupMap.values()) {
-      if (group.length === 1) {
-        afterParallel.push(group[0]);
-        continue;
-      }
-      // 多电阻并联，电导求和
-      let totalG = 0;
-      for (const e of group) totalG += 1 / e.r;
-      const eqR = 1 / totalG;
-      afterParallel.push({ n1: group[0].n1, n2: group[0].n2, r: eqR });
-      changed = true;
-    }
-    resistorEdges = afterParallel;
-
-       // 3.2 串联合并：处理二度中间节点（彻底修复多级串联互斥全部跳过BUG）
-    // 构建邻接表
-	//每个节点都是一个键，对象是数组，元素是对端电阻节点
-    const adjTable = new Map();
-    for (const e of resistorEdges) {
-      if (!adjTable.has(e.n1)) adjTable.set(e.n1, []);
-      if (!adjTable.has(e.n2)) adjTable.set(e.n2, []);
-      adjTable.get(e.n1).push({ other: e.n2, r: e.r });
-      adjTable.get(e.n2).push({ other: e.n1, r: e.r });
-    }
-
-    const mergedMidNodes = new Set();
-    const newSeriesEdges = [];
-    // 第一步：收集所有符合二度条件的候选中间节点
-    const candidateMergeNodes = [];
-	/*元素是{
-          node,中间节点
-          uniqueOthers,map，对象数量必为2，键是两头节点唯一id,值为 { node: item.other 两头节点对象, sumR: 0}
-          key: getTermKey(node) 中间节点id
-        }
-	*/
-    for (const [node, neighborList] of adjTable) {
-      if (node === nodeStart || node === nodeEnd) continue;
-
-      const uniqueOthers = new Map();
-      for (const item of neighborList) {
-        const k = getTermKey(item.other);
-        if (!uniqueOthers.has(k)) {
-          uniqueOthers.set(k, { node: item.other, sumR: 0});
-        }
-        const info = uniqueOthers.get(k);
-        info.sumR += item.r;
-      }
-      if (uniqueOthers.size === 2) {
-        candidateMergeNodes.push({
-          node,
-          uniqueOthers,
-          key: getTermKey(node)
-        });
-      }
-    }
-    // 建立候选节点key集合，快速判断邻居是否为候选
-    const candidateKeySet = new Set(candidateMergeNodes.map(item => item.key));
-
-    // 第二步：遍历候选节点，单向筛选合并（key小的优先合并，避免双向互斥）
-    for (const item of candidateMergeNodes) {
-      const { node, uniqueOthers, key: nodeKey } = item;
-      const [infoA, infoB] = uniqueOthers.values();
-      const keyA = getTermKey(infoA.node);
-      const keyB = getTermKey(infoB.node);
-
-      // 判断两个邻居是否是本轮待合并候选
-      const neighborAIsCandidate = candidateKeySet.has(keyA);
-      const neighborBIsCandidate = candidateKeySet.has(keyB);
-
-      // 核心规则：
-      // 若邻居是候选，且邻居节点key < 当前节点key → 本轮放弃，留给邻居先合并
-      let skipThisNode = false;
-      if (neighborAIsCandidate && keyA < nodeKey) skipThisNode = true;
-      if (neighborBIsCandidate && keyB < nodeKey) skipThisNode = true;
-      if (skipThisNode) continue;
-
-      // 允许本轮合并
-      mergedMidNodes.add(node);
-      const totalR = infoA.sumR + infoB.sumR;
-      newSeriesEdges.push({ n1: infoA.node, n2: infoB.node, r: totalR });
-      changed = true;
-    }
-
-    // 重建边列表：新串联桥接边 + 不包含合并中间节点的旧边
-    // 不进行去重：同节点对的多条边留给下一轮 3.1 并联合并处理
-    if (changed) {
-      const finalEdges = [...newSeriesEdges];
-
-      for (const e of resistorEdges) {
-        // 边两端任意一个是被合并的中间节点，丢弃
-        if (mergedMidNodes.has(e.n1) || mergedMidNodes.has(e.n2)) continue;
-        finalEdges.push(e);
-      }
-      resistorEdges = finalEdges;
-    }
-  } while (changed && iterCount > 0);
-
-  // ========== 阶段4：迭代结束后，再做一次全局并联合并（兜底） ==========
-  const finalGroup = new Map();
-  for (const e of resistorEdges) {
-    const k = pairKeyOf(e.n1, e.n2);
-    if (!finalGroup.has(k)) finalGroup.set(k, []);
-    finalGroup.get(k).push(e);
-  }
-  let finalEdges = [];
-  for (const g of finalGroup.values()) {
-    if (g.length === 1) {
-      finalEdges.push(g[0]);
-      continue;
-    }
-    let gSum = 0;
-    g.forEach(e => gSum += 1 / e.r);
-    finalEdges.push({ n1: g[0].n1, n2: g[0].n2, r: 1 / gSum });
-  }
-
-  // ========== 阶段5：查找起点-终点之间等效电阻 ==========
-  const targetEdgeKey = pairKeyOf(nodeStart, nodeEnd);
-  let eqResistance = null;
-  for (const e of finalEdges) {
-    if (pairKeyOf(e.n1, e.n2) === targetEdgeKey) {
-      eqResistance = e.r;
-      break;
-    }
-  }
-
-  if (eqResistance === null) return raw ? Infinity : 'OL';
-  // 浮点极小容错
-  if (eqResistance < SHORT_THRESHOLD + EPS) {
-    return raw ? 0 : '0.0 Ω';
-  }
-  return raw ? eqResistance : `${eqResistance.toFixed(1)} Ω`;
-}
 
   /**
    * 电压测量 —— 直接读求解器结果（MNA 相量求解，与面板电压表读数完全一致）。

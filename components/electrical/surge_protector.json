@@ -1,0 +1,99 @@
+{
+  "class": "SurgeProtectorInstance",
+  "category": "开关",
+  "id": "surge_protector",
+  "name": "浪涌保护器",
+  "description": "SPD，L、N、PE 三端。稳态高阻，持续过压模拟失效，点击红窗更换。未模拟瞬态浪涌。",
+  "tags": [
+    "SPD",
+    "电涌保护器",
+    "浪涌保护器",
+    "防雷器"
+  ],
+  "size": {
+    "width": 136,
+    "height": 300
+  },
+  "terminalHitRadius": 14,
+  "image": [
+    {
+      "id": "spd-ok",
+      "bind": "!failed",
+      "string": "<img src='images/distribution.svg#spd-ok' width='136' height='300'>"
+    },
+    {
+      "id": "spd-failed",
+      "bind": "failed",
+      "string": "<img src='images/distribution.svg#spd-failed' width='136' height='300'>"
+    }
+  ],
+  "zones": [
+    {
+      "id": "replace_l",
+      "event": "click",
+      "action": "off",
+      "state": "failed",
+      "x": 34,
+      "y": 132,
+      "r": 22,
+      "tips": "点击红窗模拟更换保护模块"
+    },
+    {
+      "id": "replace_n",
+      "event": "click",
+      "action": "off",
+      "state": "failed",
+      "x": 102,
+      "y": 132,
+      "r": 22,
+      "tips": "点击红窗模拟更换保护模块"
+    }
+  ],
+  "params": [
+    {
+      "id": "name",
+      "label": "名称",
+      "type": "text",
+      "default": "",
+      "adjustable": true,
+      "display": {
+        "x": 68,
+        "y": 156,
+        "fontSize": 13,
+        "class": "yellow-plate"
+      }
+    },
+    {
+      "id": "failed",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "uc",
+      "label": "最大持续运行电压",
+      "type": "number",
+      "unit": "V",
+      "default": 275,
+      "readonly": true,
+      "decimals": 0
+    },
+    {
+      "id": "failureDelay",
+      "label": "仿真持续过压失效延时",
+      "type": "number",
+      "unit": "s",
+      "default": 1,
+      "readonly": true,
+      "decimals": 0
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "l": { "x": 34, "y": 27, "dir": "up", "tip": "L 相线" },
+        "n": { "x": 102, "y": 27, "dir": "up", "tip": "N 零线" },
+        "pe": { "x": 102, "y": 273, "dir": "down", "tip": "PE 保护地线" }
+      }
+    }
+  }
+}

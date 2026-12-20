@@ -3,7 +3,7 @@
  *
  * 右上角悬浮面板，两个 tab：
  *   独立元件  按分类分组，支持 HTML5 拖拽到配电盘；
- *   场景组合  配置文件定义的场景（多器件自动布局 + 预接线），拖拽到空白配电盘放置。
+ *   场景组合  配置文件定义的场景（多器件自动布局 + 预接线），拖入时替换当前盘面。
  */
 
 export class LibraryPanel {
@@ -69,7 +69,7 @@ export class LibraryPanel {
       const card = document.createElement('div');
       card.className = 'lib-scene-card';
       card.draggable = true;
-      card.title = scene.description || scene.name;
+      card.title = (scene.description || scene.name) + '\n拖入后替换当前元件和连线，可按 Ctrl+Z 撤回。';
       card.dataset.sceneId = scene.id;
 
       const icon = document.createElement('div');

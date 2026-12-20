@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="300" viewBox="0 0 180 300">
+  <title>按钮组端子，左上和右下为常开，右上和左下为常闭</title>
+  <defs>
+    <linearGradient id="bezel" x2="0" y2="1">
+      <stop stop-color="#f6f7f7"/>
+      <stop offset=".46" stop-color="#9fa4a5"/>
+      <stop offset="1" stop-color="#515658"/>
+    </linearGradient>
+    <radialGradient id="steel" cx=".33" cy=".24" r=".82">
+      <stop stop-color="#fff"/>
+      <stop offset=".45" stop-color="#dbdddc"/>
+      <stop offset=".79" stop-color="#969d9e"/>
+      <stop offset="1" stop-color="#666e71"/>
+    </radialGradient>
+    <g id="screw">
+      <circle r="9.5" fill="url(#bezel)" stroke="#373737"/>
+      <circle r="8.2" fill="#24282b"/>
+      <circle r="7" fill="url(#steel)" stroke="#f1f1ef" stroke-width=".6"/>
+      <path d="M-5.2-1.2h4v-4h2.4v4h4v2.4h-4v4h-2.4v-4h-4Z" fill="#31363a"
+            stroke="#f5f4ed" stroke-width=".5" transform="rotate(-18)"/>
+    </g>
+    <g id="terminals">
+      <use href="#screw" x="13"/>
+      <use href="#screw" x="167"/>
+    </g>
+    <g id="no">
+      <rect x="-12" y="-8" width="24" height="16" rx="3" fill="#096348"/>
+      <text y="3.5">NO</text>
+    </g>
+    <g id="nc">
+      <rect x="-12" y="-8" width="24" height="16" rx="3" fill="#a32c28"/>
+      <text y="3.5">NC</text>
+    </g>
+    <g id="contacts" font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="white">
+      <use href="#terminals" y="-17"/>
+      <use href="#terminals" y="17"/>
+      <use href="#no" x="44" y="-17"/>
+      <use href="#nc" x="136" y="-17"/>
+      <use href="#nc" x="44" y="17"/>
+      <use href="#no" x="136" y="17"/>
+    </g>
+  </defs>
+  <use href="#contacts" y="87"/>
+  <use href="#contacts" y="151"/>
+  <use href="#contacts" y="216"/>
+</svg>

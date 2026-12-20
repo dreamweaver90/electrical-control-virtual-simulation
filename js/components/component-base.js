@@ -100,9 +100,9 @@ export class ComponentInstance {
 
   /* ---- 抽象接口 ---- */
 
-  /** 每个扫描周期调用：G 为结构层并查集，ctx = { solve, tickMs }。
+  /** 每个扫描周期调用：G 为结构层并查集，ctx = { solve, tickMs, dt }。
    *  基类实现 = when/timing 触点求值 + 动画刷新（每 tick 无条件，内部值比对稳态零开销）；
-   *  动画移动了端子坐标 → 重算全部 auto 导线路径（端子位置变了，导线跟随；manual 保持轨迹）。
+   *  端子随动画移动时，更新相连导线的自动路径或手动端点。
    *  子类覆盖时先调 super.scan(G, ctx) */
   scan(G, ctx) {
     this._evaluateContacts();
@@ -672,6 +672,10 @@ export class ComponentInstance {
         // click：点击一次触发动作
         zone.addEventListener('click', e => {
           e.stopPropagation();
+          if (z.action === 'parameters') {
+            if (!GS.app?._isLocked()) this._openParams(e.clientX, e.clientY);
+            return;
+          }
           this.handleZoneAction(z.id, z.action, 'down');
         });
       }
@@ -711,7 +715,7 @@ export class ComponentInstance {
   /* ---- 拖动 ---- */
   _bindDrag(el) {
     let downX, downY, startLeft, startTop, startRow;
-    let active = false, moved = false;
+    let active = false, moved = false, beforeDrag;
 
     el.addEventListener('mousedown', e => {
       // 已接线器件也允许拖动（拖动中 auto 导线实时重算敷设、manual 导线端点跟随）
@@ -721,7 +725,6 @@ export class ComponentInstance {
       if (e.target.closest('.comp-label[contenteditable="true"]')) return;
       // ★ 导线/气管浮于器件上按下：导线功能优先（不启动拖动，双击删除/右键线标由面板处理）
       if (GS.wiring && GS.wiring.checkWireHover(e.clientX, e.clientY)) return;
-      if (GS.app && GS.app._pushUndo && !GS.app._restoring) GS.app._pushUndo();   // 拖动可撤回（按下记快照，未移动 onUp 丢弃）
       e.preventDefault();
       downX = e.clientX; downY = e.clientY;
       startLeft = this.left; startTop = this.top || 0; startRow = this.rowIndex;
@@ -737,6 +740,7 @@ export class ComponentInstance {
       if (!active) return;
       const dx = e.clientX - downX, dy = e.clientY - downY;
       if (Math.abs(dx) < 3 && Math.abs(dy) < 3 && !moved) return;
+      if (!moved) beforeDrag = GS.app._historySnapshot();
       moved = true;
       const P = GS.panel;
       const z = P.zoom || 1;   // 缩放适配：视觉位移 → 逻辑位移
@@ -747,7 +751,7 @@ export class ComponentInstance {
         if (pos) {
           this.left = pos.x; this.top = pos.y;
           el.style.left = pos.x + 'px'; el.style.top = pos.y + 'px';
-          this._refreshWiresWhileDrag();   // 已接线器件：导线实时跟随
+          P._refreshAllWirePaths();   // 已接线器件：导线实时跟随
         }
         return;
       }
@@ -762,7 +766,7 @@ export class ComponentInstance {
           this.rowIndex = overRow; this.left = valid;
           el.style.left = this.left + 'px';
           P._recalcRow(old); P._recalcRow(this.rowIndex);
-          this._refreshWiresWhileDrag();   // ★ 跨行后行高变化，导线路径需重算（否则显示串位）
+          P._refreshAllWirePaths();   // ★ 跨行后行高变化，导线路径需重算（否则显示串位）
           downX = e.clientX; downY = e.clientY;
           startLeft = this.left; startRow = this.rowIndex;
           return;
@@ -770,27 +774,21 @@ export class ComponentInstance {
       }
       const desired = startLeft + (e.clientX - downX) / z;
       const valid = P._nearestFree(this.rowIndex, this.cardW(), desired);
-      if (valid !== null) { this.left = valid; el.style.left = valid + 'px'; this._refreshWiresWhileDrag(); }
-    };
-
-    /** 拖动中实时刷新导线：auto 线按新端子位置重算敷设路径；manual 线端点跟随（中间轨迹保持） */
-    const _refreshWiresWhileDrag = () => {
-      const P = GS.panel;
-      if (P && P._refreshAllWirePaths) P._refreshAllWirePaths();
-      for (const t of this.terminals) {
-        for (const w of t.connections) {
-          if (w.mode !== 'manual' || !w.path || w.path.length < 2) continue;
-          w.path[0] = { ...w.t1.panelPos() };
-          w.path[w.path.length - 1] = { ...w.t2.panelPos() };
-        }
-      }
+      if (valid !== null) { this.left = valid; el.style.left = valid + 'px'; P._refreshAllWirePaths(); }
     };
 
     const onUp = () => {
       if (!active) return;
       active = false;
       el.classList.remove('dragging-in-row');
-      if (!moved && GS.app && GS.app._discardUndo) GS.app._discardUndo();   // 按下未拖动：丢弃快照（非真实操作）
+      // 只有实际改变位置才提交历史，单击、吸附回原位保留重做栈。
+      if (moved && beforeDrag) {
+        const old = beforeDrag.components.find(c => c.uid === this.instanceId);
+        if (old && (old.left !== this.left || (GS.panel.useDuct ? old.row !== this.rowIndex : old.y !== this.top))) {
+          GS.app._pushUndo(beforeDrag);
+        }
+        beforeDrag = null;
+      }
       const P = GS.panel;
       if (!P.useDuct) {
         // 自由布局：位置已由 onMove 吸附，松手只需重算导线路径

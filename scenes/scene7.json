@@ -1,0 +1,169 @@
+{
+  "id": "scene7",
+  "name": "低压电工-三相异步电动机正反转运行电路接线",
+  "description": "掌握电气设备安装-三相异步电动机正反转运行电路的接线方法。",
+  "layout": "free",
+  "components": [
+    {
+      "id": "ac_power_380v_3phase",
+      "x": 184,
+      "y": 93,
+      "row": 0,
+      "left": 184,
+      "params": {
+        "sourceImpedance": 0.05
+      }
+    },
+    {
+      "id": "schneider_breaker1_3p",
+      "x": 491,
+      "y": 76,
+      "row": 0,
+      "left": 491,
+      "params": {
+        "name": "",
+        "switch": false,
+        "overloaded": false,
+        "ratedCurrent": 6.3,
+        "overloadDelay": 1
+      }
+    },
+    {
+      "id": "fuse_3p",
+      "x": 712.5,
+      "y": 83,
+      "row": 0,
+      "left": 712.5,
+      "params": {
+        "fuseCurrent": 80,
+        "fuseTime": 0.1,
+        "fuse_L1": false,
+        "fuse_L2": false,
+        "fuse_L3": false,
+        "name": ""
+      }
+    },
+    {
+      "id": "fuse_2p",
+      "x": 959.5,
+      "y": 84,
+      "row": 0,
+      "left": 959.5,
+      "params": {
+        "fuseCurrent": 80,
+        "fuseTime": 0.1,
+        "fuse_L1": false,
+        "fuse_L2": false,
+        "name": ""
+      }
+    },
+    {
+      "id": "siemens_3tb43",
+      "x": 568.9464,
+      "y": 507.85401,
+      "row": 2,
+      "left": 568.9464,
+      "params": {
+        "coilVoltage": 220,
+        "coilType": "ac",
+        "pickup": 0.85,
+        "dropout": 0.6,
+        "impedance": {
+          "re": 730,
+          "im": 6300
+        },
+        "dcResistance": 550,
+        "energized": false,
+        "forced": false,
+        "name": ""
+      }
+    },
+    {
+      "id": "chint_thermal_relay",
+      "x": 577.6711200000001,
+      "y": 948.1959100000003,
+      "row": 4,
+      "left": 577.6711200000001,
+      "params": {
+        "heaterSetting": 1,
+        "tripDelay": 8,
+        "tripped": false,
+        "name": ""
+      }
+    },
+    {
+      "id": "three_phase_asynchronous_motor",
+      "x": 334.61228000000017,
+      "y": 1193.2585100000001,
+      "row": 5,
+      "left": 334.61228000000017,
+      "params": {
+        "coilVoltage": 380,
+        "ratedConnection": "Y",
+        "minStartVoltage": 0.4,
+        "balanceTol": 0.1,
+        "phaseTol": 10,
+        "ratedPower": 370,
+        "powerFactor": 0.8,
+        "lockRatio": 6,
+        "efficiency": 0.85,
+        "ratedSpeed": 1400,
+        "ratedCurrent": 0.8267012368427304,
+        "stallCurrent": 4.960207421056383,
+        "accelTimeOn": 0.6,
+        "accelTimeOff": 2,
+        "speed": 0,
+        "target": null,
+        "unit": 0,
+        "stalled": false,
+        "dcResistance": 370,
+        "cw": false,
+        "ccw": false,
+        "name": ""
+      }
+    },
+    {
+      "id": "terminal_block_12",
+      "x": 565.6279500000004,
+      "y": 1219.0062100000002,
+      "row": 6,
+      "left": 565.6279500000004,
+      "params": {}
+    },
+    {
+      "id": "button_station",
+      "x": 1032.0305600000006,
+      "y": 901.6735300000001,
+      "row": 4,
+      "left": 1032.0305600000006,
+      "params": {
+        "forward_pressed": false,
+        "reverse_pressed": false,
+        "stop_pressed": false,
+        "name": ""
+      }
+    },
+    {
+      "id": "siemens_3tb43",
+      "x": 896.2372199999998,
+      "y": 507.08807999999976,
+      "row": 2,
+      "left": 896.2372199999998,
+      "params": {
+        "coilVoltage": 220,
+        "coilType": "ac",
+        "pickup": 0.85,
+        "dropout": 0.6,
+        "impedance": {
+          "re": 730,
+          "im": 6300
+        },
+        "dcResistance": 550,
+        "energized": false,
+        "forced": false,
+        "name": ""
+      }
+    }
+  ],
+  "wires": []
+}

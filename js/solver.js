@@ -138,17 +138,8 @@ function solveIsland(isl, dom, numUF, nodeVoltages, domains, sourceOwners, branc
   });
 }
 
-/**
- * 求解整网。
- * @param {ComponentInstance[]} powerInsts 全部电源实例（engine 按 power 能力收集）
- * @returns {SolveResult}
- */
-export function solveNetwork(powerInsts) {
-  const nodeVoltages = new Map();      // 数值节点 root → 电位 {re, im}
-  const domains = new Map();           // 数值节点 root → 岛标识 'ac#1'/'dc#2'
-  const sourceOwners = new Map();      // 数值节点 root → Set(电源实例 id)（跨岛同电源测量有效）
-  const branchCurrents = new Map();    // 支路 key → 电流 {re, im}
-
+/** 电压求解和欧姆档共用支路与节点划分，保留触头、分流器等实际阻值。 */
+function numericNetwork() {
   // ① 收集数值支路（子类实现；无数值支路 = 纯 0Ω 导体，不算电流）
   const branches = [];
   for (const inst of G.panel.instances.values()) {
@@ -162,6 +153,63 @@ export function solveNetwork(powerInsts) {
   // ② 数值图：有数值支路的端子对不合并（保留为支路）
   const branchPairKeys = new Set(branches.map(b => pairKeyOf(b.a, b.b)));
   const numUF = buildGraph({ branchPairKeys });
+  return { branches, numUF };
+}
+
+/** 断电电阻测量：黑笔接参考节点，红笔注入 1 A。只求解表笔所在的连通网络。 */
+export function equivalentResistance(red, black) {
+  if (!red || !black || red.type !== 'electrical' || black.type !== 'electrical') return Infinity;
+  const { branches, numUF } = numericNetwork();
+  const start = numUF.find(red), ground = numUF.find(black);
+  if (start === ground) return 0;
+
+  const connected = new UnionFind();
+  const edges = [];
+  for (const b of branches) {
+    const r = (b.zdc || b.z).re;
+    if (!Number.isFinite(r) || r <= 0) continue;
+    const a = numUF.find(b.a), c = numUF.find(b.b);
+    if (a === c) continue;
+    connected.union(a, c);
+    edges.push({ a, c, g: 1 / r });
+  }
+  const root = connected.find(start);
+  if (root !== connected.find(ground)) return Infinity;
+
+  const nodes = new Map([[start, 0]]);
+  const island = edges.filter(e => connected.find(e.a) === root);
+  for (const { a, c } of island) {
+    for (const n of [a, c]) if (n !== ground && !nodes.has(n)) nodes.set(n, nodes.size);
+  }
+  const zeros = () => Array.from({ length: nodes.size }, () => ({ re: 0, im: 0 }));
+  const Y = Array.from({ length: nodes.size }, zeros);
+  const rhs = zeros();
+  rhs[0].re = 1;
+  for (const { a, c, g } of island) {
+    const i = nodes.get(a), j = nodes.get(c);
+    if (i !== undefined) Y[i][i].re += g;
+    if (j !== undefined) Y[j][j].re += g;
+    if (i !== undefined && j !== undefined) {
+      Y[i][j].re -= g;
+      Y[j][i].re -= g;
+    }
+  }
+  const r = solveLinear(Y, rhs)?.[0].re;
+  return Number.isFinite(r) && r >= 0 ? r : Infinity;
+}
+
+/**
+ * 求解整网。
+ * @param {ComponentInstance[]} powerInsts 全部电源实例（engine 按 power 能力收集）
+ * @returns {SolveResult}
+ */
+export function solveNetwork(powerInsts) {
+  const nodeVoltages = new Map();      // 数值节点 root → 电位 {re, im}
+  const domains = new Map();           // 数值节点 root → 岛标识 'ac#1'/'dc#2'
+  const sourceOwners = new Map();      // 数值节点 root → Set(电源实例 id)（跨岛同电源测量有效）
+  const branchCurrents = new Map();    // 支路 key → 电流 {re, im}
+
+  const { branches, numUF } = numericNetwork();
 
   // ③ 源：working 电源输出端子的 EMF + 内阻（Zs=0 缺省 0.5Ω，保证短路可解）
   const srcs = [];

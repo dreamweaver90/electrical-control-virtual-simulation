@@ -32,14 +32,15 @@
           "y": 21.3,
           "dir": "up",
           "tip": "第1组上排",
-          "connectLimit": 1
+          "connectLimit": 1,
+          "faultLevel":1
         },
         "t1_m": {
           "x": 36,
           "y": 61.3,
           "dir": "up",
           "tip": "第1组中排",
-          "faultLevel": 2,
+          "faultLevel": 1,
           "connectLimit": 1
         },
         "t1_d": {
@@ -55,14 +56,15 @@
           "y": 21.3,
           "dir": "up",
           "tip": "第2组上排",
-          "connectLimit": 1
+          "connectLimit": 1,
+          "faultLevel":1
         },
         "t2_m": {
           "x": 53.1,
           "y": 61.3,
           "dir": "up",
           "tip": "第2组中排",
-          "faultLevel": 2,
+          "faultLevel": 1,
           "connectLimit": 1
         },
         "t2_d": {
@@ -78,14 +80,15 @@
           "y": 21.3,
           "dir": "up",
           "tip": "第3组上排",
-          "connectLimit": 1
+          "connectLimit": 1,
+          "faultLevel":1
         },
         "t3_m": {
           "x": 70.1,
           "y": 61.3,
           "dir": "up",
           "tip": "第3组中排",
-          "faultLevel": 2,
+          "faultLevel": 1,
           "connectLimit": 1
         },
         "t3_d": {
@@ -101,14 +104,15 @@
           "y": 21.3,
           "dir": "up",
           "tip": "第4组上排",
-          "connectLimit": 1
+          "connectLimit": 1,
+          "faultLevel":1
         },
         "t4_m": {
           "x": 87.2,
           "y": 61.3,
           "dir": "up",
           "tip": "第4组中排",
-          "faultLevel": 2,
+          "faultLevel": 1,
           "connectLimit": 1
         },
         "t4_d": {
@@ -124,14 +128,15 @@
           "y": 21.3,
           "dir": "up",
           "tip": "第5组上排",
-          "connectLimit": 1
+          "connectLimit": 1,
+          "faultLevel":1
         },
         "t5_m": {
           "x": 104.3,
           "y": 61.3,
           "dir": "up",
           "tip": "第5组中排",
-          "faultLevel": 2,
+          "faultLevel": 1,
           "connectLimit": 1
         },
         "t5_d": {
@@ -147,14 +152,15 @@
           "y": 21.3,
           "dir": "up",
           "tip": "第6组上排",
-          "connectLimit": 1
+          "connectLimit": 1,
+          "faultLevel":1
         },
         "t6_m": {
           "x": 121.3,
           "y": 61.3,
           "dir": "up",
           "tip": "第6组中排",
-          "faultLevel": 2,
+          "faultLevel": 1,
           "connectLimit": 1
         },
         "t6_d": {

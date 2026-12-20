@@ -1,0 +1,180 @@
+{
+  "class": "CoilDeviceInstance",
+  "category": "继电器&接触器",
+  "id": "chint_thermal_relay",
+  "name": "热继电器",
+  "description": "三相热继电器，整定电流 0.1～10 A。持续过载后 95–96 常闭触点断开，点击红色按钮复位。",
+  "tags": [
+    "正泰",
+    "CHINT",
+    "热继电器",
+    "过载保护"
+  ],
+  "params": [
+    {
+      "id": "heaterSetting",
+      "label": "整定电流",
+      "type": "number",
+      "unit": "A",
+      "min": 0.1,
+      "max": 10,
+      "step": 0.1,
+      "default": 1,
+      "adjustable": true
+    },
+    {
+      "id": "tripDelay",
+      "label": "过载动作延时",
+      "type": "number",
+      "unit": "s",
+      "min": 0.5,
+      "max": 30,
+      "step": 0.5,
+      "default": 8,
+      "adjustable": true
+    },
+    {
+      "id": "tripped",
+      "default": false
+    },
+    {
+      "id": "name",
+      "label": "名称",
+      "type": "text",
+      "default": "",
+      "adjustable": true,
+      "display": {
+        "x": 72,
+        "y": 72,
+        "fontSize": 11,
+        "class": "yellow-plate"
+      }
+    }
+  ],
+  "terminalHitRadius": 9,
+  "size": {
+    "width": 201,
+    "height": 139
+  },
+  "image": [
+    {
+      "id": "default",
+      "x": 0,
+      "y": 0,
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='201' height='139'><image href='images/chint_thermal_relay.png' width='201' height='139'/><g font-family='Arial,sans-serif' font-size='9' font-weight='bold' fill='#f3f4f6' text-anchor='middle'><text x='31' y='64'>1L1</text><text x='31' y='86'>2T1</text><text x='72' y='64'>3L2</text><text x='72' y='86'>4T2</text><text x='113' y='64'>5L3</text><text x='113' y='86'>6T3</text><text x='147' y='88'>95</text><text x='174' y='88'>96</text></g></svg>"
+    },
+    {
+      "id": "overload",
+      "x": 0,
+      "y": 0,
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='201' height='139'><rect x='132' y='41' width='64' height='34' rx='5' fill='#bc2525'/><text x='164' y='58' font-size='27.5' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'>过载</text></svg>",
+      "bind": "tripped"
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "t1a": {
+          "x": 31,
+          "y": 41,
+          "dir": "up",
+          "tip": "1L1",
+          "faultLevel": 1
+        },
+        "t1b": {
+          "x": 31,
+          "y": 103,
+          "dir": "down",
+          "tip": "2T1",
+          "faultLevel": 1
+        },
+        "t2a": {
+          "x": 72,
+          "y": 41,
+          "dir": "up",
+          "tip": "3L2",
+          "faultLevel": 1
+        },
+        "t2b": {
+          "x": 72,
+          "y": 103,
+          "dir": "down",
+          "tip": "4T2",
+          "faultLevel": 1
+        },
+        "t3a": {
+          "x": 113,
+          "y": 41,
+          "dir": "up",
+          "tip": "5L3",
+          "faultLevel": 1
+        },
+        "t3b": {
+          "x": 113,
+          "y": 103,
+          "dir": "down",
+          "tip": "6T3",
+          "faultLevel": 1
+        },
+        "ol_nc_u": {
+          "x": 147,
+          "y": 102,
+          "dir": "down",
+          "tip": "95 常闭"
+        },
+        "ol_nc_d": {
+          "x": 174,
+          "y": 102,
+          "dir": "down",
+          "tip": "96 常闭"
+        }
+      },
+      "contacts": {
+        "ol_nc": {
+          "pairs": [
+            ["ol_nc_u", "ol_nc_d"]
+          ],
+          "when": "!tripped",
+          "closeDelay": 1,
+          "openDelay": 0,
+          "fault": {
+            "level": 0,
+            "types": [
+              "open"
+            ]
+          }
+        }
+      },
+      "loads": {},
+      "permanent": {},
+      "sensors": {
+        "ol_elem": {
+          "pairs": [
+            ["t1a", "t1b"],
+            ["t2a", "t2b"],
+            ["t3a", "t3b"]
+          ],
+          "resistance": 0.002,
+          "tripKey": "tripped",
+          "setting": "heaterSetting",
+          "tripDelay": "tripDelay",
+          "fault": {
+            "level": 10
+          }
+        }
+      }
+    }
+  },
+  "zones": [
+    {
+      "id": "reset",
+      "event": "click",
+      "action": "reset",
+      "state": "tripped",
+      "tips": "点击复位热继电器",
+      "x": 144,
+      "y": 23,
+      "r": 10
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="211" height="300" viewBox="0 0 211 300" font-family="Arial, sans-serif">
+  <title>接触器，三组主触点、两常开两常闭辅助触点</title>
+  <defs>
+    <!-- 端子中心为局部原点。线圈两端复用同一套螺钉和沉孔。 -->
+    <linearGradient id="rim" x1=".25" y1="0" x2=".7" y2="1">
+      <stop stop-color="#777d82"/><stop offset=".42" stop-color="#acb1b4"/>
+      <stop offset=".67" stop-color="#fbfdff"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="socket" x1=".3" x2=".6" y2="1">
+      <stop stop-color="#070a0e"/><stop offset=".46" stop-color="#12161a"/>
+      <stop offset=".83" stop-color="#303639"/><stop offset="1" stop-color="#090b0e"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".18" x2=".79" y2="1">
+      <stop stop-color="#565c5d"/><stop offset=".14" stop-color="#feffff"/>
+      <stop offset=".28" stop-color="#e5ecef"/><stop offset=".46" stop-color="#828a8b"/>
+      <stop offset=".6" stop-color="#495055"/><stop offset=".79" stop-color="#b4c0c0"/>
+      <stop offset=".95" stop-color="#696864"/><stop offset="1" stop-color="#303432"/>
+    </linearGradient>
+    <linearGradient id="zinc" x1=".12" y1=".09" x2=".9" y2=".92">
+      <stop stop-color="#f8fcf8"/><stop offset=".13" stop-color="#c3c9c6"/>
+      <stop offset=".27" stop-color="#8c989c"/><stop offset=".45" stop-color="#dde4e3"/>
+      <stop offset=".54" stop-color="#bcc7ca"/><stop offset=".71" stop-color="#79858a"/>
+      <stop offset=".85" stop-color="#a2afb0"/><stop offset="1" stop-color="#d7d7cb"/>
+    </linearGradient>
+    <linearGradient id="slot" x1="0" y1=".6" x2="1" y2=".48">
+      <stop stop-color="#414a4e"/><stop offset=".35" stop-color="#0e171d"/>
+      <stop offset=".6" stop-color="#030b10"/><stop offset="1" stop-color="#465158"/>
+    </linearGradient>
+    <g id="screw">
+      <circle r="10.7" cy=".45" fill="#030506"/>
+      <circle r="10.35" fill="url(#edge)" stroke="#1d2428" stroke-width=".4"/>
+      <circle r="9.3" fill="url(#zinc)" stroke="#f4f8f0" stroke-opacity=".48" stroke-width=".45"/>
+      <path d="M-9.4-2.5A9.8 9.8 0 0 1 2-9.5" fill="none" stroke="#fff" stroke-width=".7"/>
+      <path d="M-6.3-6.3 6.3 6.3M-6.3 6.3 6.3-6.3" stroke="#43575b" stroke-width="1" opacity=".64"/>
+      <path d="M-6.6-6 6 6.6M-6 6.6 6.6-6" stroke="#f8ffff" stroke-width=".48"/>
+      <path d="M-1.95-9.9H1.95L2.06-4.2 3.9-2.1 6.6-1.86V1.86L3.9 2.1 2.06 4.2 1.95 9.9H-1.95L-2.06 4.2-3.9 2.1-6.6 1.86V-1.86L-3.9-2.1-2.06-4.2Z"
+            fill="url(#slot)" stroke="#f8ffff" stroke-width=".47"/>
+      <path d="M-1.5-9.9H1.45V-5.8L.7-4.3H-1.5ZM-1.5 9.9H1.45V5.8L.7 4.3H-1.5Z" fill="#475056"/>
+      <path d="M-1.25-9.8V-4L-3.6-1.55H-6.3M-1.25 9.8V4L-3.6 1.55H-6.3" stroke="#101920" stroke-width=".82" fill="none"/>
+      <path d="M-1.6-5.7H1.6L1-2 2.2-1 5.8-1.5V1.5L2.2 1 1 2 1.6 5.7H-1.6L-1 2-2.2 1-5.8 1.5V-1.5L-2.2-1-1-2Z" fill="#0b171e"/>
+      <path d="M-5.7 1.5-2.2 1-1 2-1.6 5.7M1.6 5.7 1 2 2.2 1 5.7 1.5" fill="none" stroke="#68818b" stroke-width=".6"/>
+      <path d="M-.9-.9 0-1.6 1.05-.8.8.8 0 1.4-1 .6Z" fill="#38494e"/>
+    </g>
+    <g id="coil">
+      <circle r="13.6" fill="#13171d" stroke="#0a0c0f" stroke-width=".7"/>
+      <circle r="12.8" fill="url(#socket)" stroke="#535b62" stroke-width=".6"/>
+      <circle r="11.25" fill="#010305"/>
+      <use href="#screw"/>
+    </g>
+    <g id="contact">
+      <circle r="13.5" fill="url(#rim)"/>
+      <circle r="12.6" fill="url(#socket)" stroke="#090e10" stroke-width=".45"/>
+      <circle r="11.15" fill="#03070a"/>
+      <use href="#screw"/>
+    </g>
+    <linearGradient id="rail">
+      <stop stop-color="#121519"/><stop offset=".09" stop-color="#575d65"/>
+      <stop offset=".21" stop-color="#333840"/><stop offset=".59" stop-color="#262a32"/>
+      <stop offset=".84" stop-color="#1f222a"/><stop offset="1" stop-color="#090c11"/>
+    </linearGradient>
+    <linearGradient id="bakelite" x2="0" y2="1">
+      <stop stop-color="#69717e"/><stop offset=".045" stop-color="#3a414b"/>
+      <stop offset=".13" stop-color="#2a303a"/><stop offset=".66" stop-color="#1b2028"/>
+      <stop offset=".91" stop-color="#161c21"/><stop offset="1" stop-color="#090b0d"/>
+    </linearGradient>
+    <linearGradient id="tab">
+      <stop stop-color="#121419"/><stop offset=".05" stop-color="#353b44"/>
+      <stop offset=".1" stop-color="#232830"/><stop offset=".87" stop-color="#1a1e25"/>
+      <stop offset=".96" stop-color="#2b3139"/><stop offset="1" stop-color="#0a0d12"/>
+    </linearGradient>
+    <linearGradient id="porcelain" x1=".07" x2=".96" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".25" stop-color="#f9fAfb"/>
+      <stop offset=".85" stop-color="#eceeed"/><stop offset="1" stop-color="#dfe1df"/>
+    </linearGradient>
+    <linearGradient id="bead" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".24" stop-color="#f4f7fa"/>
+      <stop offset=".8" stop-color="#ccd1d6"/><stop offset="1" stop-color="#969ca5"/>
+    </linearGradient>
+    <linearGradient id="shadow" x2="0" y2="1">
+      <stop stop-color="#10151c" stop-opacity=".38"/><stop offset="1" stop-color="#171d23" stop-opacity="0"/>
+    </linearGradient>
+    <g id="plate">
+      <rect x="-41" y="12" width="82" height="10" rx="3" fill="url(#shadow)"/>
+      <rect x="-41" y="-16" width="82" height="33" rx="2" fill="#959da3"/>
+      <rect x="-40" y="-16" width="80" height="32" rx="1.5" fill="url(#porcelain)" stroke="#dbdedf" stroke-width=".8"/>
+      <path d="M-39 14V-15H39" fill="none" stroke="#fff" stroke-width=".9"/>
+      <path d="M-39 15H39" fill="none" stroke="#cfd1cf" stroke-width=".7"/>
+    </g>
+    <linearGradient id="cover" x1=".05" x2=".9" y2="1">
+      <stop stop-color="#f0f3f4"/><stop offset=".29" stop-color="#e2e7ea"/>
+      <stop offset=".59" stop-color="#d7dde0"/><stop offset=".84" stop-color="#dfe4e7"/>
+      <stop offset="1" stop-color="#c3cbd0"/>
+    </linearGradient>
+    <linearGradient id="button" x2=".1" y2="1">
+      <stop stop-color="#9aafc4"/><stop offset=".11" stop-color="#4f6e8b"/>
+      <stop offset=".28" stop-color="#34506d"/><stop offset=".86" stop-color="#1d344d"/>
+      <stop offset="1" stop-color="#0d1d32"/>
+    </linearGradient>
+    <g id="main">
+      <circle r="17.1" fill="#05080b" stroke="#353a42" stroke-width=".8"/>
+      <circle r="15.5" fill="url(#socket)" stroke="#000" stroke-width=".9"/>
+      <circle r="13.45" fill="#010509"/>
+      <use href="#screw" transform="scale(1.21)"/>
+    </g>
+    <!-- 线圈座、后沿卡口和主接线座组成同一端盖，另一端旋转 180° 安装。 -->
+    <g id="end">
+      <path d="M12 72V33L18 11Q18 9 21 9H136L140 27H180L183 12Q183 9 185 9H191Q193 9 194 12L199 33V72Z"
+            fill="url(#bakelite)" stroke="#0b0d12" stroke-width="1.2"/>
+      <path d="M144 31V22A17.5 17.5 0 0 1 179 22V31H170.5V22A9 9 0 0 0 152.5 22V31Z"
+            fill="url(#bakelite)" stroke="#161c22" stroke-width="1.2"/>
+      <path d="M145.6 21A16 16 0 0 1 177.2 19" fill="none" stroke="#8b9195" stroke-width=".8"/>
+      <path d="M14 74V28H26V31H72V26H83L85 34H126L128 26H139L141 30H183L185 26H197V74Z"
+            fill="#161a21" stroke="#050912" stroke-width="1.2"/>
+      <path d="M16 29H25L26 32H72L73 27H82M129 27H138L140 31H183L185 27H193"
+            fill="none" stroke="#404752" stroke-width=".8"/>
+      <rect x="27" y="1.1" width="45" height="30.5" rx="3.4" fill="url(#bakelite)" stroke="#0d1016" stroke-width="1"/>
+      <path d="M28.6 27V5Q28.6 2.6 31 2.6H68Q70.4 2.6 70.4 5V27" fill="none" stroke="#545c66" stroke-width=".8"/>
+      <rect x="83.5" y="6.5" width="44" height="29.4" rx="3" fill="url(#tab)" stroke="#0d1015" stroke-width="1"/>
+      <path d="M85 31V11Q85 8 88 8H123Q126 8 126 11V31" fill="none" stroke="#484e56" stroke-width=".95"/>
+      <path d="M87 34H124" stroke="#08090c" stroke-width="1.2"/>
+      <path d="M14 66H197V73H14Z" fill="#08090b"/>
+      <rect x="55" y="64.3" width="11" height="6" rx="2" fill="url(#bakelite)"/>
+      <rect x="145" y="64.3" width="11" height="6" rx="2" fill="url(#bakelite)"/>
+    </g>
+    <g id="rib">
+      <path d="M16 10Q17 8 19 9H25L24 25 21 44V256L24 275 25 291H19Q17 292 16 290L11 273V250H8V50H11V27Z"
+            fill="url(#rail)" stroke="#11141a"/>
+      <path d="M16 10H24L22 26H12ZM12 27H21L19 47H9ZM9 253H19L21 273H12ZM12 274H22L24 290H16Z"
+            stroke="#171d28" stroke-width=".7" fill="#505764"/>
+      <path d="M12 29H19M16 12H21M10 254H18M14 275H20" stroke="#c8cdd5" stroke-width=".8" opacity=".48"/>
+      <path d="M5 70L8 52H17V248H8L5 230Z" fill="url(#rail)" stroke="#0d1217" stroke-width="1"/>
+      <path d="M5.7 69L8.6 53H16.4L14.9 69ZM5.7 231L8.6 247H16.4L14.9 231Z" fill="#464e5b"/>
+      <path d="M7 70H15M7 230H15" stroke="#707882" stroke-width=".8"/>
+      <path d="M16 70V230" stroke="#080c12" stroke-width="2"/>
+    </g>
+    <g id="clip">
+      <rect width="4.3" height="9.4" rx=".85" fill="url(#bead)" stroke="#aaaeb3" stroke-width=".5"/>
+      <path d="M1 1V8" stroke="#fff" opacity=".75"/>
+    </g>
+  </defs>
+  <rect x="10" y="56" width="191" height="188" fill="#11151b"/>
+  <use href="#end"/>
+  <use href="#end" transform="rotate(180 105.5 150)"/>
+  <use href="#rib"/>
+  <use href="#rib" transform="translate(211 0) scale(-1 1)"/>
+
+  <!-- 线圈及三相主触点 -->
+  <use href="#coil" x="49.5" y="17"/>
+  <use href="#coil" x="161.5" y="283"/>
+  <use href="#main" x="49.5" y="49"/>
+  <use href="#main" x="105.5" y="49"/>
+  <use href="#main" x="161.5" y="49"/>
+  <use href="#main" x="49.5" y="251"/>
+  <use href="#main" x="105.5" y="251"/>
+  <use href="#main" x="161.5" y="251"/>
+
+  <!-- 模压前盖及两排辅助触点 -->
+  <rect x="17" y="68" width="177" height="164" rx="1.8" fill="url(#cover)" stroke="#afb5bd" stroke-width=".9"/>
+  <path d="M18.5 230V69H192" fill="none" stroke="#fff" stroke-width="1.1" opacity=".88"/>
+  <path d="M19 231H193V70" fill="none" stroke="#b6bdc2" stroke-width="1.2"/>
+  <use href="#clip" x="17" y="68"/>
+  <use href="#clip" x="189.7" y="68"/>
+  <use href="#clip" x="17" y="222.6"/>
+  <use href="#clip" x="189.7" y="222.6"/>
+  <g font-weight="bold" text-anchor="middle" fill="#373e45">
+    <g font-size="11.6" letter-spacing=".5">
+      <text x="49.5" y="80">1L1</text><text x="105.5" y="80">3L2</text><text x="161.5" y="80">5L3</text>
+      <text x="49.5" y="228">2T1</text><text x="105.5" y="228">4T2</text><text x="161.5" y="228">6T3</text>
+    </g>
+    <g font-size="10.6">
+      <text x="39.5" y="93.5">13NO</text><text x="83.5" y="93.5">21NC</text>
+      <text x="127.5" y="93.5">31NC</text><text x="171.5" y="93.5">43NO</text>
+      <text x="39.5" y="214">14NO</text><text x="83.5" y="214">22NC</text>
+      <text x="127.5" y="214">32NC</text><text x="171.5" y="214">44NO</text>
+    </g>
+  </g>
+  <use href="#contact" x="39.5" y="110"/>
+  <use href="#contact" x="83.5" y="110"/>
+  <use href="#contact" x="127.5" y="110"/>
+  <use href="#contact" x="171.5" y="110"/>
+  <use href="#contact" x="39.5" y="190"/>
+  <use href="#contact" x="83.5" y="190"/>
+  <use href="#contact" x="127.5" y="190"/>
+  <use href="#contact" x="171.5" y="190"/>
+
+  <!-- 蓝色手动按钮和可填写的铭牌 -->
+  <text x="26" y="138.5" font-size="14.5" fill="#535e66" font-family="Arial Black, Arial, sans-serif" font-weight="900" letter-spacing="-.35">SIEMENS</text>
+  <text x="76.5" y="162.5" text-anchor="middle" font-size="11.8" fill="#414950" font-weight="bold">22E</text>
+  <g transform="translate(40 160) scale(1 .9)">
+    <rect x="-14" y="-14" width="28" height="28" fill="#0b0d11" stroke="#f4f9fa"/>
+    <rect x="-11.5" y="-11" width="23" height="24.5" rx="2" fill="#091623" stroke="#020407"/>
+    <rect x="-11" y="-11.5" width="22" height="11.2" rx="1.8" fill="url(#button)" stroke="#5e758a" stroke-width=".55"/>
+    <rect x="-11" y=".6" width="22" height="11.7" rx="1.8" fill="url(#button)" stroke="#384f62" stroke-width=".55"/>
+    <path d="M-8-10.55H8M-8 1.6H8" stroke="#b8cde0" stroke-width=".75"/>
+  </g>
+  <use href="#plate" x="144" y="151"/>
+</svg>

@@ -1,0 +1,237 @@
+{
+  "class": "ComponentInstance",
+  "category": "按钮&指示灯",
+  "id": "button_station",
+  "name": "按钮盒",
+  "description": "FOR 正转、REV 反转、STOP 停止，三个按钮均为自复位式。每个按钮左上和右下为常开（NO），右上和左下为常闭（NC）。",
+  "tags": [
+    "按钮组",
+    "按钮盒",
+    "正反转",
+    "停止",
+    "自复位",
+    "常开",
+    "常闭"
+  ],
+  "size": {
+    "width": 180,
+    "height": 300
+  },
+  "terminalHitRadius": 10,
+  "params": [
+    {
+      "id": "forward_pressed",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "reverse_pressed",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "stop_pressed",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "name",
+      "label": "名称",
+      "type": "text",
+      "default": "",
+      "adjustable": true,
+      "display": {
+        "x": 90,
+        "y": 35,
+        "fontSize": 14,
+        "class": "yellow-plate"
+      }
+    }
+  ],
+  "zones": [
+    {
+      "id": "forward",
+      "event": "press",
+      "action": "press",
+      "state": "forward_pressed",
+      "tips": "FOR 正转，松开复位",
+      "x": 90,
+      "y": 87,
+      "r": 25
+    },
+    {
+      "id": "reverse",
+      "event": "press",
+      "action": "press",
+      "state": "reverse_pressed",
+      "tips": "REV 反转，松开复位",
+      "x": 90,
+      "y": 151,
+      "r": 25
+    },
+    {
+      "id": "stop",
+      "event": "press",
+      "action": "press",
+      "state": "stop_pressed",
+      "tips": "STOP 停止，松开复位",
+      "x": 90,
+      "y": 216,
+      "r": 25
+    }
+  ],
+  "image": [
+    {
+      "id": "default",
+      "x": 0,
+      "y": 0,
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='180' height='300' viewBox='0 0 180 300'><image href='images/button_station.png' x='16' width='148' height='300'/><image href='images/button_station_terminals.svg' width='180' height='300'/></svg>"
+    },
+    {
+      "id": "forward_pressed",
+      "x": 0,
+      "y": 0,
+      "bind": "forward_pressed",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='180' height='300' viewBox='0 0 180 300'><g transform='translate(90 87)'><rect x='-22' y='-22' width='44' height='44' rx='3' fill='#10131a' fill-opacity='.22' stroke='#171718' stroke-width='2'/><path d='M-20 20V-20H20' fill='none' stroke='#000' stroke-opacity='.48' stroke-width='3'/><path d='M-20 21H21V-20' fill='none' stroke='#fff' stroke-opacity='.63' stroke-width='1.5'/></g></svg>"
+    },
+    {
+      "id": "reverse_pressed",
+      "x": 0,
+      "y": 0,
+      "bind": "reverse_pressed",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='180' height='300' viewBox='0 0 180 300'><g transform='translate(90 151)'><rect x='-22' y='-22' width='44' height='44' rx='3' fill='#10131a' fill-opacity='.22' stroke='#171718' stroke-width='2'/><path d='M-20 20V-20H20' fill='none' stroke='#000' stroke-opacity='.48' stroke-width='3'/><path d='M-20 21H21V-20' fill='none' stroke='#fff' stroke-opacity='.63' stroke-width='1.5'/></g></svg>"
+    },
+    {
+      "id": "stop_pressed",
+      "x": 0,
+      "y": 0,
+      "bind": "stop_pressed",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='180' height='300' viewBox='0 0 180 300'><g transform='translate(90 216)'><rect x='-22' y='-22' width='44' height='44' rx='3' fill='#10131a' fill-opacity='.22' stroke='#171718' stroke-width='2'/><path d='M-20 20V-20H20' fill='none' stroke='#000' stroke-opacity='.48' stroke-width='3'/><path d='M-20 21H21V-20' fill='none' stroke='#fff' stroke-opacity='.63' stroke-width='1.5'/></g></svg>"
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "forward_no_left": {
+          "x": 13,
+          "y": 70,
+          "dir": "down",
+          "tip": "FOR 正转常开 左上"
+        },
+        "forward_no_right": {
+          "x": 167,
+          "y": 104,
+          "dir": "down",
+          "tip": "FOR 正转常开 右下"
+        },
+        "forward_nc_left": {
+          "x": 13,
+          "y": 104,
+          "dir": "down",
+          "tip": "FOR 正转常闭 左下"
+        },
+        "forward_nc_right": {
+          "x": 167,
+          "y": 70,
+          "dir": "down",
+          "tip": "FOR 正转常闭 右上"
+        },
+        "reverse_no_left": {
+          "x": 13,
+          "y": 134,
+          "dir": "down",
+          "tip": "REV 反转常开 左上"
+        },
+        "reverse_no_right": {
+          "x": 167,
+          "y": 168,
+          "dir": "down",
+          "tip": "REV 反转常开 右下"
+        },
+        "reverse_nc_left": {
+          "x": 13,
+          "y": 168,
+          "dir": "down",
+          "tip": "REV 反转常闭 左下"
+        },
+        "reverse_nc_right": {
+          "x": 167,
+          "y": 134,
+          "dir": "down",
+          "tip": "REV 反转常闭 右上"
+        },
+        "stop_no_left": {
+          "x": 13,
+          "y": 199,
+          "dir": "down",
+          "tip": "STOP 停止常开 左上"
+        },
+        "stop_no_right": {
+          "x": 167,
+          "y": 233,
+          "dir": "down",
+          "tip": "STOP 停止常开 右下"
+        },
+        "stop_nc_left": {
+          "x": 13,
+          "y": 233,
+          "dir": "down",
+          "tip": "STOP 停止常闭 左下"
+        },
+        "stop_nc_right": {
+          "x": 167,
+          "y": 199,
+          "dir": "down",
+          "tip": "STOP 停止常闭 右上"
+        }
+      },
+      "contacts": {
+        "forward_no": {
+          "pairs": [["forward_no_left", "forward_no_right"]],
+          "when": "forward_pressed",
+          "closeDelay": 1,
+          "openDelay": 0,
+          "fault": { "level": 0, "types": ["open", "stuck"] }
+        },
+        "forward_nc": {
+          "pairs": [["forward_nc_left", "forward_nc_right"]],
+          "when": "!forward_pressed",
+          "closeDelay": 1,
+          "openDelay": 0,
+          "fault": { "level": 0, "types": ["open", "stuck"] }
+        },
+        "reverse_no": {
+          "pairs": [["reverse_no_left", "reverse_no_right"]],
+          "when": "reverse_pressed",
+          "closeDelay": 1,
+          "openDelay": 0,
+          "fault": { "level": 0, "types": ["open", "stuck"] }
+        },
+        "reverse_nc": {
+          "pairs": [["reverse_nc_left", "reverse_nc_right"]],
+          "when": "!reverse_pressed",
+          "closeDelay": 1,
+          "openDelay": 0,
+          "fault": { "level": 0, "types": ["open", "stuck"] }
+        },
+        "stop_no": {
+          "pairs": [["stop_no_left", "stop_no_right"]],
+          "when": "stop_pressed",
+          "closeDelay": 1,
+          "openDelay": 0,
+          "fault": { "level": 0, "types": ["open", "stuck"] }
+        },
+        "stop_nc": {
+          "pairs": [["stop_nc_left", "stop_nc_right"]],
+          "when": "!stop_pressed",
+          "closeDelay": 1,
+          "openDelay": 0,
+          "fault": { "level": 0, "types": ["open", "stuck"] }
+        }
+      },
+      "loads": {},
+      "permanent": {},
+      "sensors": {}
+    }
+  }
+}

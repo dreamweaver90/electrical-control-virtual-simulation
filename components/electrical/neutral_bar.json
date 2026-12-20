@@ -1,0 +1,56 @@
+{
+  "class": "ComponentInstance",
+  "category": "接线排",
+  "id": "neutral_bar",
+  "name": "零排",
+  "description": "N 零排，10 个接线孔内部单排全通。不同排之间互相独立。",
+  "tags": [
+    "接线排",
+    "汇流排",
+    "零排",
+    "N",
+    "零线排"
+  ],
+  "size": {
+    "width": 328,
+    "height": 80
+  },
+  "terminalHitRadius": 11,
+  "image": [
+    {
+      "id": "neutral",
+      "string": "<img src='images/distribution.svg#neutral' width='328' height='80'>"
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "t1": { "x": 67, "y": 40, "dir": "down", "tip": "N 零排 1" },
+        "t2": { "x": 93, "y": 40, "dir": "down", "tip": "N 零排 2" },
+        "t3": { "x": 119, "y": 40, "dir": "down", "tip": "N 零排 3" },
+        "t4": { "x": 145, "y": 40, "dir": "down", "tip": "N 零排 4" },
+        "t5": { "x": 171, "y": 40, "dir": "down", "tip": "N 零排 5" },
+        "t6": { "x": 197, "y": 40, "dir": "down", "tip": "N 零排 6" },
+        "t7": { "x": 223, "y": 40, "dir": "down", "tip": "N 零排 7" },
+        "t8": { "x": 249, "y": 40, "dir": "down", "tip": "N 零排 8" },
+        "t9": { "x": 275, "y": 40, "dir": "down", "tip": "N 零排 9" },
+        "t10": { "x": 301, "y": 40, "dir": "down", "tip": "N 零排 10" }
+      },
+      "permanent": {
+        "bar": {
+          "pairs": [
+            ["t1", "t2"],
+            ["t1", "t3"],
+            ["t1", "t4"],
+            ["t1", "t5"],
+            ["t1", "t6"],
+            ["t1", "t7"],
+            ["t1", "t8"],
+            ["t1", "t9"],
+            ["t1", "t10"]
+          ]
+        }
+      }
+    }
+  }
+}

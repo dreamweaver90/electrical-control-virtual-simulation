@@ -8,6 +8,11 @@
 import { DIR, degToRad } from './utils.js';
 import { G } from './globals.js';
 
+/** 交互接线与工程预检必须使用相同的端子容量规则。 */
+export function connectionLimit(td) {
+  return td.type === 'pneumatic' ? 1 : (td.connectLimit ?? G.config?.rules?.defaultConnectLimit ?? 2);
+}
+
 export class Terminal {
   /**
    * @param {Object} td    端子定义（来自 ComponentDefinition.flattenTerminals()）
@@ -26,10 +31,7 @@ export class Terminal {
     this.isHidden   = !!td.isHidden;    // 隐藏端子（不可见/不可点/不可测，但实例化参与图构建）
     // 允许接线数：气孔强制 1 根气管（现实规律，不需要配置数量）；
     // 电路端子：0 = 只能测量不可接线；未配置 = 主配置 rules.defaultConnectLimit（缺省 2）
-    this.connectLimit = td.type === 'pneumatic' ? 1
-      : (td.connectLimit !== undefined && td.connectLimit !== null
-        ? td.connectLimit
-        : ((G.config && G.config.rules && G.config.rules.defaultConnectLimit) || 2));
+    this.connectLimit = connectionLimit(td);
     this.allowLiveConnect = !!td.allowLiveConnect; // 允许带电接线（默认 false；true = 带电状态下仍可接线，如三相电源出线端子）
     this.faultLevel = td.faultLevel !== undefined ? td.faultLevel : 0;   // 导线接线故障等级（默认 0；数值越大越严格，大值=不设故障）
     this.parentInst = parentInst;

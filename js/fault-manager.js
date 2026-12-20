@@ -14,7 +14,11 @@ import { invalidateGraphCache } from './graph.js';   // 故障注入变化 → �
 const FaultType = { WIRE_BREAK: 'wire_break', ENTRY_OPEN: 'entry_open', ENTRY_STUCK: 'entry_stuck' };
 
 export class FaultManager {
-  constructor() { this.activeFault = null; this.mode = false; this.attempts = 0; }
+  constructor() {
+    this.activeFault = null; this.mode = false; this.attempts = 0;
+    this.levelIndex = null; this.levelName = null;   // 当前排故的难度（等级下标/名称）
+    this.records = [];   // 已完成排故记录（App 写入/清空；以当前线路为基础）
+  }
 
   /** 收集候选（maxLevel = 难度等级阈值，即主配置 faultLevels 数组下标：0=最简单，越大越难；level ≤ maxLevel 才候选） */
   collectCandidates(maxLevel = 0) {
@@ -63,19 +67,25 @@ export class FaultManager {
     return list;
   }
 
-  setRandomFault(maxLevel = 0) {
+  setRandomFault(maxLevel = 0, levelName = null) {
     const c = this.collectCandidates(maxLevel);
     if (!c.length) return null;
     this.activeFault = c[Math.floor(Math.random() * c.length)];
     this.mode = true; this.attempts = 0;
+    this.levelIndex = maxLevel;
+    this.levelName = levelName != null ? String(levelName)
+      : ((G.config && G.config.rules && G.config.rules.faultLevels && G.config.rules.faultLevels[maxLevel]) || String(maxLevel));
     invalidateGraphCache();
     return this.activeFault.label;
   }
 
   clearFault() { this.activeFault = null; this.mode = false; this.attempts = 0; invalidateGraphCache(); }
 
-  /** 排故成功：清除故障注入（电路恢复）但保持排故模式——窗口不自动关闭，用户点退出才结束 */
+  /** 排故成功：清除故障注入（电路恢复），但保持排故模式——窗口不自动关闭，用户点退出才结束 */
   resolveFault() { this.activeFault = null; this.attempts = 0; invalidateGraphCache(); }
+
+  /** 清空排故记录（当前线路变化时调用） */
+  clearRecords() { this.records = []; }
 
   /** 用户诊断：传入选中的 wireId 或 terminalId */
   checkDiagnosis(wireId, terminalId) {

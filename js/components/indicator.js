@@ -24,7 +24,7 @@ export class IndicatorInstance extends ComponentInstance {
     for (const e of this.pairEntries.loads) {
       const [a, b] = e.pairs[0] || [];
       let lit = false;
-      if (solve && a && b && v > 0) {
+      if (solve && a && b && v > 0 && !this._entryOpenFault('loads', e.key, 0)) {
         const u = solve.voltageBetween(a, b);                 // 异岛/悬空 → null
         // 亮灯阈值带 10% 额定容差（电源内阻分压使灯端电压略低于额定，如 24V 实测 23.997V）
         if (u !== null && u >= v * 0.9) {

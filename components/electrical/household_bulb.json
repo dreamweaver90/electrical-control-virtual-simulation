@@ -1,0 +1,113 @@
+{
+  "class": "IndicatorInstance",
+  "category": "家用照明与插座",
+  "id": "household_bulb",
+  "name": "灯泡",
+  "description": "40 W 灯泡，默认交流 220 V。顶部两个供电端子，通电点亮。",
+  "size": {
+    "width": 176,
+    "height": 204
+  },
+  "terminalHitRadius": 12,
+  "image": [
+    {
+      "id": "default",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='176' height='204' viewBox='0 0 176 204'><image href='images/household_bulb.png' x='0' y='23' width='176' height='176' /><image href='images/household.svg#bulb' width='176' height='204'/></svg>"
+    },
+    {
+      "id": "light",
+      "bind": "lit",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='176' height='204' viewBox='0 0 176 204'><image href='images/household.svg#bulb-on' width='176' height='204'/></svg>"
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "l": { "x": 52, "y": 13, "dir": "up", "tip": "L 相线" },
+        "n": { "x": 124, "y": 13, "dir": "up", "tip": "N 零线" }
+      },
+      "loads": {
+        "lamp": {
+          "pins": ["l", "n"],
+          "state": "lit",
+          "fault": {
+            "level": 1,
+            "types": ["open"]
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    "家用",
+    "照明",
+    "灯泡",
+    "40W"
+  ],
+  "params": [
+    {
+      "id": "lampType",
+      "label": "电源类型",
+      "type": "select",
+      "options": [
+        {
+          "value": "ac",
+          "label": "交流"
+        },
+        {
+          "value": "dc",
+          "label": "直流"
+        }
+      ],
+      "default": "ac",
+      "adjustable": true
+    },
+    {
+      "id": "lampVoltage",
+      "label": "额定电压",
+      "type": "number",
+      "unit": "V",
+      "min": 1,
+      "max": 690,
+      "step": 1,
+      "default": 220,
+      "adjustable": true
+    },
+    {
+      "id": "ratedPower",
+      "label": "220 V 下额定功率",
+      "type": "number",
+      "unit": "W",
+      "default": 40,
+      "decimals": 0,
+      "readonly": true
+    },
+    {
+      "id": "impedance",
+      "label": "等效电阻",
+      "type": "number",
+      "default": 1210,
+      "unit": "Ω",
+      "readonly": true,
+      "decimals": 2
+    },
+    {
+      "id": "lit",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "name",
+      "label": "名称",
+      "type": "text",
+      "default": "",
+      "adjustable": true,
+      "display": {
+        "x": 88,
+        "y": 189,
+        "fontSize": 13,
+        "class": "yellow-plate"
+      }
+    }
+  ]
+}

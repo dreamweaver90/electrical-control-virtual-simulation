@@ -4,8 +4,8 @@
 import { G } from './globals.js';
 import { ComponentFactory } from './components.js';
 import { invalidateGraphCache } from './graph.js';   // 实例增删 → 连通图缓存失效
-import { roundCorners } from './utils.js';
-import { wireCornerRadius } from './wire.js';       // 手动敷设拐点圆角半径（配置取值统一入口）
+import { catenaryPath, wireCurve, wirePolyline, sampleWirePath } from './wire.js';
+export { sampleWirePath };
 
 /** 颜色明暗调整（气管渐变描边用）：amt<0 变暗 / amt>0 变亮；hex 或 #hex */
 export function shadeColor(hex, amt) {
@@ -17,33 +17,16 @@ export function shadeColor(hex, amt) {
   return 'rgb(' + f((n >> 16) & 255) + ',' + f((n >> 8) & 255) + ',' + f(n & 255) + ')';
 }
 
-/**
- * 线标渲染辅助（纯几何，可独立测试）：
- * 把导线实际绘制路径采样为折线点列 ——
- *   手动敷设（拐点折线）：按 wiring.electrical.cornerRadius 圆角化后直取（与画布所见同一条曲线）；
- *   有线槽 auto 折线：直取路径点；
- *   悬链线（非有线槽且恰 4 点，绘制为三次贝塞尔）：按 t 采样 24 段；
- *   其余直线：直取。
- * @returns {Array<{x,y}>|null} 点数 < 2 返回 null
- */
-export function sampleWirePath(w, useDuct) {
-  const pts = w.path;
-  const n = pts ? pts.length : 0;
-  if (n < 2) return null;
-  if (w.mode === 'manual') return roundCorners(pts, wireCornerRadius());   // 手动导线：圆角折线（文字贴圆角走）
-  if (w.mode === 'auto' && useDuct && w.media !== 'pneumatic') return pts;   // 有线槽导线折线（气管恒悬链线）
-  if (n === 4) {                                         // 悬链线：三次贝塞尔采样
-    const out = [], STEPS = 24;
-    for (let i = 0; i <= STEPS; i++) {
-      const t = i / STEPS, mt = 1 - t;
-      out.push({
-        x: mt * mt * mt * pts[0].x + 3 * mt * mt * t * pts[1].x + 3 * mt * t * t * pts[2].x + t * t * t * pts[3].x,
-        y: mt * mt * mt * pts[0].y + 3 * mt * mt * t * pts[1].y + 3 * mt * t * t * pts[2].y + t * t * t * pts[3].y,
-      });
-    }
-    return out;
+/** 预览和成线共用。悬链线由首尾端点和两个控制点确定。 */
+function tracePath(ctx, points, curved) {
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, points[0].y);
+  if (curved) {
+    const [, a, b, end] = points;
+    ctx.bezierCurveTo(a.x, a.y, b.x, b.y, end.x, end.y);
+  } else {
+    for (let i = 1; i < points.length; i++) ctx.lineTo(points[i].x, points[i].y);
   }
-  return pts;                                            // 直线
 }
 
 /**
@@ -155,6 +138,15 @@ export class PanelManager {
   get innerW() { return this._pw - (this.useDuct ? this.ductW * 2 : 0); }
   get pad() { return this.useDuct ? 12 : 6; }
 
+  // 窗口收窄时保留已经摆放的器件所需宽度，允许水平平移查看。
+  _ductPanelWidth() {
+    let width = Math.min(this.wrapperEl.clientWidth, this.config.canvas?.canvasWidth || 3000);
+    for (const inst of this.instances.values()) {
+      width = Math.max(width, Math.ceil(inst.left + inst.cardW() + this.pad + this.ductW * 2));
+    }
+    return width;
+  }
+
   init(rc, ud) { this.rowCount = rc; this.useDuct = ud; this._build(); }
 
   _build() {
@@ -167,7 +159,7 @@ export class PanelManager {
 
     if (this.useDuct) {
       // ===== 有线槽：行布局（现有机制不变） =====
-      this._pw = Math.min(this.wrapperEl.clientWidth, this.config.canvas?.canvasWidth || 3000);
+      this._pw = this._ductPanelWidth();
       this.panelEl.style.width = this._pw + 'px';
       const VD = this.ductW, HD = this.ductH;
       const IW = this.innerW, RP = this.pad;
@@ -307,7 +299,7 @@ export class PanelManager {
   _ensureFreeArea(w, h) {
     if (this.useDuct) return;
     const fl = this.freeCfg;
-    const grow = (fl.growFactor !== undefined && fl.growFactor > 0) ? fl.growFactor : 1.5;
+    const grow = (Number.isFinite(fl.growFactor) && fl.growFactor > 1) ? fl.growFactor : 1.5;
     let changed = false;
     while (this._freeW < w) { this._freeW = Math.ceil(this._freeW * grow); changed = true; }
     while (this._freeH < h) { this._freeH = Math.ceil(this._freeH * grow); changed = true; }
@@ -316,11 +308,67 @@ export class PanelManager {
       this.panelEl.style.width = this._freeW + 'px';
       this.panelEl.style.height = this._freeH + 'px';
       this._resizeCanvas();
+      this._applyZoom();
     }
   }
   _addToRow(def, row, left) { const re = this._rowEl(row); if (!re) return null; const i = ComponentFactory.create(def, row); i.left = left; i.createDOM(); re.appendChild(i.el); this.instances.set(i.instanceId, i); invalidateGraphCache(); if (!this.rowMap.has(row)) this.rowMap.set(row, []); this.rowMap.get(row).push(i); this._occupy(row, left, i.cardW()); this._recalcRow(row); this._refreshAllWirePaths(); this._cb('added', i); return i; }
+  /** 历史中的 uid 只来自本会话。保留存活实例及其计时器、读数和 3D 视窗。 */
+  restoreInstances(snapshot, definitions) {
+    const previous = this.instances;
+    const next = new Map();
+    const placed = snapshot.components.map(c => {
+      const inst = previous.get(c.uid) ?? ComponentFactory.create(definitions.get(c.id), c.row);
+      inst.instanceId = c.uid;
+      next.set(c.uid, inst);
+      return inst;
+    });
+    for (const [id, inst] of previous) {
+      if (next.has(id)) continue;
+      inst.destroy?.();
+      inst.el?.remove();
+      this._cb('removed', inst);
+    }
+    const oldDuct = this.useDuct, oldRows = this.rowCount;
+    this.instances = next;
+    this.useDuct = snapshot.layout === 'duct';
+    for (const [index, inst] of placed.entries()) {
+      const c = snapshot.components[index];
+      inst.rowIndex = this.useDuct ? c.row : 0;
+      inst.left = c.left;
+      inst.top = this.useDuct ? 0 : c.y;
+      if (this.useDuct) this.rowCount = Math.max(this.rowCount, c.row + 1);
+    }
+    invalidateGraphCache();
+    this._rebuildMap();
+    this._syncRowInput();
+    const { scrollLeft, scrollTop } = this.wrapperEl;
+    if (this.useDuct !== oldDuct || this.rowCount !== oldRows) {
+      this._build();
+    } else {
+      // 同布局直接复用面板和画布，避免撤回一次接线就重建整盘。
+      this._restore();
+      if (this.useDuct) {
+        this._rebuildFreeSpace();
+        for (let r = 0; r < this.rowCount; r++) this._recalcRow(r);
+        this._resizePanel();
+      }
+      this._applyZoom();
+    }
+    if (!this.useDuct) {
+      for (const inst of placed) {
+        const { w, h } = this._freeSize(inst);
+        this._ensureFreeArea(inst.left + w + 10, inst.top + h + 10);
+      }
+    }
+    this.wrapperEl.scrollLeft = scrollLeft;
+    this.wrapperEl.scrollTop = scrollTop;
+    for (const inst of placed) if (!previous.has(inst.instanceId)) this._cb('added', inst);
+    return placed;
+  }
+
   removeInstance(iid) {
     const i = this.instances.get(iid); if (!i) return;
+    if (G.wiring?.selectedTerminal?.parentInst === i) G.wiring.cancelSelection();
     if (typeof i.destroy === 'function') i.destroy();   // 实例销毁钩子（3D 窗/外部资源释放）
     if (i.el) i.el.remove();
     this.instances.delete(iid);
@@ -456,20 +504,22 @@ export class PanelManager {
     return this.termAtClient(c.x, c.y);
   }
 
-  /** ★ 刷新所有导线路径（行高变化/器件移动/删除后调用）。
-   *  按每根导线自身的创建模式（w.mode）决定，而不是全局当前敷设模式：
-   *    auto 导线（含场景导线）路径始终由端子实时位置推导——有线槽 = 线槽路由、无线槽 = 悬链线，
-   *    器件增删导致行高变化后自动跟随端子；manual 导线是用户逐个点下的拐点折线，保持不动（端点随器件拖动）。
-   *  （修复：场景导线以 auto 创建，若当前敷设模式为"手动"，旧逻辑跳过重算 → 行高变化后导线脱离端子）
-   *  onlyInst：只重算与该实例相连的导线（动画端子每 tick 移动时用——只受影响连接线，避免全盘重算+layout 抖动） */
+  /** 手动线保留拐点，自动线重算整条路径。移动端子时仅刷新相连的导线。 */
   _refreshAllWirePaths(onlyInst) {
     const wm = G.wiring; if (!wm) return;
     for (const w of wm.wires.values()) {
-      if (w.mode !== 'auto') continue;
       if (onlyInst && w.t1.parentInst !== onlyInst && w.t2.parentInst !== onlyInst) continue;
+      if (w.mode === 'manual') {
+        // 行高变化也会移动其他元件的端子，保留手动拐点，只更新首尾。
+        if (w.path.length >= 2) {
+          w.path[0] = w.t1.panelPos();
+          w.path[w.path.length - 1] = w.t2.panelPos();
+        }
+        continue;
+      }
       // 气管恒悬链线（无论有/无线槽布局）；电路按布局走线槽/悬链线
       if (this.useDuct && w.media !== 'pneumatic') { w.path = wm._ductRoute(w.t1, w.t2, w); }
-      else { w.path = wm._catenaryPath(w.t1.panelPos(), w.t2.panelPos()); }
+      else { w.path = catenaryPath(w.t1.panelPos(), w.t2.panelPos()); }
     }
     this._redrawWires();
   }
@@ -485,7 +535,16 @@ export class PanelManager {
   /** ★ 窗口缩放：仅更新宽度布局与画布，不重建 DOM（保留选中/预览状态） */
   _resizePanel() {
     if (!this.panelEl) return;
-    const w = Math.min(this.wrapperEl.clientWidth, this.config.canvas?.canvasWidth || 3000);
+    if (!this.useDuct) {
+      // 自由布局只扩展操作区，不能把画布缩成窗口宽度。
+      const fl = this.freeCfg;
+      this._ensureFreeArea(this.wrapperEl.clientWidth * (fl.widthScale || 2),
+                           this.wrapperEl.clientHeight * (fl.heightScale || 5));
+      this._applyZoom();
+      this._refreshAllWirePaths();
+      return;
+    }
+    const w = this._ductPanelWidth();
     if (w === this._pw) { this._redrawWires(); return; }
     this._pw = w;
     this.panelEl.style.width = w + 'px';
@@ -497,11 +556,11 @@ export class PanelManager {
     const ct = this.panelEl.querySelector('.panel-content');
     if (ct) ct.style.margin = '0 ' + VD + 'px';
     for (const row of this.panelEl.querySelectorAll('.panel-row')) row.style.width = IW + 'px';
-    this._resizeCanvas();
-    // auto 导线重算路径（线槽/悬链线由端子实时位置推导）；manual 导线按宽度比例重映射（修复线槽宽度变化错位）
-    this._refreshAllWirePaths();
+    this._ductGeom = null;
+    this._rebuildFreeSpace();
     this._remapManualWires();
-    this._redrawWires();
+    this._refreshAllWirePaths();
+    this._applyZoom();
   }
 
   /** 手动导线窗口缩放重映射：端点重取端子实时位置，中间拐点 x 按新旧宽度比例缩放 */
@@ -541,7 +600,16 @@ export class PanelManager {
     });
   }
   _redrawWires() { this._resizeCanvas(); const ctx = this.wireCtx; if (!ctx) return; ctx.clearRect(0, 0, this.wireCanvas.width, this.wireCanvas.height); if (this.hideWires) return; const wm = G.wiring; if (!wm) return; const hwid = wm.hoveredWireId; let ss = null; if (hwid) { const hw = wm.wires.get(hwid); if (hw) ss = wm._samePotential(hw); } const cfg = G.config.render || {}; for (const w of wm.wires.values()) { let a = 1; if (hwid) { if (w.id === hwid) a = 1; else if (ss && ss.has(w.id)) a = cfg.hoverOpacitySameGroup || 0.5; else a = cfg.hoverOpacityUnrelated || 0.15; } ctx.globalAlpha = a; this._dw(ctx, w); } ctx.globalAlpha = 1;
-    if (wm.selectedTerminal && wm.tempPath.length >= 2) { const tp = wm.tempPath, ic = wm._previewMode === 'catenary'; const media = wm.selectedTerminal.type === 'pneumatic' ? 'pneumatic' : 'electrical'; ctx.strokeStyle = media === 'pneumatic' ? wm.currentPneuColor : wm.currentColor; ctx.lineWidth = (((G.config.wiring || {})[media] || G.config.wiring.electrical).thickness || 5); ctx.setLineDash([]); ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(tp[0].x, tp[0].y); if (ic && tp.length >= 4) ctx.bezierCurveTo(tp[1].x, tp[1].y, tp[2].x, tp[2].y, tp[3].x, tp[3].y); else for (let i = 1; i < tp.length; i++) ctx.lineTo(tp[i].x, tp[i].y); ctx.stroke(); } }
+    if (wm.selectedTerminal && wm.tempPath.length >= 2) {
+      const media = wm.selectedTerminal.type === 'pneumatic' ? 'pneumatic' : 'electrical';
+      ctx.strokeStyle = media === 'pneumatic' ? wm.currentPneuColor : wm.currentColor;
+      ctx.lineWidth = ((G.config.wiring[media] || G.config.wiring.electrical).thickness || 5);
+      ctx.setLineDash([]);
+      ctx.lineCap = ctx.lineJoin = 'round';
+      tracePath(ctx, wm.tempPath, wm._previewMode === 'catenary');
+      ctx.stroke();
+    }
+  }
   _dw(ctx, w) {
     if (w.path.length < 2) return;
     ctx.lineCap = ctx.lineJoin = 'round';
@@ -567,31 +635,10 @@ export class PanelManager {
     }
   }
 
-  /**
-   * 该导线是否按三次贝塞尔（悬链线 4 点）绘制：
-   *   手动敷设 = 拐点折线（渲染时圆角化）——恒不贝塞尔；
-   *   自动 + 有线槽（电路）= 线槽路由折线；
-   *   其余（气管恒悬链线、无线槽自动敷设）= 悬链线。
-   * 渲染 _strokePath / 悬停命中 / 线标采样三处共用，避免"4 点折线被当成悬链线"。
-   */
-  isCatenaryWire(w) {
-    if (!w || w.mode === 'manual') return false;   // 手动敷设 = 拐点折线（渲染时圆角化）
-    if (w.path.length !== 4) return false;         // 悬链线恒 4 点
-    if (w.media === 'pneumatic') return true;      // 气管恒悬链线
-    return !(w.mode === 'auto' && this.useDuct);   // 有线槽电路 = 线槽折线；无线槽 = 悬链线
-  }
-
-  /** 只构建路径不落笔（气管多层描边复用同一路径；气管恒贝塞尔悬链线，不看线槽布局） */
+  /** 气管的多层描边及电气导线使用相同的路径规则。 */
   _strokePath(ctx, w) {
-    ctx.beginPath();
-    ctx.moveTo(w.path[0].x, w.path[0].y);
-    if (this.isCatenaryWire(w)) {
-      ctx.bezierCurveTo(w.path[1].x, w.path[1].y, w.path[2].x, w.path[2].y, w.path[3].x, w.path[3].y);
-      return;
-    }
-    // 手动敷设导线：拐点按 wiring.electrical.cornerRadius 现场圆角化（拐点本身不画任何标记）
-    const pts = w.mode === 'manual' ? roundCorners(w.path, wireCornerRadius()) : w.path;
-    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    const curve = wireCurve(w, this.useDuct);
+    tracePath(ctx, curve || wirePolyline(w), !!curve);
   }
 
   /** 线标渲染：导线两端各一个，文字**顺着导线走向**逐字符贴线绘制（随折点/悬链线弯折），不翻转（两头同向阅读）。

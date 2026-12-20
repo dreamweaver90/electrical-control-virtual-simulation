@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="114" height="300" viewBox="0 0 114 300" font-family="Arial, sans-serif">
+  <title>施耐德 RXM 双转换继电器与八端子底座</title>
+  <!-- 首屏为释放状态，三个同尺寸视图分别供手动拨片、机械窗和 LED 叠加。 -->
+  <view id="raised" viewBox="114 0 114 300"/>
+  <view id="engaged" viewBox="228 0 114 300"/>
+  <view id="lit" viewBox="342 0 114 300"/>
+  <defs>
+    <linearGradient id="socket" x1=".3" x2=".6" y2="1">
+      <stop stop-color="#070a0e"/><stop offset=".46" stop-color="#12161a"/>
+      <stop offset=".83" stop-color="#303639"/><stop offset="1" stop-color="#090b0e"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".18" x2=".79" y2="1">
+      <stop stop-color="#565c5d"/><stop offset=".14" stop-color="#feffff"/>
+      <stop offset=".28" stop-color="#e5ecef"/><stop offset=".46" stop-color="#828a8b"/>
+      <stop offset=".6" stop-color="#495055"/><stop offset=".79" stop-color="#b4c0c0"/>
+      <stop offset=".95" stop-color="#696864"/><stop offset="1" stop-color="#303432"/>
+    </linearGradient>
+    <linearGradient id="zinc" x1=".12" y1=".09" x2=".9" y2=".92">
+      <stop stop-color="#f8fcf8"/><stop offset=".13" stop-color="#c3c9c6"/>
+      <stop offset=".27" stop-color="#8c989c"/><stop offset=".45" stop-color="#dde4e3"/>
+      <stop offset=".54" stop-color="#bcc7ca"/><stop offset=".71" stop-color="#79858a"/>
+      <stop offset=".85" stop-color="#a2afb0"/><stop offset="1" stop-color="#d7d7cb"/>
+    </linearGradient>
+    <linearGradient id="slot" x1="0" y1=".6" x2="1" y2=".48">
+      <stop stop-color="#414a4e"/><stop offset=".35" stop-color="#0e171d"/>
+      <stop offset=".6" stop-color="#030b10"/><stop offset="1" stop-color="#465158"/>
+    </linearGradient>
+    <g id="screw">
+      <circle r="10.7" cy=".45" fill="#030506"/>
+      <circle r="10.35" fill="url(#edge)" stroke="#1d2428" stroke-width=".4"/>
+      <circle r="9.3" fill="url(#zinc)" stroke="#f4f8f0" stroke-opacity=".48" stroke-width=".45"/>
+      <path d="M-9.4-2.5A9.8 9.8 0 0 1 2-9.5" fill="none" stroke="#fff" stroke-width=".7"/>
+      <path d="M-6.3-6.3 6.3 6.3M-6.3 6.3 6.3-6.3" stroke="#43575b" stroke-width="1" opacity=".64"/>
+      <path d="M-6.6-6 6 6.6M-6 6.6 6.6-6" stroke="#f8ffff" stroke-width=".48"/>
+      <path d="M-1.95-9.9H1.95L2.06-4.2 3.9-2.1 6.6-1.86V1.86L3.9 2.1 2.06 4.2 1.95 9.9H-1.95L-2.06 4.2-3.9 2.1-6.6 1.86V-1.86L-3.9-2.1-2.06-4.2Z"
+            fill="url(#slot)" stroke="#f8ffff" stroke-width=".47"/>
+      <path d="M-1.5-9.9H1.45V-5.8L.7-4.3H-1.5ZM-1.5 9.9H1.45V5.8L.7 4.3H-1.5Z" fill="#475056"/>
+      <path d="M-1.25-9.8V-4L-3.6-1.55H-6.3M-1.25 9.8V4L-3.6 1.55H-6.3" stroke="#101920" stroke-width=".82" fill="none"/>
+      <path d="M-1.6-5.7H1.6L1-2 2.2-1 5.8-1.5V1.5L2.2 1 1 2 1.6 5.7H-1.6L-1 2-2.2 1-5.8 1.5V-1.5L-2.2-1-1-2Z" fill="#0b171e"/>
+      <path d="M-5.7 1.5-2.2 1-1 2-1.6 5.7M1.6 5.7 1 2 2.2 1 5.7 1.5" fill="none" stroke="#68818b" stroke-width=".6"/>
+      <path d="M-.9-.9 0-1.6 1.05-.8.8.8 0 1.4-1 .6Z" fill="#38494e"/>
+    </g>
+    <g id="terminal">
+      <circle r="13.6" fill="#13171d" stroke="#0a0c0f" stroke-width=".7"/>
+      <circle r="12.8" fill="url(#socket)" stroke="#535b62" stroke-width=".6"/>
+      <circle r="11.25" fill="#010305"/>
+      <use href="#screw"/>
+    </g>
+    <linearGradient id="rail">
+      <stop stop-color="#0b0c10"/><stop offset=".12" stop-color="#60636c"/>
+      <stop offset=".31" stop-color="#373940"/><stop offset=".82" stop-color="#212226"/>
+      <stop offset="1" stop-color="#090b0e"/>
+    </linearGradient>
+    <linearGradient id="bedding" x2=".08" y2="1">
+      <stop stop-color="#56565e"/><stop offset=".07" stop-color="#29292e"/>
+      <stop offset=".69" stop-color="#1c1c21"/><stop offset="1" stop-color="#0b0c11"/>
+    </linearGradient>
+    <linearGradient id="socketFace" x1=".32" y1="0" x2=".7" y2="1">
+      <stop stop-color="#3b3b42"/><stop offset=".2" stop-color="#25252c"/>
+      <stop offset=".72" stop-color="#191a20"/><stop offset="1" stop-color="#282a31"/>
+    </linearGradient>
+    <linearGradient id="latch" x2="0" y2="1">
+      <stop stop-color="#690d08"/><stop offset=".52" stop-color="#cf2614"/>
+      <stop offset=".82" stop-color="#ff4922"/><stop offset="1" stop-color="#ad1e0a"/>
+    </linearGradient>
+    <linearGradient id="label" x2=".8" y2="1">
+      <stop stop-color="#fffef4"/><stop offset=".68" stop-color="#eeeede"/><stop offset="1" stop-color="#deded0"/>
+    </linearGradient>
+    <linearGradient id="lever" x1=".06" y1="0" x2=".61" y2="1">
+      <stop stop-color="#20dc7c"/><stop offset=".12" stop-color="#12bc61"/>
+      <stop offset=".62" stop-color="#13b964"/><stop offset=".96" stop-color="#0ea957"/>
+      <stop offset="1" stop-color="#068046"/>
+    </linearGradient>
+    <linearGradient id="lip" x2="0" y2="1">
+      <stop stop-color="#008445"/><stop offset=".17" stop-color="#4bf795"/>
+      <stop offset=".36" stop-color="#19dc75"/><stop offset=".75" stop-color="#02b95d"/>
+      <stop offset="1" stop-color="#08733a"/>
+    </linearGradient>
+    <linearGradient id="plunger" x1=".18" x2=".77" y2="1">
+      <stop stop-color="#21bed3"/><stop offset=".2" stop-color="#1395b3"/>
+      <stop offset=".71" stop-color="#046d8b"/><stop offset="1" stop-color="#00465b"/>
+    </linearGradient>
+    <linearGradient id="guide">
+      <stop stop-color="#0d1116"/><stop offset=".13" stop-color="#42494d"/>
+      <stop offset=".29" stop-color="#20252b"/><stop offset=".77" stop-color="#272f34"/>
+      <stop offset=".91" stop-color="#42494c"/><stop offset="1" stop-color="#080b0c"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".06" y1="0" x2=".88" y2="1">
+      <stop stop-color="#3d4447"/><stop offset=".35" stop-color="#30373b"/>
+      <stop offset=".81" stop-color="#2a3034"/><stop offset="1" stop-color="#202529"/>
+    </linearGradient>
+    <linearGradient id="test" x2="0" y2="1">
+      <stop stop-color="#05070a"/><stop offset=".43" stop-color="#181c23"/>
+      <stop offset=".7" stop-color="#3b3e43"/><stop offset=".91" stop-color="#0a0c0f"/>
+    </linearGradient>
+    <linearGradient id="flag" x1="0" y1=".42" x2="1" y2=".54">
+      <stop stop-color="#201b1b"/><stop offset=".28" stop-color="#352823"/>
+      <stop offset=".47" stop-color="#797168"/><stop offset=".69" stop-color="#312b25"/>
+      <stop offset="1" stop-color="#181a1c"/>
+    </linearGradient>
+    <linearGradient id="orange" x2=".08" y2="1">
+      <stop stop-color="#a7550a"/><stop offset=".22" stop-color="#ff9917"/>
+      <stop offset=".77" stop-color="#ffc238"/><stop offset="1" stop-color="#da7104"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#43ff65" stop-opacity=".76"/><stop offset=".56" stop-color="#0dff62" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#07ff53" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="led" cx=".38" cy=".28" r=".75">
+      <stop stop-color="#72aa97"/><stop offset=".45" stop-color="#206355"/>
+      <stop offset=".82" stop-color="#10463d"/><stop offset="1" stop-color="#08221e"/>
+    </radialGradient>
+
+    <!-- 对角的两个通孔用于安装，不设接线热区。 -->
+    <g id="baseEnd">
+      <path d="M5 85V41L6.5 38V6L11 1.5H108V41L109 44V85Z
+               M12.5 16V21A9.5 9.5 0 0 0 31.5 21V16A9.5 9.5 0 0 0 12.5 16Z"
+            fill-rule="evenodd" fill="url(#socketFace)" stroke="#111215" stroke-width="1.2"/>
+      <path d="M13 22A9 9 0 0 0 31 22" fill="none" stroke="#7a7c82" stroke-width=".9"/>
+      <path d="M7 37H38V3H106V39H7ZM8 43H40V77H8ZM74 43H106V77H74Z"
+            fill="url(#bedding)" stroke="#0c0c10" stroke-width=".8"/>
+      <path d="M41 5H73M76 5H105M7 40H37M9 44H40M74 44H105" stroke="#707279" stroke-width=".85"/>
+      <path d="M39 40H76V57H71V68H43V57H39Z" fill="#101116" stroke="#36373e"/>
+      <path d="M45 43H69V64H45Z" fill="url(#bedding)"/>
+      <path d="M41 70H73V82H41Z" fill="#232328" stroke="#121319"/>
+      <rect x="47" y="73" width="20" height="4.4" rx="1.1" fill="#090a0d" stroke="#45454a" stroke-width=".7"/>
+      <path d="M48 76H65" stroke="#5d6168" stroke-width=".75"/>
+      <path d="M37 1H41V39H37ZM73 1H77V39H73ZM105 1H109V42H105Z" fill="url(#rail)"/>
+      <path d="M4 43H9V83H4ZM36.5 40H41V69H36.5ZM73 40H77.5V69H73ZM105 43H110V83H105Z" fill="url(#rail)"/>
+      <path d="M4 44H9M37 42H41M73 42H77M105 44H110M37 2H41M73 2H77M105 2H109" stroke="#777a80" stroke-width="1"/>
+    </g>
+  </defs>
+
+  <!-- 红色导轨卡扣与上下错层端子座 -->
+  <path d="M22 287H69V292L60 299H33L22 292Z" fill="url(#latch)" stroke="#842014" stroke-width=".8"/>
+  <path d="M32 296H60" stroke="#ff8161" stroke-width=".85"/>
+  <rect x="4" y="78" width="106" height="137" rx="2" fill="url(#bedding)" stroke="#131417"/>
+  <use href="#baseEnd"/>
+  <use href="#baseEnd" transform="rotate(180 57 146.5)"/>
+  <use href="#terminal" x="57" y="18"/>
+  <use href="#terminal" x="92" y="18"/>
+  <use href="#terminal" x="22" y="57"/>
+  <use href="#terminal" x="92" y="57"/>
+  <use href="#terminal" x="22" y="236"/>
+  <use href="#terminal" x="92" y="236"/>
+  <use href="#terminal" x="22" y="275"/>
+  <use href="#terminal" x="57" y="275"/>
+  <g font-size="9.3" text-anchor="middle" fill="#fcfcfc" font-weight="bold">
+    <text x="57" y="39.5">4 NC</text><text x="92" y="39.5">1 NC</text>
+    <text x="22" y="79.5">8 NO</text><text x="92" y="79.5">5 NO</text>
+    <text x="24" y="220.5">12 COM</text><text x="92" y="220.5">9 COM</text>
+    <text x="22" y="259.5">14 A1</text><text x="57" y="259.5">13 A2</text>
+  </g>
+
+  <!-- 深灰正面。左上拨片、右上机械窗、左下铭牌、右下 LED。 -->
+  <rect x="4" y="87" width="106" height="119" rx="1.5" fill="url(#rail)" stroke="#101116" stroke-width="1.2"/>
+  <path d="M5 98H109V114H5ZM5 181H109V196H5Z" fill="#08090c"/>
+  <rect x="8.5" y="83" width="97" height="127" rx="4" fill="url(#face)" stroke="#15181b" stroke-width="1.2"/>
+  <path d="M10 206V88Q10 84.4 13.5 84.4H100.5Q104 84.4 104 88" fill="none" stroke="#707779" stroke-width="1.1"/>
+  <path d="M12 208.6H100Q104 208.6 104 205V88" stroke="#171b1e" stroke-width="1.5" fill="none"/>
+  <path d="M13 207.4H100" stroke="#454b4d" stroke-width=".7"/>
+
+  <!-- 试验拨片平放时，露出蓝色锁舌。 -->
+  <path d="M15 87H54V145C54 158 15 158 15 145Z" fill="#101518" stroke="#414749" stroke-width=".8"/>
+  <path d="M16 125H53V145C53 154 16 154 16 145Z" fill="url(#guide)" opacity=".6"/>
+  <path d="M12.5 110H56V116H12.5Z" fill="url(#edge)" stroke="#080a0e" stroke-width=".6"/>
+  <rect x="16.5" y="89" width="36" height="55.5" rx="1.2" fill="url(#lever)" stroke="#00562e" stroke-width=".85"/>
+  <path d="M17.6 141V90.4H51.4" fill="none" stroke="#51e394" stroke-width=".8" opacity=".65"/>
+  <path d="M18 95H51" stroke="#0b9851" stroke-width=".6"/>
+  <rect x="25" y="86" width="19" height="29" rx="3.4" fill="#07834c" stroke="#21b870" stroke-width=".8"/>
+  <rect x="27" y="87.2" width="15" height="25.4" rx="2" fill="#081b1d"/>
+  <rect x="28.5" y="89" width="12" height="20" rx="1.7" fill="url(#plunger)" stroke="#014b57" stroke-width=".65"/>
+  <path d="M29.4 106V91Q29.4 90 30.4 90H39" stroke="#2cd0dc" fill="none" stroke-width=".65"/>
+  <circle cx="34.5" cy="96.5" r="4.3" fill="#041418" stroke="#0286a0" stroke-width=".6"/>
+  <path d="M30 107H39" stroke="#027390" stroke-width="1.25"/>
+
+  <!-- 机械指示窗 -->
+  <path d="M58 84H102V134H58Z" fill="#22272a" stroke="#43494b" stroke-width=".7"/>
+  <path d="M58 85L64 89V127L58 134Z" fill="#191e22"/>
+  <path d="M58 134L64 127H102V134Z" fill="#33393c"/>
+  <path d="M64 85H103V127H64Z" fill="url(#socketFace)"/>
+  <rect x="66.5" y="88" width="33" height="7.8" rx="1.4" fill="url(#test)" stroke="#080a0b"/>
+  <path d="M68 94.5H97" stroke="#697177" stroke-width=".65"/>
+  <rect x="68" y="100.2" width="30" height="16" rx="1.8" fill="#121417" stroke="#3e4347"/>
+  <rect x="69.5" y="101.6" width="27" height="13" rx=".8" fill="url(#edge)" stroke="#090d0f" stroke-width=".75"/>
+  <rect x="71" y="103" width="24" height="10.3" rx=".5" fill="url(#flag)" stroke="#494545" stroke-width=".45"/>
+  <path d="M71 103.4H95V105L71 108Z" fill="#f6fbff" opacity=".17"/>
+  <path d="M72 112.5H94" stroke="#ede3d7" stroke-opacity=".65" stroke-width=".7"/>
+
+  <g fill="#cbd0d0" text-anchor="end" font-weight="bold">
+    <text x="99" y="147.5" font-size="10.7" font-weight="500">RXM</text>
+    <text x="99" y="165.5" font-size="13" letter-spacing="-.55">Schneider</text>
+    <text x="99" y="174.2" font-size="8.7" letter-spacing=".6">Electric</text>
+  </g>
+  <g transform="translate(52 171)" fill="#cbd0d0">
+    <path d="M-6 1Q-5-4 0-4H6Q5 4-1 4H-6Z"/>
+    <path d="M2-3H.8Q-.6-3-.8-1.5L-1 1Q-1.3 3-3 3M-7-.7H-3M1.5.8H6" fill="none" stroke="#303539" stroke-width="1.4"/>
+  </g>
+
+  <rect x="12.7" y="178.2" width="58.6" height="24.6" rx="2" fill="#0d1012" stroke="#444849" stroke-width=".8"/>
+  <rect x="14.3" y="179.5" width="55.4" height="21.8" rx="1.4" fill="url(#label)" stroke="#a7a79c" stroke-width=".6"/>
+  <path d="M15 200V180.4H68.5" stroke="#fffff8" stroke-width=".7" fill="none"/>
+
+  <!-- 绿色指示灯的透明镜片。仅线圈得电时显示点亮层。 -->
+  <g transform="translate(88 190.5)">
+    <rect x="-10.5" y="-10.5" width="21" height="21" rx="1.2" fill="url(#edge)" stroke="#232831"/>
+    <path d="M-9.5 9V-9.5H9M9-9V9H-9" fill="none" stroke="#f0f5f8" stroke-width=".6"/>
+    <path d="M-9-9 9 9M9-9-9 9" stroke="#505357" opacity=".5" stroke-width="1.4"/>
+    <circle r="8.7" fill="url(#zinc)" stroke="#fafbfe" stroke-width=".6"/>
+    <circle r="6.6" fill="url(#led)" stroke="#2e3737" stroke-width="1.3"/>
+    <path d="M-5-2Q-4-5-1-5" stroke="#def2eb" stroke-linecap="round" stroke-width="1.35" fill="none" opacity=".8"/>
+  </g>
+
+  <!-- 强制时绿色拨片绕上端抬起，正面只看到窄边和下面的蓝色机构。 -->
+  <g transform="translate(114 0)">
+    <path d="M15.5 86H53.5V145C53.5 157 15.5 157 15.5 145Z" fill="url(#guide)" stroke="#151c1e" stroke-width=".7"/>
+    <rect x="17" y="90" width="35" height="34" rx="2.8" fill="#0a1821"/>
+    <path d="M18 92H51V116L48 120H21L18 116Z" fill="url(#plunger)" stroke="#083248" stroke-width="1.1"/>
+    <path d="M19 96H50V109L47 115H22L19 109Z" fill="#086d98"/>
+    <path d="M20 100V113L22 117H47L49 114V100" fill="none" stroke="#4b99ad" stroke-width="1"/>
+    <path d="M17 122H52V138L47 145H22L17 138Z" fill="#161b1d"/>
+    <path d="M17 140L21 145H48L52 140V145Q49 153 34.5 153Q20 153 17 145Z" fill="#343c3e"/>
+    <rect x="24.5" y="116.5" width="20" height="23" rx="1.7" fill="#111619" stroke="#555c5f" stroke-width=".7"/>
+    <rect x="26.2" y="118.2" width="16.6" height="17.8" rx="1" fill="url(#face)" stroke="#14191d" stroke-width=".65"/>
+    <path d="M27 135V119H42" fill="none" stroke="#656b70" stroke-width=".75"/>
+    <path d="M17 97H52V105L17 101Z" fill="#001122" opacity=".52"/>
+    <rect x="15.3" y="85.8" width="38.4" height="12.1" rx="3.2" fill="#054428"/>
+    <rect x="15" y="85.5" width="39" height="10.5" rx="3" fill="url(#lip)" stroke="#02834a" stroke-width=".65"/>
+    <path d="M17 89Q17 87.2 19 87.2H50.5" stroke="#a6ffc4" stroke-width=".85" fill="none"/>
+    <path d="M18 95H50.5" stroke="#0c8a48" stroke-width=".85"/>
+  </g>
+
+  <!-- 机械窗随吸合改变，LED 只随线圈得电点亮。 -->
+  <g transform="translate(228 0)">
+    <rect x="71" y="103" width="24" height="10.3" rx=".5" fill="url(#orange)"/>
+    <path d="M71 103.7H95V105.4L71 108.4Z" fill="#fff4bd" opacity=".52"/>
+    <path d="M72 112H94" stroke="#ffdf88" stroke-width=".6"/>
+  </g>
+  <g transform="translate(342 0)">
+    <g transform="translate(88 190.5)">
+      <circle r="16" fill="url(#glow)"/>
+      <circle r="6.3" fill="#16ff46"/>
+      <circle r="4.4" fill="#97ff8b"/>
+      <circle cx="-1.5" cy="-1.5" r="2.6" fill="#efffdb"/>
+    </g>
+  </g>
+</svg>

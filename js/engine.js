@@ -10,6 +10,8 @@ import { buildGraph } from './graph.js';
 import { solveNetwork } from './solver.js';
 import { computePneumatics } from './pneumatic.js';
 
+const scanIntervalMs = () => G.config.simulation?.refreshIntervalMs || 20;
+
 /* ================================================================
    仿真引擎
    ================================================================ */
@@ -25,8 +27,7 @@ export class SimulationEngine {
   /** 启动周期扫描 */
   start() {
     if (this._timer) return;
-    const interval = G.config.simulation.refreshIntervalMs || 50;
-    this._timer = setInterval(() => this._tick(), interval);
+    this._timer = setInterval(() => this._tick(), scanIntervalMs());
   }
 
   /** 停止扫描 */
@@ -54,9 +55,9 @@ export class SimulationEngine {
       if (!panel || !wm) return;
 
       this._tickCount++;
-      // 电气时序仿真时间（tick 计数 × 名义周期；与 start() 的 setInterval、电机积分的 dt 同读
-      // 主配置 simulation.refreshIntervalMs——改周期三处一致，不出现两套时钟。机械积分/UI 告警计时用墙钟）
-      const tickMs = this._tickCount * (G.config.simulation.refreshIntervalMs || 50);
+      // 电气与执行机构共用固定步长，页面节流时不补算墙钟间隔。
+      const interval = scanIntervalMs();
+      const tickMs = this._tickCount * interval;
       const prevSolve = G.solveResult;       // 上一 tick 求解结果（跳闸判定消费，单次扫描不迭代）
 
       // 找全部电源实例（power 能力识别，与 class/type 无关）
@@ -90,13 +91,14 @@ export class SimulationEngine {
       //    结果挂 G.solveResult：节点电位 + 全部支路电流（一次求解，O(支路数)）
       const solve = solveNetwork(powerInsts);
       G.solveResult = solve;
+      const ctx = { solve, tickMs, dt: interval / 1000 };
 
       // ⑤ 扫描每个器件（线圈得电/整流器输入/热继电器过载/电机绕组电压读 solve）
       //    逐器件容错：单个器件抛错不拖垮本 tick 剩余 scan/气路段/告警栈/万用表刷新。
       //    返回 true = 状态有变化 → 引擎集中 refreshDisplay（消除"改状态忘刷新"类 bug 的土壤）
       for (const i of panel.instances.values()) {
         try {
-          if (i.scan(graph, { solve, tickMs }) && typeof i.refreshDisplay === 'function') i.refreshDisplay();
+          if (i.scan(graph, ctx) && typeof i.refreshDisplay === 'function') i.refreshDisplay();
         }
         catch (e) { console.error('器件扫描异常 [' + (i.definition && i.definition.id || '?') + ']:', e); }
       }
@@ -110,7 +112,7 @@ export class SimulationEngine {
         G.pneumatics = pn;
         for (const i of panel.instances.values()) {
           if (!i.scanPneumatic) continue;
-          try { i.scanPneumatic(pn); }
+          try { i.scanPneumatic(pn, ctx); }
           catch (e) { console.error('气路器件扫描异常 [' + (i.definition && i.definition.id || '?') + ']:', e); }
         }
       } catch (e) { console.error('气路仿真异常:', e); }
@@ -194,7 +196,7 @@ export class SimulationEngine {
    * 跳闸判定（数值层电流）：闭合断路器触头支路电流 > rules.tripCurrent（短路电流由源内阻限流，
    *   可达数千 A；正常支路电流仅 A 级）→ 跳闸——覆盖并联/分叉支路各自短路、且正常支路断路器不误跳。
    *   ★ 电流判定消费上一 tick 求解结果（@param prevSolve）：单次扫描不迭代，短路持续/无新跳闸的
-   *     tick 不再重复求解；跳闸反应滞后 1 tick（50ms），与触点 when 求值的滞后惯例一致。
+   *     tick 不再重复求解；跳闸反应滞后 1 tick，与触点 when 求值的滞后惯例一致。
    *   混域短路（AC×DC，solveNetwork 跳过）无电流 → 退回结构层"触点两端在同一短路分量"（唯一路径可识别）。
    * @param {UnionFind} graph 本 tick 结构图
    * @param {ComponentInstance[]} powerInsts

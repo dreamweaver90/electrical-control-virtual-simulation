@@ -36,7 +36,6 @@ export class SlideTableInstance extends ComponentInstance {
 
   constructor(def, rowIndex) {
     super(def, rowIndex);
-    this._lastTick = null;      // 位置积分基准时刻（真实时间，防 tick 抖动）
     this._lastRpm = { x: 0, y: 0 };
     this._win = null;           // 3D 悬浮窗 DOM（null = 关）
     this._winDragDispose = null;   // 悬浮窗拖动监听 dispose（关窗时摘除，防 document 监听累积）
@@ -61,10 +60,7 @@ export class SlideTableInstance extends ComponentInstance {
    * 双轴独立积分 dpos = (rpm/1000)·dt/strokeTime，钳位 [0,1]；堵转时电机 speed 已被钳 0
    * → 位置保持端值，电机侧 stalled 判定持续成立（无乒乓）。每 tick 刷新显示并喂 3D 窗。
    */
-  scanPneumatic() {
-    const now = Date.now();
-    const dt = this._lastTick != null ? (now - this._lastTick) / 1000 : 0;
-    this._lastTick = now;
+  scanPneumatic(pn, { dt }) {
     const rpm = { x: 0, y: 0 };
     for (const a of AXES) {
       const v = this._axisRpm(a.motorParam);

@@ -1,0 +1,172 @@
+{
+  "class": "BreakerInstance",
+  "category": "开关",
+  "id": "rcbo_2p",
+  "name": "双极漏电断路器",
+  "description": "2P 漏保，30 mA。通电合闸后按 T 试验，漏电跳闸后按 R 复位，再操作手柄。支持短路与定时过载保护。右键可调整额定电流和过载延时。",
+  "tags": [
+    "断路器",
+    "空开",
+    "2P",
+    "漏保",
+    "漏电保护器",
+    "RCBO",
+    "插座开关"
+  ],
+  "size": {
+    "width": 240,
+    "height": 300
+  },
+  "terminalHitRadius": 14,
+  "image": [
+    {
+      "id": "rcbo-off",
+      "bind": "!switch && !leakTripped",
+      "string": "<img src='images/distribution.svg#rcbo-off' width='240' height='300'>"
+    },
+    {
+      "id": "rcbo-on",
+      "bind": "switch && !leakTripped",
+      "string": "<img src='images/distribution.svg#rcbo-on' width='240' height='300'>"
+    },
+    {
+      "id": "rcbo-trip",
+      "bind": "leakTripped",
+      "string": "<img src='images/distribution.svg#rcbo-trip' width='240' height='300'>"
+    }
+  ],
+  "zones": [
+    {
+      "id": "switch",
+      "event": "click",
+      "action": "toggle",
+      "state": "switch",
+      "x": 34,
+      "y": 188,
+      "r": 33,
+      "tips": "点击手柄合闸或分闸"
+    },
+    {
+      "id": "switch_right",
+      "event": "click",
+      "action": "toggle",
+      "state": "switch",
+      "x": 102,
+      "y": 188,
+      "r": 33,
+      "tips": "点击手柄合闸或分闸"
+    },
+    {
+      "id": "link",
+      "event": "click",
+      "action": "toggle",
+      "state": "switch",
+      "x": 68,
+      "y": 188,
+      "r": 33,
+      "tips": "点击联动手柄合闸或分闸"
+    },
+    {
+      "id": "reset",
+      "event": "click",
+      "action": "off",
+      "state": "leakTripped",
+      "x": 164,
+      "y": 87,
+      "r": 18,
+      "tips": "R 复位，复位后可重新合闸"
+    },
+    {
+      "id": "test",
+      "event": "click",
+      "action": "test",
+      "x": 211,
+      "y": 87,
+      "r": 18,
+      "tips": "T 漏电试验，通电合闸后点击"
+    }
+  ],
+  "params": [
+    {
+      "id": "name",
+      "label": "名称",
+      "type": "text",
+      "default": "",
+      "adjustable": true,
+      "display": {
+        "x": 68,
+        "y": 134,
+        "fontSize": 13,
+        "class": "yellow-plate"
+      }
+    },
+    {
+      "id": "switch",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "overloaded",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "ratedCurrent",
+      "label": "额定电流",
+      "type": "number",
+      "unit": "A",
+      "min": 0.1,
+      "step": 0.1,
+      "default": 20,
+      "adjustable": true
+    },
+    {
+      "id": "overloadDelay",
+      "label": "过载延时",
+      "type": "number",
+      "unit": "s",
+      "min": 0.05,
+      "step": 0.05,
+      "default": 1,
+      "adjustable": true
+    },
+    {
+      "id": "leakTripped",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "residualMA",
+      "label": "额定剩余动作电流",
+      "type": "number",
+      "unit": "mA",
+      "default": 30,
+      "readonly": true,
+      "decimals": 0
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "l_in": { "x": 34, "y": 27, "dir": "up", "tip": "L 进线" },
+        "l_out": { "x": 164, "y": 257, "dir": "down", "tip": "L 出线" },
+        "n_in": { "x": 102, "y": 27, "dir": "up", "tip": "N 进线" },
+        "n_out": { "x": 212, "y": 257, "dir": "down", "tip": "N 出线" }
+      },
+      "contacts": {
+        "main": {
+          "pairs": [
+            ["l_in", "l_out"],
+            ["n_in", "n_out"]
+          ],
+          "when": "switch && !leakTripped",
+          "resistance": 0.001,
+          "fault": {
+            "level": 2,
+            "types": ["open"]
+          }
+        }
+      }
+    }
+  }
+}

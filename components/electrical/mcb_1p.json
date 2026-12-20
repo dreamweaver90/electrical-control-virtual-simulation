@@ -1,0 +1,109 @@
+{
+  "class": "BreakerInstance",
+  "category": "开关",
+  "id": "mcb_1p",
+  "name": "断路器",
+  "description": "1P 照明开关。点击红色手柄分合闸，支持短路跳闸及定时过载保护。右键可调整额定电流和过载延时。",
+  "tags": [
+    "断路器",
+    "空开",
+    "1P",
+    "MCB",
+    "照明开关"
+  ],
+  "size": {
+    "width": 68,
+    "height": 300
+  },
+  "terminalHitRadius": 14,
+  "image": [
+    {
+      "id": "single-off",
+      "bind": "!switch",
+      "string": "<img src='images/distribution.svg#single-off' width='68' height='300'>"
+    },
+    {
+      "id": "single-on",
+      "bind": "switch",
+      "string": "<img src='images/distribution.svg#single-on' width='68' height='300'>"
+    }
+  ],
+  "zones": [
+    {
+      "id": "switch",
+      "event": "click",
+      "action": "toggle",
+      "state": "switch",
+      "x": 34,
+      "y": 188,
+      "r": 33,
+      "tips": "点击手柄合闸或分闸"
+    }
+  ],
+  "params": [
+    {
+      "id": "name",
+      "label": "名称",
+      "type": "text",
+      "default": "",
+      "adjustable": true,
+      "display": {
+        "x": 34,
+        "y": 134,
+        "fontSize": 13,
+        "class": "yellow-plate"
+      }
+    },
+    {
+      "id": "switch",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "overloaded",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "ratedCurrent",
+      "label": "额定电流",
+      "type": "number",
+      "unit": "A",
+      "min": 0.1,
+      "step": 0.1,
+      "default": 20,
+      "adjustable": true
+    },
+    {
+      "id": "overloadDelay",
+      "label": "过载延时",
+      "type": "number",
+      "unit": "s",
+      "min": 0.05,
+      "step": 0.05,
+      "default": 1,
+      "adjustable": true
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "l_in": { "x": 34, "y": 27, "dir": "up", "tip": "1 上端" },
+        "l_out": { "x": 34, "y": 273, "dir": "down", "tip": "2 下端" }
+      },
+      "contacts": {
+        "main": {
+          "pairs": [
+            ["l_in", "l_out"]
+          ],
+          "when": "switch",
+          "resistance": 0.001,
+          "fault": {
+            "level": 2,
+            "types": ["open"]
+          }
+        }
+      }
+    }
+  }
+}

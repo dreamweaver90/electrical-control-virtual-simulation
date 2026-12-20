@@ -1,0 +1,284 @@
+{
+  "class": "CoilDeviceInstance",
+  "category": "继电器&接触器",
+  "singleton": false,
+  "id": "jzc1_44",
+  "name": "中间继电器",
+  "description": "中间继电器，4 常开、4 常闭。线圈默认 AC 220 V，点击黑色按钮可强制吸合或解除强制。",
+  "tags": [
+    "中间继电器",
+    "4NO",
+    "4NC"
+  ],
+  "params": [
+    {
+      "id": "coilVoltage",
+      "label": "线圈电压",
+      "type": "number",
+      "unit": "V",
+      "min": 12,
+      "max": 500,
+      "step": 1,
+      "default": 220,
+      "adjustable": true
+    },
+    {
+      "id": "coilType",
+      "label": "线圈类型",
+      "type": "select",
+      "options": [
+        {
+          "value": "ac",
+          "label": "交流 AC"
+        },
+        {
+          "value": "dc",
+          "label": "直流 DC"
+        }
+      ],
+      "default": "ac",
+      "adjustable": true
+    },
+    {
+      "id": "pickup",
+      "default": 0.85
+    },
+    {
+      "id": "dropout",
+      "default": 0.6
+    },
+    {
+      "id": "impedance",
+      "default": {
+        "re": 730,
+        "im": 6300
+      }
+    },
+    {
+      "id": "dcResistance",
+      "default": 550
+    },
+    {
+      "id": "energized",
+      "default": false
+    },
+    {
+      "id": "forced",
+      "default": false
+    },
+    {
+      "id": "name",
+      "label": "名称",
+      "type": "text",
+      "default": "",
+      "adjustable": true,
+      "display": {
+        "x": 135,
+        "y": 153,
+        "fontSize": 15,
+        "class": "yellow-plate"
+      }
+    }
+  ],
+  "terminalHitRadius": 11,
+  "size": {
+    "width": 195,
+    "height": 300
+  },
+  "image": [
+    {
+      "id": "default",
+      "x": 0,
+      "y": 0,
+      "string": "<img src='images/jzc1_44.svg' width='195' height='300' alt='中间继电器'>"
+    },
+    {
+      "id": "得电字样",
+      "x": 0,
+      "y": 0,
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='195' height='300'><rect x='50' y='154' width='46' height='23' rx='4' fill='#b72727'/><text x='73' y='165.5' font-size='19' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'>得电</text></svg>",
+      "bind": "energized"
+    },
+    {
+      "id": "强制字样",
+      "x": 0,
+      "y": 0,
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='195' height='300'><rect x='50' y='129' width='46' height='23' rx='4' fill='#975000'/><text x='73' y='140.5' font-size='19' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'>强制</text></svg>",
+      "bind": "forced"
+    }
+  ],
+  "zones": [
+    {
+      "id": "force",
+      "event": "click",
+      "action": "toggle",
+      "state": "forced",
+      "tips": "点击强制/解除强制",
+      "x": 36,
+      "y": 153,
+      "r": 13
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "no_1_u": {
+          "x": 37.5,
+          "y": 53,
+          "dir": "up",
+          "tip": "13 常开"
+        },
+        "no_1_d": {
+          "x": 37.5,
+          "y": 247,
+          "dir": "down",
+          "tip": "14 常开"
+        },
+        "no_2_u": {
+          "x": 77.5,
+          "y": 53,
+          "dir": "up",
+          "tip": "23 常开"
+        },
+        "no_2_d": {
+          "x": 77.5,
+          "y": 247,
+          "dir": "down",
+          "tip": "24 常开"
+        },
+        "no_3_u": {
+          "x": 117.5,
+          "y": 53,
+          "dir": "up",
+          "tip": "33 常开"
+        },
+        "no_3_d": {
+          "x": 117.5,
+          "y": 247,
+          "dir": "down",
+          "tip": "34 常开"
+        },
+        "no_4_u": {
+          "x": 157.5,
+          "y": 53,
+          "dir": "up",
+          "tip": "43 常开"
+        },
+        "no_4_d": {
+          "x": 157.5,
+          "y": 247,
+          "dir": "down",
+          "tip": "44 常开"
+        },
+        "nc_1_u": {
+          "x": 37.5,
+          "y": 95,
+          "dir": "up",
+          "tip": "51 常闭"
+        },
+        "nc_1_d": {
+          "x": 37.5,
+          "y": 205,
+          "dir": "down",
+          "tip": "52 常闭"
+        },
+        "nc_2_u": {
+          "x": 77.5,
+          "y": 95,
+          "dir": "up",
+          "tip": "61 常闭"
+        },
+        "nc_2_d": {
+          "x": 77.5,
+          "y": 205,
+          "dir": "down",
+          "tip": "62 常闭"
+        },
+        "nc_3_u": {
+          "x": 117.5,
+          "y": 95,
+          "dir": "up",
+          "tip": "71 常闭"
+        },
+        "nc_3_d": {
+          "x": 117.5,
+          "y": 205,
+          "dir": "down",
+          "tip": "72 常闭"
+        },
+        "nc_4_u": {
+          "x": 157.5,
+          "y": 95,
+          "dir": "up",
+          "tip": "81 常闭"
+        },
+        "nc_4_d": {
+          "x": 157.5,
+          "y": 205,
+          "dir": "down",
+          "tip": "82 常闭"
+        },
+        "a1": {
+          "x": 37.5,
+          "y": 17,
+          "dir": "up",
+          "tip": "线圈（左上）"
+        },
+        "a2": {
+          "x": 157.5,
+          "y": 283,
+          "dir": "down",
+          "tip": "线圈（右下）"
+        }
+      },
+      "contacts": {
+        "no": {
+          "pairs": [
+            ["no_1_u", "no_1_d"],
+            ["no_2_u", "no_2_d"],
+            ["no_3_u", "no_3_d"],
+            ["no_4_u", "no_4_d"]
+          ],
+          "when": "energized || forced",
+          "closeDelay": 1,
+          "openDelay": 0,
+          "fault": {
+            "level": 0,
+            "types": ["open", "stuck"]
+          }
+        },
+        "nc": {
+          "pairs": [
+            ["nc_1_u", "nc_1_d"],
+            ["nc_2_u", "nc_2_d"],
+            ["nc_3_u", "nc_3_d"],
+            ["nc_4_u", "nc_4_d"]
+          ],
+          "when": "!(energized || forced)",
+          "closeDelay": 1,
+          "openDelay": 0,
+          "fault": {
+            "level": 0,
+            "types": [
+              "open"
+            ]
+          }
+        }
+      },
+      "loads": {
+        "coil1": {
+          "pins": ["a1", "a2"],
+          "state": "energized",
+          "fault": {
+            "level": 0,
+            "types": [
+              "open"
+            ]
+          }
+        }
+      },
+      "permanent": {},
+      "sensors": {}
+    }
+  }
+}

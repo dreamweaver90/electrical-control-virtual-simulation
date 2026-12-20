@@ -66,9 +66,8 @@ export class MotorInstance extends ComponentInstance {
   }
 
   /** 转速动态模型：通电按 accelTimeOn 匀加速至额定（cw + / ccw −），断电按 accelTimeOff 减速至 0 */
-  _tickSpeed() {
+  _tickSpeed(dt) {
     const rated = this.params.ratedSpeed || 1450;
-    const dt = ((GS.config && GS.config.simulation && GS.config.simulation.refreshIntervalMs) || 50) / 1000;
     const aOn = rated / Math.max(0.01, this.params.accelTimeOn || 1);
     const aOff = rated / Math.max(0.01, this.params.accelTimeOff || 5);
     let v = this.params.speed || 0;
@@ -138,6 +137,10 @@ export class MotorInstance extends ComponentInstance {
    * 返回 {dir, code}（dir: clockwise/counterclockwise/none）。
    */
   _judgeWinding(solve) {
+    // 断路绕组的端子仍可能有完整的线电压（例如三角形接法）。
+    if (this.pairEntries.loads.some(e => e.computed === 'motor' && this._entryOpenFault('loads', e.key))) {
+      return { dir: 'none', code: 'winding_open' };
+    }
     const ends = this.pairEntries.loads
       .filter(e => e.computed === 'motor' && e.pairs.length === 1)
       .map(e => ({ h: e.pairs[0][0], t: e.pairs[0][1] }));
@@ -173,7 +176,7 @@ export class MotorInstance extends ComponentInstance {
 
   scan(G, ctx) {
     const stalled = this._tickStall();
-    if (!stalled) this._tickSpeed();
+    if (!stalled) this._tickSpeed(ctx.dt);
     if (this._speedRelay.length) this._tickSpeedRelay();
     super.scan(G, ctx);
     this._syncTextLabels();

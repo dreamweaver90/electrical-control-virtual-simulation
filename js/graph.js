@@ -49,8 +49,8 @@ export function pairKeyOf(a, b) {
 
 /**
  * 构建连通图（并查集）。
- * 带模块级缓存：按 opts 变体（media/includeCoils/includeFaults）+ 结构版本号复用——
- * 引擎主图、带电检测图、万用表欧姆档同变体共享，稳态每 tick 零重建；
+ * 带模块级缓存：按 opts 变体（media/includeCoils/includeFaults）分别复用——
+ * 引擎主图、带电检测图和气路图互不覆盖，同变体共享；
  * 结构变化（导线增删/触点状态切换/故障注入变化）必须调 invalidateGraphCache() 失效。
  * branchPairKeys 变体（数值层求解用，每 tick 集合不同）不缓存。
  *
@@ -67,22 +67,16 @@ export function buildGraph(opts = {}) {
   const branchPairKeys = opts.branchPairKeys;
   if (!branchPairKeys) {
     const key = (opts.media || 'electrical') + '|' + (opts.includeCoils ? 1 : 0) + '|' + (opts.includeFaults === false ? 0 : 1);
-    if (_graphCache && _graphCache.key === key && _graphCache.version === _graphVersion) {
-      return _graphCache.g;
-    }
-    const g = buildGraphInner(opts);
-    _graphCache = { key, version: _graphVersion, g };
-    return g;
+    if (!_graphCache.has(key)) _graphCache.set(key, buildGraphInner(opts));
+    return _graphCache.get(key);
   }
   return buildGraphInner(opts);
 }
 
-/** 结构版本号：导线增删/触点状态切换/故障注入变化时自增（缓存失效） */
-let _graphVersion = 0;
-let _graphCache = null;   // { key, version, g }
+const _graphCache = new Map();   // 各介质和检测选项独立缓存
 
 /** 图结构失效通知（缓存下 tick 重建）：wiring-manager 导线增删、基类触点时序切换、fault-manager 故障注入变化时调用 */
-export function invalidateGraphCache() { _graphVersion++; }
+export function invalidateGraphCache() { _graphCache.clear(); }
 
 function buildGraphInner(opts) {
   const {

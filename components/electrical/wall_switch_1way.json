@@ -1,0 +1,88 @@
+{
+  "class": "ComponentInstance",
+  "category": "家用照明与插座",
+  "id": "wall_switch_1way",
+  "name": "单控开关",
+  "description": "单刀单掷，按动翘板使 L 和 L1 接通或断开。",
+  "size": {
+    "width": 176,
+    "height": 204
+  },
+  "terminalHitRadius": 12,
+  "image": [
+    {
+      "id": "default",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='176' height='204' viewBox='0 0 176 204'><image href='images/household_rocker.png' x='0' y='23' width='176' height='176' /><image href='images/household.svg#single' width='176' height='204'/></svg>"
+    },
+    {
+      "id": "down",
+      "bind": "!switch",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='176' height='204' viewBox='0 0 176 204'><g font-family='Arial, Microsoft YaHei, sans-serif' font-weight='bold' font-size='11' text-anchor='middle'><rect x='63' y='173' width='50' height='17' rx='4' fill='#4d535c'/><text x='88' y='185.5' fill='white'>断开</text></g></svg>"
+    },
+    {
+      "id": "up",
+      "bind": "switch",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='176' height='204' viewBox='0 0 176 204'><svg x='16' y='60' width='144' height='105' viewBox='16 60 144 105'><image href='images/household_rocker.png' x='0' y='23' width='176' height='176' transform='translate(0 225) scale(1 -1)'/></svg><rect x='132.6' y='148.2' width='17.8' height='2.8' rx='1.4' fill='#13926c'/><g font-family='Arial, Microsoft YaHei, sans-serif' font-weight='bold' font-size='11' text-anchor='middle'><rect x='63' y='173' width='50' height='17' rx='4' fill='#00765c'/><text x='88' y='185.5' fill='white'>接通</text></g></svg>"
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "l": { "x": 52, "y": 13, "dir": "up", "tip": "L 公共端" },
+        "l1": { "x": 124, "y": 13, "dir": "up", "tip": "L1 出线端" }
+      },
+      "contacts": {
+        "path1": {
+          "pairs": [
+            ["l", "l1"]
+          ],
+          "when": "switch",
+          "openDelay": 0,
+          "closeDelay": 0,
+          "fault": {
+            "level": 1,
+            "types": ["open", "stuck"]
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    "家用",
+    "开关",
+    "照明",
+    "单控开关",
+    "单控"
+  ],
+  "params": [
+    {
+      "id": "switch",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "name",
+      "label": "名称",
+      "type": "text",
+      "adjustable": true,
+      "display": {
+        "x": 88,
+        "y": 114,
+        "fontSize": 13,
+        "class": "yellow-plate"
+      }
+    }
+  ],
+  "zones": [
+    {
+      "id": "rocker",
+      "event": "click",
+      "action": "toggle",
+      "state": "switch",
+      "x": 88,
+      "y": 114,
+      "r": 74,
+      "tips": "点击接通或断开"
+    }
+  ]
+}

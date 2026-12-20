@@ -1,25 +1,61 @@
 {
-  "id": "power_distribution11",
+  "id": "scene3",
   "name": "工业机器人系统操作员中级",
   "description": "工业机器人系统操作员中级考证-机械部件功能检查与调试模块",
    "layout": "free",
   "components": [
     {
       "id": "ac_power_380v_3phase",
-      "x": 702.5836999999999,
-      "y": 44.82051,
+      "x": 679.17929,
+      "y": 39.94745,
       "row": 0,
-      "left": 702.5836999999999,
+      "left": 679.17929,
       "params": {
         "sourceImpedance": 0.05
       }
     },
     {
+      "id": "execution_module",
+      "x": 290,
+      "y": 130,
+      "row": 1,
+      "left": 290,
+      "params": {
+        "lift_pos": 0,
+        "extend_pos": 0,
+        "grip_pos": 0,
+        "strokeTime": 1
+      }
+    },
+    {
+      "id": "pneumatic_source",
+      "x": 251.8252099999999,
+      "y": 924.9138400000002,
+      "row": 4,
+      "left": 251.8252099999999,
+      "params": {
+        "pressure": 1,
+        "switch": false
+      }
+    },
+    {
+      "id": "pressure_regulator",
+      "x": 749.6756300000001,
+      "y": 919.0577100000002,
+      "row": 4,
+      "left": 749.6756300000001,
+      "params": {
+        "setPressure": 0.5,
+        "gaugeMax": 1,
+        "out_pressure": 0
+      }
+    },
+    {
       "id": "smps_24v",
-      "x": 930,
-      "y": 10,
+      "x": 1001.43122,
+      "y": 47.04173000000001,
       "row": 0,
-      "left": 930,
+      "left": 1001.43122,
       "params": {
         "inputVoltage": 220,
         "outputVoltage": 24,
@@ -34,71 +70,11 @@
       }
     },
     {
-      "id": "execution_module",
-      "x": 10,
-      "y": 10,
-      "row": 0,
-      "left": 10,
-      "params": {
-        "lift_pos": 0,
-        "extend_pos": 0,
-        "grip_pos": 0,
-        "strokeTime": 1
-      }
-    },
-    {
-      "id": "pneumatic_source",
-      "x": 250,
-      "y": 790,
-      "row": 4,
-      "left": 250,
-      "params": {
-        "pressure": 0.8,
-        "switch": false
-      }
-    },
-    {
-      "id": "pressure_regulator",
-      "x": 714.0261600000001,
-      "y": 721.64789,
-      "row": 3,
-      "left": 714.0261600000001,
-      "params": {
-        "setPressure": 0.5,
-        "gaugeMax": 1,
-        "out_pressure": 0
-      }
-    },
-    {
-      "id": "pneumatic_parallel",
-      "x": 950,
-      "y": 490,
-      "row": 2,
-      "left": 950,
-      "params": {}
-    },
-    {
-      "id": "valve_module",
-      "x": 1150,
-      "y": 490,
-      "row": 2,
-      "left": 1150,
-      "params": {
-        "coilVoltage": 24,
-        "coilType": "dc",
-        "dcResistance": 730,
-        "impedance": 6342,
-        "en3": false,
-        "v1_a": true,
-        "v1_b": false
-      }
-    },
-    {
       "id": "button_module_8",
-      "x": 1130,
-      "y": 10,
+      "x": 1218.05255,
+      "y": 47.452859999999994,
       "row": 0,
-      "left": 1130,
+      "left": 1218.05255,
       "params": {
         "btnName_1": "SB1",
         "btnName_2": "SB2",
@@ -119,46 +95,11 @@
       }
     },
     {
-      "id": "magnetic_sensor",
-      "x": 1599.11614,
-      "y": 564.2682199999999,
-      "row": 3,
-      "left": 1599.11614,
-      "params": {
-        "target": null,
-        "unit": 0,
-        "detect": 1,
-        "tolerance": 0.02,
-        "sensorType": "npn",
-        "workingVoltage": 24,
-        "voltTol": 0.1,
-        "lit": false,
-        "out_npn": false,
-        "out_pnp": false
-      }
-    },
-    {
-      "id": "valve_module",
-      "x": 1350,
-      "y": 490,
-      "row": 2,
-      "left": 1350,
-      "params": {
-        "coilVoltage": 24,
-        "coilType": "dc",
-        "dcResistance": 730,
-        "impedance": 6342,
-        "en3": false,
-        "v1_a": true,
-        "v1_b": false
-      }
-    },
-    {
       "id": "indicator_module_8",
-      "x": 1410,
-      "y": 10,
+      "x": 1512.2497900000003,
+      "y": 50.26275000000001,
       "row": 0,
-      "left": 1410,
+      "left": 1512.2497900000003,
       "params": {
         "lampType": "dc",
         "lampVoltage": 24,
@@ -180,6 +121,70 @@
         "lit_6": false,
         "lit_7": false,
         "lit_8": false
+      }
+    },
+    {
+      "id": "magnetic_sensor",
+      "x": 1787.0376100000003,
+      "y": 109.52602000000003,
+      "row": 0,
+      "left": 1787.0376100000003,
+      "params": {
+        "target": "@1",
+        "unit": "2",
+        "detect": 0,
+        "tolerance": 0.02,
+        "sensorType": "npn",
+        "workingVoltage": 24,
+        "voltTol": 0.1,
+        "lit": false,
+        "out_npn": false,
+        "out_pnp": false,
+        "name": ""
+      }
+    },
+    {
+      "id": "pneumatic_parallel",
+      "x": 1009.6436700000003,
+      "y": 541.16353,
+      "row": 2,
+      "left": 1009.6436700000003,
+      "params": {}
+    },
+    {
+      "id": "valve_module",
+      "x": 1262.2521,
+      "y": 545.5426299999999,
+      "row": 2,
+      "left": 1262.2521,
+      "params": {
+        "coilVoltage": 24,
+        "coilType": "dc",
+        "dcResistance": 730,
+        "impedance": 6342,
+        "en3": false,
+        "v1_a": true,
+        "v1_b": false,
+        "name_1": "",
+        "name_2": ""
+      }
+    },
+    {
+      "id": "valve_module",
+      "x": 1548.60393,
+      "y": 540.77765,
+      "row": 2,
+      "left": 1548.60393,
+      "params": {
+        "coilVoltage": 24,
+        "coilType": "dc",
+        "dcResistance": 730,
+        "impedance": 6342,
+        "en3": false,
+        "v1_a": false,
+        "v1_b": true,
+        "name_1": "",
+        "name_2": ""
       }
     }
   ],

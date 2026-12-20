@@ -25,7 +25,7 @@
  * 未配置 noAirTarget → 位置保持（断气停在原位，无弹簧/无外力回位的缸）。
  * 通气状态（p_a/p_b 等）为类内中间量，不写入 params。
  * 推杆动画 = image 条目 anims.move source: posKey。
- * scanPneumatic(pn) 由引擎气路段调用（气压网络已就绪）。
+ * scanPneumatic(pn, ctx) 由引擎气路段调用（气压网络已就绪）。
  */
 import { ComponentInstance } from './component-base.js';
 
@@ -46,7 +46,6 @@ export class CylinderInstance extends ComponentInstance {
       equalBehavior: (u.equalBehavior === 0 || u.equalBehavior === 1) ? u.equalBehavior : null,   // 等压目标（省略=保持）
       noAirTarget: (u.noAirTarget === 0 || u.noAirTarget === 1) ? u.noAirTarget : null,   // 全部断气目标（null=保持原位）
     }));
-    this._lastTick = null;   // 位置积分基准时刻（真实时间，防 tick 抖动；全单元共享）
   }
 
   /** 相对位置能力契约：各单元 {label, posKey, position(当前 0~1)}（磁性传感器绑定/单元下拉/到位检测用） */
@@ -60,11 +59,8 @@ export class CylinderInstance extends ComponentInstance {
   }
 
   /** 气路段扫描：逐单元读气压 → 目标位置 → 积分 → 只写本单元 posKey */
-  scanPneumatic(pn) {
+  scanPneumatic(pn, { dt }) {
     if (!this._valid()) return;
-    const now = Date.now();
-    const dt = this._lastTick !== null ? (now - this._lastTick) / 1000 : 0;
-    this._lastTick = now;
     const st = this.params.strokeTime;
 
     for (const u of this._units) {
@@ -91,10 +87,5 @@ export class CylinderInstance extends ComponentInstance {
       }
     }
     this.refreshDisplay();   // 位置动画无条件刷新（_updateAnims 内部值比对，稳态零开销）
-  }
-
-  /** 参数写回：行程时间变化 → 积分基准重置（避免跨设置跳变） */
-  onParamsChanged() {
-    this._lastTick = null;
   }
 }

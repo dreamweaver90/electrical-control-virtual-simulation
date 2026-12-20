@@ -1,0 +1,73 @@
+{
+  "class": "ComponentInstance",
+  "category": "家用照明与插座",
+  "id": "wall_socket",
+  "name": "五孔插座",
+  "description": "上方 N、PE、L 三个端子可接线，面板的五个插孔和对应端子恒连，仅供万用表测量。",
+  "size": {
+    "width": 176,
+    "height": 204
+  },
+  "terminalHitRadius": 12,
+  "image": [
+    {
+      "id": "default",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='176' height='204' viewBox='0 0 176 204'><image href='images/household_socket.png' x='0' y='23' width='176' height='176' /><image href='images/household.svg#socket' width='176' height='204'/></svg>"
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "n": { "x": 36, "y": 13, "dir": "up", "tip": "N 零线" },
+        "pe": { "x": 88, "y": 13, "dir": "up", "tip": "PE 保护地线" },
+        "l": { "x": 140, "y": 13, "dir": "up", "tip": "L 相线" },
+        "n2": { "x": 69, "y": 76, "dir": "up", "tip": "二孔 N（仅测量）", "connectLimit": 0 },
+        "l2": { "x": 107, "y": 76, "dir": "up", "tip": "二孔 L（仅测量）", "connectLimit": 0 },
+        "pe3": { "x": 88, "y": 124, "dir": "up", "tip": "三孔 PE（仅测量）", "connectLimit": 0 },
+        "n3": { "x": 71, "y": 151, "dir": "up", "tip": "三孔 N（仅测量）", "connectLimit": 0 },
+        "l3": { "x": 105, "y": 151, "dir": "up", "tip": "三孔 L（仅测量）", "connectLimit": 0 }
+      },
+      "permanent": {
+        "neutral": {
+          "pairs": [
+            ["n", "n2"],
+            ["n", "n3"]
+          ]
+        },
+        "line": {
+          "pairs": [
+            ["l", "l2"],
+            ["l", "l3"]
+          ]
+        },
+        "earth": {
+          "pairs": [
+            ["pe", "pe3"]
+          ]
+        }
+      }
+    }
+  },
+  "tags": [
+    "家用",
+    "插座",
+    "五孔",
+    "两孔",
+    "三孔"
+  ],
+  "params": [
+    {
+      "id": "name",
+      "label": "名称",
+      "type": "text",
+      "default": "",
+      "adjustable": true,
+      "display": {
+        "x": 88,
+        "y": 191,
+        "fontSize": 13,
+        "class": "yellow-plate"
+      }
+    }
+  ]
+}

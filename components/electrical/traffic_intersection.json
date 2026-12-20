@@ -1,0 +1,311 @@
+{
+  "class": "IndicatorInstance",
+  "category": "按钮&指示灯",
+  "id": "traffic_intersection",
+  "name": "十字路口交通灯",
+  "description": "上排控制东、西两面，下排控制南、北两面。每排从左到右为红、黄、绿三对独立端子，同一对端子通电时两个方向的同色灯同步亮起。默认 DC 24 V。",
+  "tags": [
+    "交通灯",
+    "红绿灯",
+    "十字路口",
+    "指示灯"
+  ],
+  "terminalHitRadius": 13,
+  "size": {
+    "width": 396,
+    "height": 440
+  },
+  "thumbnail": "<img src='images/traffic_intersection.svg' alt='十字路口交通灯'>",
+  "image": [
+    {
+      "id": "default",
+      "x": 0,
+      "y": 0,
+      "string": "<img src='images/traffic_intersection.svg' width='396' height='440' alt='十字路口交通灯，上排东西向，下排南北向'>"
+    },
+    {
+      "id": "ew_red_on",
+      "x": 0,
+      "y": 0,
+      "bind": "lit_ew_red",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 396 440'><g transform='translate(53 248)'><circle r='16' fill='#ff3549' opacity='.17'/><circle r='12.5' fill='#ff3549' opacity='.34'/><circle r='10' fill='#ff3549' stroke='#ff6d64'/><circle r='7.5' fill='#ff6d64'/><path d='M-5 -4Q0 -9 5 -4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' opacity='.85'/></g><g transform='translate(343 192)'><circle r='16' fill='#ff3549' opacity='.17'/><circle r='12.5' fill='#ff3549' opacity='.34'/><circle r='10' fill='#ff3549' stroke='#ff6d64'/><circle r='7.5' fill='#ff6d64'/><path d='M-5 -4Q0 -9 5 -4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' opacity='.85'/></g></svg>"
+    },
+    {
+      "id": "ew_yellow_on",
+      "x": 0,
+      "y": 0,
+      "bind": "lit_ew_yellow",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 396 440'><g transform='translate(53 220)'><circle r='16' fill='#ffb700' opacity='.17'/><circle r='12.5' fill='#ffb700' opacity='.34'/><circle r='10' fill='#ffb700' stroke='#ffe04c'/><circle r='7.5' fill='#ffe04c'/><path d='M-5 -4Q0 -9 5 -4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' opacity='.85'/></g><g transform='translate(343 220)'><circle r='16' fill='#ffb700' opacity='.17'/><circle r='12.5' fill='#ffb700' opacity='.34'/><circle r='10' fill='#ffb700' stroke='#ffe04c'/><circle r='7.5' fill='#ffe04c'/><path d='M-5 -4Q0 -9 5 -4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' opacity='.85'/></g></svg>"
+    },
+    {
+      "id": "ew_green_on",
+      "x": 0,
+      "y": 0,
+      "bind": "lit_ew_green",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 396 440'><g transform='translate(53 192)'><circle r='16' fill='#00e984' opacity='.17'/><circle r='12.5' fill='#00e984' opacity='.34'/><circle r='10' fill='#00e984' stroke='#5effab'/><circle r='7.5' fill='#5effab'/><path d='M-5 -4Q0 -9 5 -4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' opacity='.85'/></g><g transform='translate(343 248)'><circle r='16' fill='#00e984' opacity='.17'/><circle r='12.5' fill='#00e984' opacity='.34'/><circle r='10' fill='#00e984' stroke='#5effab'/><circle r='7.5' fill='#5effab'/><path d='M-5 -4Q0 -9 5 -4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' opacity='.85'/></g></svg>"
+    },
+    {
+      "id": "ns_red_on",
+      "x": 0,
+      "y": 0,
+      "bind": "lit_ns_red",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 396 440'><g transform='translate(170 101)'><circle r='16' fill='#ff3549' opacity='.17'/><circle r='12.5' fill='#ff3549' opacity='.34'/><circle r='10' fill='#ff3549' stroke='#ff6d64'/><circle r='7.5' fill='#ff6d64'/><path d='M-5 -4Q0 -9 5 -4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' opacity='.85'/></g><g transform='translate(226 339)'><circle r='16' fill='#ff3549' opacity='.17'/><circle r='12.5' fill='#ff3549' opacity='.34'/><circle r='10' fill='#ff3549' stroke='#ff6d64'/><circle r='7.5' fill='#ff6d64'/><path d='M-5 -4Q0 -9 5 -4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' opacity='.85'/></g></svg>"
+    },
+    {
+      "id": "ns_yellow_on",
+      "x": 0,
+      "y": 0,
+      "bind": "lit_ns_yellow",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 396 440'><g transform='translate(198 101)'><circle r='16' fill='#ffb700' opacity='.17'/><circle r='12.5' fill='#ffb700' opacity='.34'/><circle r='10' fill='#ffb700' stroke='#ffe04c'/><circle r='7.5' fill='#ffe04c'/><path d='M-5 -4Q0 -9 5 -4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' opacity='.85'/></g><g transform='translate(198 339)'><circle r='16' fill='#ffb700' opacity='.17'/><circle r='12.5' fill='#ffb700' opacity='.34'/><circle r='10' fill='#ffb700' stroke='#ffe04c'/><circle r='7.5' fill='#ffe04c'/><path d='M-5 -4Q0 -9 5 -4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' opacity='.85'/></g></svg>"
+    },
+    {
+      "id": "ns_green_on",
+      "x": 0,
+      "y": 0,
+      "bind": "lit_ns_green",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 396 440'><g transform='translate(226 101)'><circle r='16' fill='#00e984' opacity='.17'/><circle r='12.5' fill='#00e984' opacity='.34'/><circle r='10' fill='#00e984' stroke='#5effab'/><circle r='7.5' fill='#5effab'/><path d='M-5 -4Q0 -9 5 -4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' opacity='.85'/></g><g transform='translate(170 339)'><circle r='16' fill='#00e984' opacity='.17'/><circle r='12.5' fill='#00e984' opacity='.34'/><circle r='10' fill='#00e984' stroke='#5effab'/><circle r='7.5' fill='#5effab'/><path d='M-5 -4Q0 -9 5 -4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' opacity='.85'/></g></svg>"
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "ew_red_1": {
+          "x": 25,
+          "y": 27,
+          "dir": "up",
+          "tip": "东西向红灯 1"
+        },
+        "ew_red_2": {
+          "x": 111,
+          "y": 27,
+          "dir": "up",
+          "tip": "东西向红灯 2"
+        },
+        "ew_yellow_1": {
+          "x": 155,
+          "y": 27,
+          "dir": "up",
+          "tip": "东西向黄灯 1"
+        },
+        "ew_yellow_2": {
+          "x": 241,
+          "y": 27,
+          "dir": "up",
+          "tip": "东西向黄灯 2"
+        },
+        "ew_green_1": {
+          "x": 285,
+          "y": 27,
+          "dir": "up",
+          "tip": "东西向绿灯 1"
+        },
+        "ew_green_2": {
+          "x": 371,
+          "y": 27,
+          "dir": "up",
+          "tip": "东西向绿灯 2"
+        },
+        "ns_red_1": {
+          "x": 25,
+          "y": 413,
+          "dir": "down",
+          "tip": "南北向红灯 1"
+        },
+        "ns_red_2": {
+          "x": 111,
+          "y": 413,
+          "dir": "down",
+          "tip": "南北向红灯 2"
+        },
+        "ns_yellow_1": {
+          "x": 155,
+          "y": 413,
+          "dir": "down",
+          "tip": "南北向黄灯 1"
+        },
+        "ns_yellow_2": {
+          "x": 241,
+          "y": 413,
+          "dir": "down",
+          "tip": "南北向黄灯 2"
+        },
+        "ns_green_1": {
+          "x": 285,
+          "y": 413,
+          "dir": "down",
+          "tip": "南北向绿灯 1"
+        },
+        "ns_green_2": {
+          "x": 371,
+          "y": 413,
+          "dir": "down",
+          "tip": "南北向绿灯 2"
+        }
+      },
+      "contacts": {},
+      "loads": {
+        "ew_red": {
+          "pins": [
+            "ew_red_1",
+            "ew_red_2"
+          ],
+          "state": "lit_ew_red",
+          "fault": {
+            "level": 1,
+            "types": [
+              "open"
+            ]
+          }
+        },
+        "ew_yellow": {
+          "pins": [
+            "ew_yellow_1",
+            "ew_yellow_2"
+          ],
+          "state": "lit_ew_yellow",
+          "fault": {
+            "level": 1,
+            "types": [
+              "open"
+            ]
+          }
+        },
+        "ew_green": {
+          "pins": [
+            "ew_green_1",
+            "ew_green_2"
+          ],
+          "state": "lit_ew_green",
+          "fault": {
+            "level": 1,
+            "types": [
+              "open"
+            ]
+          }
+        },
+        "ns_red": {
+          "pins": [
+            "ns_red_1",
+            "ns_red_2"
+          ],
+          "state": "lit_ns_red",
+          "fault": {
+            "level": 1,
+            "types": [
+              "open"
+            ]
+          }
+        },
+        "ns_yellow": {
+          "pins": [
+            "ns_yellow_1",
+            "ns_yellow_2"
+          ],
+          "state": "lit_ns_yellow",
+          "fault": {
+            "level": 1,
+            "types": [
+              "open"
+            ]
+          }
+        },
+        "ns_green": {
+          "pins": [
+            "ns_green_1",
+            "ns_green_2"
+          ],
+          "state": "lit_ns_green",
+          "fault": {
+            "level": 1,
+            "types": [
+              "open"
+            ]
+          }
+        }
+      },
+      "permanent": {},
+      "sensors": {}
+    }
+  },
+  "params": [
+    {
+      "id": "lampType",
+      "label": "电压类型",
+      "type": "select",
+      "options": [
+        {
+          "value": "ac",
+          "label": "交流"
+        },
+        {
+          "value": "dc",
+          "label": "直流"
+        }
+      ],
+      "default": "dc",
+      "adjustable": true
+    },
+    {
+      "id": "lampVoltage",
+      "label": "额定电压",
+      "type": "number",
+      "unit": "V",
+      "min": 1,
+      "max": 690,
+      "step": 1,
+      "default": 24,
+      "adjustable": true
+    },
+    {
+      "id": "impedance",
+      "label": "每组交流阻抗",
+      "type": "number",
+      "unit": "Ω",
+      "default": 25000
+    },
+    {
+      "id": "dcResistance",
+      "label": "每组直流电阻",
+      "type": "number",
+      "unit": "Ω",
+      "default": 500
+    },
+    {
+      "id": "name",
+      "label": "名称",
+      "type": "text",
+      "default": "",
+      "adjustable": true
+    },
+    {
+      "id": "lit_ew_red",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "lit_ew_yellow",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "lit_ew_green",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "lit_ns_red",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "lit_ns_yellow",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "lit_ns_green",
+      "type": "bool",
+      "default": false
+    }
+  ]
+}

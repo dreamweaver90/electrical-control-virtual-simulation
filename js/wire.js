@@ -5,6 +5,7 @@
  */
 
 import { G } from './globals.js';
+import { roundCorners } from './utils.js';
 
 let _wireSeq = 0;
 
@@ -16,6 +17,42 @@ export function wireCornerRadius() {
   const e = (G.config && G.config.wiring && G.config.wiring.electrical) || {};
   const v = Number(e.cornerRadius);
   return Number.isFinite(v) && v >= 0 ? v : 18;
+}
+
+/** 无线槽自动导线和气管仅根据首尾端点生成一段下垂曲线。 */
+export function catenaryPath(a, b) {
+  const dx = b.x - a.x;
+  const sag = Math.hypot(dx, b.y - a.y) * 0.35 * 0.7;
+  return [a,
+    { x: a.x + dx * 0.3, y: a.y + sag * 0.7 },
+    { x: a.x + dx * 0.7, y: b.y + sag * 0.7 },
+    b];
+}
+
+/** 即便手动路径恰好有四个点，也不能把两个真实拐点当作贝塞尔控制点。 */
+export function wireCurve(w, useDuct) {
+  return w.mode !== 'manual' && (!useDuct || w.media === 'pneumatic') && w.path?.length === 4 ? w.path : null;
+}
+
+export function wirePolyline(w) {
+  return w.mode === 'manual' ? roundCorners(w.path, wireCornerRadius()) : w.path;
+}
+
+/** 选线和线标沿同一路径采样。 */
+export function sampleWirePath(w, useDuct, curve = wireCurve(w, useDuct)) {
+  if (!w.path || w.path.length < 2) return null;
+  if (!curve) return wirePolyline(w);
+  const [a, b, c, d] = curve;
+  const out = [a], steps = 24;
+  for (let k = 1; k < steps; k++) {
+    const t = k / steps, u = 1 - t;
+    out.push({
+      x: u*u*u*a.x + 3*u*u*t*b.x + 3*u*t*t*c.x + t*t*t*d.x,
+      y: u*u*u*a.y + 3*u*u*t*b.y + 3*u*t*t*c.y + t*t*t*d.y,
+    });
+  }
+  out.push(d);
+  return out;
 }
 
 export class Wire {
@@ -37,8 +74,7 @@ export class Wire {
     this.media = media;
 
     /** 路径点数组（面板坐标系）。
-     *  manual = **拐点原始坐标**（端子起终点 + 用户逐个点下的拐点），渲染/命中/线标时用
-     *           utils.roundCorners 按 wiring.electrical.cornerRadius 现场圆角化；
+     *  manual = 首尾端子和用户拐点，两种布局都绘制圆角折线。
      *  auto   = 线槽路由折线 / 悬链线 4 点贝塞尔控制点。 */
     this.path = [];
 

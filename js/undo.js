@@ -22,11 +22,6 @@ export class UndoManager {
     this.redoStack.length = 0;   // 新操作清空重做栈
   }
 
-  /** 拖动未移动时丢弃刚记的快照 */
-  discardLast() {
-    this.undoStack.pop();
-  }
-
   canUndo() { return this.undoStack.length > 0; }
   canRedo() { return this.redoStack.length > 0; }
 
@@ -45,28 +40,4 @@ export class UndoManager {
     this.undoStack.push(current);
     return t;
   }
-}
-
-/**
- * LCS 对齐两个器件 id 序列（快照组件 vs 当前实例）→ 配对 [[快照索引, 当前索引], ...]
- * 同 id 多实例按序列顺序一一对应；撤回只差一步操作，序列几乎相同，对齐可靠。
- */
-export function lcsAlign(snapIds, curIds) {
-  const n = snapIds.length, m = curIds.length;
-  const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
-  for (let i = n - 1; i >= 0; i--) {
-    for (let j = m - 1; j >= 0; j--) {
-      dp[i][j] = snapIds[i] === curIds[j]
-        ? dp[i + 1][j + 1] + 1
-        : Math.max(dp[i + 1][j], dp[i][j + 1]);
-    }
-  }
-  const pairs = [];
-  let i = 0, j = 0;
-  while (i < n && j < m) {
-    if (snapIds[i] === curIds[j]) { pairs.push([i, j]); i++; j++; }
-    else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
-    else j++;
-  }
-  return pairs;
 }

@@ -1,0 +1,120 @@
+{
+  "class": "CoilDeviceInstance",
+  "category": "继电器&接触器",
+  "singleton": false,
+  "id": "schneider_rxm2",
+  "name": "继电器",
+  "description": "施耐德 RXM 中间继电器，默认 DC 24 V。两组转换触点分别为 12-4/8 和 9-1/5（公共端-常闭/常开）。点击左上绿色拨片可强制吸合或解除强制。橙色窗口表示吸合，绿色 LED 表示线圈得电。",
+  "tags": ["施耐德", "Schneider", "RXM", "中间继电器", "2CO", "24VDC"],
+  "params": [
+    {
+      "id": "coilVoltage",
+      "label": "线圈电压",
+      "type": "number",
+      "unit": "V",
+      "min": 12,
+      "max": 500,
+      "step": 1,
+      "default": 24,
+      "adjustable": true
+    },
+    {
+      "id": "coilType",
+      "label": "线圈类型",
+      "type": "select",
+      "options": [
+        { "value": "dc", "label": "DC" },
+        { "value": "ac", "label": "AC" }
+      ],
+      "default": "dc",
+      "adjustable": true
+    },
+    { "id": "pickup", "default": 0.8 },
+    { "id": "dropout", "default": 0.1 },
+    { "id": "impedance", "default": { "re": 730, "im": 6300 } },
+    { "id": "dcResistance", "default": 650 },
+    { "id": "energized", "default": false },
+    { "id": "forced", "default": false },
+    {
+      "id": "name",
+      "label": "名称",
+      "type": "text",
+      "default": "",
+      "adjustable": true,
+      "display": { "x": 42, "y": 190.5, "fontSize": 13, "class": "yellow-plate" }
+    }
+  ],
+  "terminalHitRadius": 11,
+  "size": { "width": 114, "height": 300 },
+  "image": [
+    {
+      "id": "default",
+      "x": 0,
+      "y": 0,
+      "string": "<img src='images/schneider_rxm2.svg' width='114' height='300' alt='施耐德 RXM 插拔式继电器'>"
+    },
+    {
+      "id": "manual",
+      "x": 0,
+      "y": 0,
+      "string": "<img src='images/schneider_rxm2.svg#raised' width='114' height='300' alt='拨片立起，强制吸合'>",
+      "bind": "forced"
+    },
+    {
+      "id": "mechanical",
+      "x": 0,
+      "y": 0,
+      "string": "<img src='images/schneider_rxm2.svg#engaged' width='114' height='300' alt='机械指示窗显示吸合'>",
+      "bind": "energized || forced"
+    },
+    {
+      "id": "led",
+      "x": 0,
+      "y": 0,
+      "string": "<img src='images/schneider_rxm2.svg#lit' width='114' height='300' alt='线圈得电'>",
+      "bind": "energized"
+    }
+  ],
+  "zones": [
+    { "id": "force", "event": "click", "action": "toggle", "state": "forced", "tips": "点击立起拨片强制吸合，再次点击复位", "x": 34.5, "y": 114, "r": 31 }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "nc2":  { "x": 57, "y": 18,  "dir": "up",   "tip": "4 常闭（公共端 12）" },
+        "nc1":  { "x": 92, "y": 18,  "dir": "up",   "tip": "1 常闭（公共端 9）" },
+        "no2":  { "x": 22, "y": 57,  "dir": "up",   "tip": "8 常开（公共端 12）" },
+        "no1":  { "x": 92, "y": 57,  "dir": "up",   "tip": "5 常开（公共端 9）" },
+        "com2": { "x": 22, "y": 236, "dir": "down", "tip": "12 公共端（4 常闭、8 常开）" },
+        "com1": { "x": 92, "y": 236, "dir": "down", "tip": "9 公共端（1 常闭、5 常开）" },
+        "a1":   { "x": 22, "y": 275, "dir": "down", "tip": "14 A1 线圈" },
+        "a2":   { "x": 57, "y": 275, "dir": "down", "tip": "13 A2 线圈" }
+      },
+      "contacts": {
+        "no": {
+          "pairs": [["no1", "com1"], ["no2", "com2"]],
+          "when": "energized || forced",
+          "closeDelay": 1,
+          "openDelay": 0,
+          "fault": { "level": 0, "types": ["open", "stuck"] }
+        },
+        "nc": {
+          "pairs": [["nc1", "com1"], ["nc2", "com2"]],
+          "when": "!(energized || forced)",
+          "closeDelay": 1,
+          "openDelay": 0,
+          "fault": { "level": 0, "types": ["open"] }
+        }
+      },
+      "loads": {
+        "coil1": {
+          "pins": ["a1", "a2"],
+          "state": "energized",
+          "fault": { "level": 0, "types": ["open"] }
+        }
+      },
+      "permanent": {},
+      "sensors": {}
+    }
+  }
+}

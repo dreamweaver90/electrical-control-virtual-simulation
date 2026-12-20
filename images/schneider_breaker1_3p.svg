@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 300" font-family="Arial, sans-serif" fill="#252824">
+  <title>施耐德三极断路器，分闸与合闸</title>
+  <view id="off" viewBox="0 0 164 300"/>
+  <view id="on" viewBox="164 0 164 300"/>
+  <defs>
+    <linearGradient id="housing">
+      <stop stop-color="#a9aaa0"/><stop offset=".025" stop-color="#f9f9f1"/>
+      <stop offset=".1" stop-color="#efefe6"/><stop offset=".7" stop-color="#f6f6ec"/>
+      <stop offset=".96" stop-color="#e4e4dc"/><stop offset="1" stop-color="#b2b2a9"/>
+    </linearGradient>
+    <linearGradient id="face" x2="0" y2="1">
+      <stop stop-color="#fffff8"/><stop offset=".08" stop-color="#f2f2ea"/>
+      <stop offset=".77" stop-color="#ecece3"/><stop offset=".966" stop-color="#e4e4da"/>
+      <stop offset=".984" stop-color="#f1f1e8"/><stop offset="1" stop-color="#bdbeb6"/>
+    </linearGradient>
+    <linearGradient id="lip" x2="0" y2="1">
+      <stop stop-color="#b3b3a8"/><stop offset=".1" stop-color="#fdfdf7"/>
+      <stop offset=".28" stop-color="#eeeee6"/><stop offset=".3" stop-color="#c4c6bf"/>
+      <stop offset=".58" stop-color="#f5f5ed"/><stop offset=".8" stop-color="#ddddcf"/>
+      <stop offset=".82" stop-color="#fffff5"/><stop offset="1" stop-color="#e4e5dc"/>
+    </linearGradient>
+    <linearGradient id="cap" x2="1" y2=".3">
+      <stop stop-color="#eeeee6"/><stop offset=".68" stop-color="#f7f7ee"/>
+      <stop offset="1" stop-color="#dadbd1"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#45473f" stop-opacity=".38"/><stop offset="1" stop-color="#666960" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="well" cx=".5" cy=".56" r=".54">
+      <stop offset=".74" stop-color="#282924"/><stop offset=".82" stop-color="#171914"/>
+      <stop offset=".9" stop-color="#9b9e92"/><stop offset="1" stop-color="#edeee4"/>
+    </radialGradient>
+    <linearGradient id="steel" x1=".24" y1="0" x2=".78" y2="1">
+      <stop stop-color="#797d75"/><stop offset=".2" stop-color="#f9faed"/>
+      <stop offset=".37" stop-color="#c4c7bf"/><stop offset=".55" stop-color="#7b817c"/>
+      <stop offset=".7" stop-color="#d8dbd1"/><stop offset=".86" stop-color="#fffff8"/>
+      <stop offset="1" stop-color="#737569"/>
+    </linearGradient>
+    <linearGradient id="rocker" x2="0" y2="1">
+      <stop stop-color="#090b0c"/><stop offset=".36" stop-color="#202426"/>
+      <stop offset=".8" stop-color="#323638"/><stop offset="1" stop-color="#151719"/>
+    </linearGradient>
+    <linearGradient id="arm" x2="1" y2="0">
+      <stop stop-color="#101215"/><stop offset=".07" stop-color="#55595c"/>
+      <stop offset=".12" stop-color="#292d30"/><stop offset=".82" stop-color="#1b1e21"/>
+      <stop offset=".94" stop-color="#35393b"/><stop offset="1" stop-color="#090a0b"/>
+    </linearGradient>
+    <linearGradient id="grip" x2="0" y2="1">
+      <stop stop-color="#bbbec1"/><stop offset=".14" stop-color="#737a80"/>
+      <stop offset=".26" stop-color="#484e53"/><stop offset=".68" stop-color="#2c3136"/>
+      <stop offset=".84" stop-color="#141618"/><stop offset="1" stop-color="#08090a"/>
+    </linearGradient>
+    <pattern id="ribs" width="4" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0.5 0V9" stroke="#090b0c" stroke-opacity=".8"/>
+      <path d="M1.5 0V9" stroke="#d4d9de" stroke-opacity=".52"/>
+    </pattern>
+
+    <!-- 每个螺丝的原点即接线中心，与器件配置中的六个端子逐个对应。 -->
+    <g id="terminal">
+      <circle cy=".65" r="15.7" fill="#fffff8"/>
+      <circle r="15.4" fill="url(#well)" stroke="#c6c8be" stroke-width=".6"/>
+      <circle cy=".3" r="12.8" fill="#171a17"/>
+      <circle cy=".6" r="10.9" fill="url(#steel)" stroke="#53554d" stroke-width=".8"/>
+      <circle cy=".5" r="9.35" fill="none" stroke="#fdfef6" stroke-width=".45"/>
+      <path d="M-10.9-1.75H-3.2L-1.9-3.3V-7H1.9V-3.3L3.2-1.75H10.9V1.75H3.2L1.9 3.3V7H-1.9V3.3L-3.2 1.75H-10.9Z"
+            fill="#292d2a" stroke="#f6f6e9" stroke-width=".75"/>
+      <path d="M-10-1.2H-2.2L-1.35-2.6V-6.6M10 1.2H2.2L1.35 2.6V6.6" stroke="#111514" fill="none"/>
+      <path d="M-5-5L5 5M-5 5L5-5" stroke="#444742" stroke-width="1.1"/>
+    </g>
+    <g id="pole" stroke="#51534c" stroke-width="1.15" fill="none">
+      <path d="M0 0V7M-3 4L3 10M-3 10L3 4M0 21L-6 9M0 21V25H-3V31H3V37H0V42"/>
+      <circle cy="21" r="1.35" fill="#51534c"/>
+    </g>
+    <g id="body">
+      <!-- 上下端子座 -->
+      <rect x="4" y="1" width="155" height="297" rx="3.5" fill="url(#housing)" stroke="#93958c"/>
+      <path d="M7 3H155M7 296H155" stroke="#fffffb" fill="none" stroke-width="1.6"/>
+      <path d="M6 48H157" stroke="#b7b9ae"/>
+      <path d="M6 49H157" stroke="#fffffb"/>
+      <path d="M44 49H60M102 49H118" stroke="#2e322e" stroke-width="3"/>
+      <path d="M7 226H156V239H7Z" fill="url(#shade)"/>
+      <path d="M9 56V71M153 56V71M10 236V288M153 236V288" stroke="#d0d2c7" fill="none"/>
+      <g font-weight="bold" font-size="11" text-anchor="middle">
+        <text x="31" y="13">1 L1</text><text x="79" y="13">3 L2</text><text x="125" y="13">5 L3</text>
+        <g font-size="10">
+          <text x="34" y="294">2 T1</text><text x="81" y="294">4 T2</text><text x="127" y="294">6 T3</text>
+        </g>
+      </g>
+      <use href="#terminal" transform="translate(31 32) rotate(-25)"/>
+      <use href="#terminal" transform="translate(79 31) rotate(-20)"/>
+      <use href="#terminal" transform="translate(125 31) rotate(35)"/>
+      <use href="#terminal" transform="translate(34 270) rotate(31)"/>
+      <use href="#terminal" transform="translate(81 268) rotate(-36)"/>
+      <use href="#terminal" transform="translate(127 268) rotate(24)"/>
+
+      <!-- 模压前盖和拨杆槽 -->
+      <rect x="1" y="69" width="162" height="159" rx="4" fill="url(#face)" stroke="#a4a79c"/>
+      <path d="M3 75H161M3 78V221M160 78V221" stroke="#fdfdf6" fill="none"/>
+      <path d="M62 69H159Q163 69 163 74V140H67L65 92Z" fill="url(#lip)" stroke="#b6b9ae" stroke-width=".8"/>
+      <path d="M3 76H48Q64 76 64 92V119Q64 137 48 137H3" fill="url(#cap)" stroke="#a4a69b" stroke-width="1.3"/>
+      <path d="M4 77H47Q62 77 62 92V119Q62 135 47 135H4" stroke="#fffef5" stroke-width="1.3" fill="none"/>
+      <rect x="67" y="73" width="8" height="37" rx="1" fill="#141816" stroke="#8e9089"/>
+      <rect x="69" y="75" width="4" height="33" fill="#282e2b"/>
+      <rect x="83" y="74" width="66" height="64" rx="3" fill="#f9faf1" stroke="#b2b4ac"/>
+      <rect x="85" y="76" width="62" height="60" rx="2.5" fill="#08090a"/>
+      <path d="M86 134V79Q86 77 88 77H144" fill="none" stroke="#000" stroke-width="1.5"/>
+      <path d="M87 137H145" stroke="#fff"/>
+
+      <!-- 铭牌、三极联动示意和可填写的标牌位置 -->
+      <g fill="#08733a">
+        <text x="8" y="176" font-size="13" font-weight="bold" letter-spacing="-.5">Schneider</text>
+        <text x="34" y="186" font-size="10" font-weight="bold" letter-spacing=".15">Electric</text>
+      </g>
+      <g transform="translate(103 148)">
+        <use href="#pole"/><use href="#pole" x="18"/><use href="#pole" x="36"/>
+        <path d="M-3 15H33" stroke="#555851" stroke-dasharray="3 2"/>
+      </g>
+      <text x="10" y="214" font-size="10.2" font-weight="bold">GV2-LE10</text>
+      <text x="64" y="214" font-size="10.2">6.3A</text>
+      <text transform="translate(97 209) rotate(-90)" font-size="8.5" text-anchor="middle">TeSys</text>
+      <rect x="100" y="196" width="57" height="26" rx="1.8" fill="#f9f9f2" stroke="#b4b6ab"/>
+      <path d="M101 221V197H156" fill="none" stroke="#d3d5cb" stroke-width="1.6"/>
+    </g>
+    <!-- 拨杆绕 y=106 翻转。握把独立定位，两种状态的高光都在上沿。 -->
+    <g id="paddle">
+      <path d="M89 79H143L144 104Q144 107 141 107H91Q88 107 88 104Z" fill="url(#rocker)"/>
+      <path d="M89 103H143" stroke="#65696a" stroke-width=".8"/>
+      <path d="M92 105H140L144 124H88Z" fill="url(#arm)" stroke="#090b0d"/>
+      <path d="M95 106H137L139 117H93Z" fill="url(#shade)"/>
+      <path d="M93 106H139" stroke="#787d80" stroke-width="1"/>
+    </g>
+    <g id="handle">
+      <rect x="82" y="10" width="68" height="11" rx="3" fill="url(#shade)"/>
+      <rect x="82.5" y=".5" width="67" height="17" rx="3" fill="url(#grip)" stroke="#090b0c"/>
+      <path d="M84 4Q84 2 86 2H146Q148 2 148 4" fill="none" stroke="#e4e6e8" stroke-width=".9"/>
+      <rect x="87" y="5" width="58" height="8" rx="1" fill="url(#ribs)"/>
+      <path d="M85 14.5H147" stroke="#767b7e" stroke-width=".8"/>
+    </g>
+  </defs>
+  <g id="open-state">
+    <use href="#body"/>
+    <use href="#paddle"/>
+    <use href="#handle" y="120"/>
+    <text x="116" y="96" font-size="12.5" font-weight="bold" fill="#f6f7ef" text-anchor="middle">O · OFF</text>
+  </g>
+  <g id="closed-state" transform="translate(164 0)">
+    <use href="#body"/>
+    <use href="#paddle" transform="translate(0 212) scale(1 -1)"/>
+    <use href="#handle" y="74"/>
+    <text x="116" y="125" font-size="12.5" font-weight="bold" fill="#f6f7ef" text-anchor="middle">I · ON</text>
+  </g>
+</svg>

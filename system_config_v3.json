@@ -1,6 +1,7 @@
 {
+  "teachingMode": false,
   "simulation": {
-    "refreshIntervalMs": 50
+    "refreshIntervalMs": 20
   },
   "canvas": {
     "backgroundColor": "#eef0f2",
@@ -55,8 +56,8 @@
   "render": {
     "terminalHoverColor": "#4a90d9",
     "terminalSelectedColor": "#ff6b6b",
-    "hoverOpacityUnrelated": 0.1,
-    "hoverOpacitySameGroup": 0.75
+    "hoverOpacityUnrelated": 0.01,
+    "hoverOpacitySameGroup": 0.35
   },
   "multimeter": {
     "redProbe": {
@@ -87,26 +88,44 @@
   "components": [
     "electrical/ac_power_380v_3phase.json",
     "electrical/smps_24v.json",
+    "electrical/smps_24_28v.json",
     "electrical/transformer_1p.json",
     "electrical/schneider_breaker_3p.json",
     "electrical/schneider_breaker1_3p.json",
     "electrical/schneider_breaker_2p.json",
+    "electrical/mcb_2p.json",
+    "electrical/surge_protector.json",
+    "electrical/rcbo_2p.json",
+    "electrical/mcb_1p.json",
     "electrical/schneider_contactor.json",
     "electrical/schneider_contactor_ex.json",
     "electrical/schneider_contactor_ton.json",
     "electrical/schneider_contactor_2.json",
+    "electrical/siemens_3tb43.json",
+    "electrical/jzc1_44.json",
+    "electrical/schneider_rxm2.json",
     "electrical/fuse_2p.json",
     "electrical/fuse_3p.json",
     "electrical/button_no_nc_independent.json",
     "electrical/button_box.json",
+    "electrical/button_station.json",
     "electrical/button_module_8.json",
     "electrical/indicator_module_8.json",
+    "electrical/traffic_intersection.json",
+    "electrical/wall_socket.json",
+    "electrical/household_bulb.json",
+    "electrical/wall_switch_1way.json",
+    "electrical/wall_switch_2way.json",
+    "electrical/ballast_tube.json",
     "electrical/three_phase_asynchronous_motor.json",
     "electrical/motor_speed_relay.json",
     "electrical/terminal_block_6.json",
     "electrical/terminal_block_12.json",
+    "electrical/neutral_bar.json",
+    "electrical/earth_bar.json",
     "electrical/schneider_switch_disconnector.json",
     "electrical/thermal_relay.json",
+    "electrical/chint_thermal_relay.json",
     "electrical/voltmeter.json",
     "electrical/electric_meter.json",
     "electrical/ammeter.json",
@@ -130,10 +149,13 @@
     "electrical/delixi_tof.json"
   ],
   "scenes": [
-    "scene1.json",
     "scene2.json",
     "scene3.json",
     "scene4.json",
-    "scene5.json"
+    "scene5.json",
+    "scene6.json",
+    "scene7.json",
+    "ceshi1.json",
+    "ceshi2.json"
   ]
 }

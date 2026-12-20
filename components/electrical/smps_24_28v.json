@@ -1,0 +1,104 @@
+{
+  "class": "RectifierInstance",
+  "category": "电源",
+  "id": "smps_24_28v",
+  "name": "可调直流电源",
+  "description": "固定交流 220 V 输入，通电后自动输出直流 24–28 V。点击 +V ADJ 旋钮调压，DC OK 绿灯表示输出正常。",
+  "tags": ["电源", "开关电源", "整流器", "DC", "24V", "28V"],
+  "input": {
+    "type": "ac",
+    "pins": ["l", "n"],
+    "voltage": 220,
+    "tolerance": 0.01
+  },
+  "source": {
+    "type": "dc",
+    "voltage": 24,
+    "pins": { "v+": 1, "v-": 0 }
+  },
+  "params": [
+    {
+      "id": "outputVoltage",
+      "label": "输出电压",
+      "type": "number",
+      "unit": "V",
+      "min": 24,
+      "max": 28,
+      "step": 0.1,
+      "default": 24,
+      "adjustable": true
+    },
+    { "id": "sourceImpedance", "default": 0.0001 },
+    { "id": "noLoadImpedance", "default": 48400 },
+    { "id": "noLoadPowerFactor", "default": 1 },
+    { "id": "dcResistance", "default": 100000 },
+    { "id": "switch", "default": true },
+    { "id": "energized", "default": false },
+    { "id": "short_circuit", "default": false }
+  ],
+  "size": { "width": 222, "height": 444 },
+  "terminalHitRadius": 10,
+  "zones": [
+    {
+      "id": "adjust", "event": "click", "action": "parameters",
+      "x": 179, "y": 103, "r": 13,
+      "tips": "点击调节直流输出电压（24–28 V）"
+    },
+    {
+      "id": "reset", "event": "click", "action": "reset", "state": "short_circuit",
+      "x": 179, "y": 138, "r": 11,
+      "tips": "绿灯表示输出正常，红灯表示短路。排除短路后点击复位"
+    }
+  ],
+  "image": [
+    {
+      "id": "default",
+      "string": "<img src='images/smps_24_28v.png' width='222' height='444' alt='可调直流电源'>"
+    },
+    {
+      "id": "adjust",
+      "x": 171, "y": 95.25,
+      "string": "<div style='width:16px;height:16px;border-radius:50%;overflow:hidden'><svg viewBox='0 0 16 16'><image data-bind='trim' href='images/smps_24_28v.png' x='-171' y='-95.25' width='222' height='444'/></svg></div>",
+      "anims": {
+        "trim": {
+          "source": "outputVoltage",
+          "map": { "min": 24, "max": 28 },
+          "rotate": { "center": [8, 8], "from": -65, "to": 65 }
+        }
+      }
+    },
+    {
+      "id": "dc_ok",
+      "bind": "energized",
+      "x": 173.5, "y": 132,
+      "string": "<div style='width:11.5px;height:11.5px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6ffdf,#95ff56 28%,#23dc36 60%,#048830 90%);box-shadow:0 0 7px 2px #53ff62b0'></div>"
+    },
+    {
+      "id": "fault",
+      "bind": "short_circuit",
+      "x": 173.5, "y": 132,
+      "string": "<div style='width:11.5px;height:11.5px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3ca,#ff6350 35%,#ec1e16 65%,#9b1010);box-shadow:0 0 7px 2px #ff422cb0'></div>"
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "v-":   { "x": 76,  "y": 32,  "dir": "up",   "tip": "−V 直流负极" },
+        "v-_1": { "x": 99,  "y": 32,  "dir": "up",   "tip": "−V 直流负极" },
+        "v+":   { "x": 123, "y": 32,  "dir": "up",   "tip": "+V 直流正极" },
+        "v+_1": { "x": 146, "y": 32,  "dir": "up",   "tip": "+V 直流正极" },
+        "pe":   { "x": 85,  "y": 407, "dir": "down", "tip": "PE 保护接地" },
+        "n":    { "x": 111, "y": 407, "dir": "down", "tip": "N 零线", "allowLiveConnect": true, "faultLevel": 2 },
+        "l":    { "x": 137, "y": 407, "dir": "down", "tip": "L 火线", "allowLiveConnect": true, "faultLevel": 2 }
+      },
+      "contacts": {},
+      "loads": {
+        "reflect": { "pins": ["l", "n"], "computed": "reflect", "fault": { "level": 10 } }
+      },
+      "permanent": {
+        "j1": { "pairs": [["v-", "v-_1"], ["v+", "v+_1"]], "fault": { "level": 10 } }
+      },
+      "sensors": {}
+    }
+  }
+}

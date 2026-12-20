@@ -7,6 +7,7 @@
  *   power-devices.js    PowerSupplyBase / AcPowerInstance / RectifierInstance
  *   coil-device.js      CoilDeviceInstance（接触器/继电器/时间继电器/热继电器）
  *   switch-breaker.js   BreakerInstance
+ *   distribution.js     SurgeProtectorInstance
  *   motor-device.js     MotorInstance
  *   meter-devices.js    VoltmeterInstance / AmmeterInstance
  *
@@ -17,6 +18,7 @@ export { ComponentInstance } from './component-base.js';
 export { PowerSupplyBase, AcPowerInstance, RectifierInstance, TransformerInstance } from './power-devices.js';
 export { CoilDeviceInstance } from './coil-device.js';
 export { BreakerInstance } from './switch-breaker.js';
+export { SurgeProtectorInstance } from './distribution.js';
 export { MotorInstance } from './motor-device.js';
 export { IndicatorInstance } from './indicator.js';
 export { VoltmeterInstance, AmmeterInstance, ElectricMeterInstance, SpeedMeterInstance } from './meter-devices.js';
@@ -32,6 +34,7 @@ import { ComponentInstance } from './component-base.js';
 import { AcPowerInstance, RectifierInstance, TransformerInstance } from './power-devices.js';
 import { CoilDeviceInstance } from './coil-device.js';
 import { BreakerInstance } from './switch-breaker.js';
+import { SurgeProtectorInstance } from './distribution.js';
 import { MotorInstance } from './motor-device.js';
 import { IndicatorInstance } from './indicator.js';
 import { VoltmeterInstance, AmmeterInstance, ElectricMeterInstance, SpeedMeterInstance } from './meter-devices.js';
@@ -49,7 +52,7 @@ import { capabilityViolations } from './capabilities.js';
 const CLASS_MAP = {
   ComponentInstance,
   AcPowerInstance, RectifierInstance, TransformerInstance, CoilDeviceInstance,
-  BreakerInstance, MotorInstance, IndicatorInstance,
+  BreakerInstance, SurgeProtectorInstance, MotorInstance, IndicatorInstance,
   VoltmeterInstance, AmmeterInstance, ElectricMeterInstance, SpeedMeterInstance,
   PressureSourceInstance, PneumaticValveInstance, PressureRegulatorInstance, CylinderInstance,
   MagneticSensorInstance,
@@ -60,8 +63,9 @@ const CLASS_MAP = {
 
 export class ComponentFactory {
   static create(def, rowIndex) {
-    const Cls = CLASS_MAP[def.className];
-    if (!Cls) throw new Error('器件类未注册: ' + def.className + '（请加入 CLASS_MAP）');
+    const className = def.className;
+    const Cls = CLASS_MAP[className];
+    if (!Cls) throw new Error('器件类未注册: ' + className + '（请加入 CLASS_MAP）');
     // 能力契约校验：声明了能力就必须实现契约方法（漏实现立即报错，错误信息指明缺什么）
     const v = capabilityViolations(Cls);
     if (v.length) {
