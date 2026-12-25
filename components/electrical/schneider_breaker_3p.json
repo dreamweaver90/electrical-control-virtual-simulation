@@ -19,14 +19,14 @@
       "id": "断开",
       "x": 0,
       "y": 0,
-      "string": "<div><img src='images/施耐德断路器.png' width='161' height='300'></div>",
+      "string": "<div><img src='images/schneider_breaker_3p.svg#off' width='161' height='300'></div>",
       "bind": "!switch"
     },
     {
       "id": "闭合",
       "x": 0,
       "y": 0,
-      "string": "<div><img src='images/施耐德断路器_闭合.png' width='161' height='300'></div>",
+      "string": "<div><img src='images/schneider_breaker_3p.svg#on' width='161' height='300'></div>",
       "bind": "switch"
     }
   ],
@@ -130,8 +130,8 @@
       "adjustable": true,
       "display": {
         "x": 81,
-        "y": 244,
-        "fontSize": 16,
+        "y": 241,
+        "fontSize": 13,
         "class": "yellow-plate"
       }
     },

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="177" height="450" viewBox="0 0 177 450"
+     font-family="Arial, Microsoft YaHei, sans-serif" font-weight="bold" fill="#252522" text-anchor="middle">
+  <title>并联模块</title>
+  <defs>
+    <linearGradient id="panel" x2=".35" y2="1">
+      <stop stop-color="#fcfbf8"/><stop offset=".42" stop-color="#eae9e4"/>
+      <stop offset=".75" stop-color="#f4f3ef"/><stop offset="1" stop-color="#e1e0db"/>
+    </linearGradient>
+    <linearGradient id="nickel" x1=".2" y1="0" x2=".75" y2="1">
+      <stop stop-color="#888681"/><stop offset=".19" stop-color="#fffef6"/>
+      <stop offset=".37" stop-color="#c6c4bd"/><stop offset=".56" stop-color="#73716a"/>
+      <stop offset=".78" stop-color="#e3dfd5"/><stop offset=".88" stop-color="#fffef8"/>
+      <stop offset="1" stop-color="#99978f"/>
+    </linearGradient>
+    <linearGradient id="collar" x2=".18" y2="1">
+      <stop stop-color="white"/><stop offset=".48" stop-color="#efeee8"/>
+      <stop offset=".86" stop-color="#c2c0b9"/><stop offset="1" stop-color="#a3a19a"/>
+    </linearGradient>
+    <linearGradient id="barrel" x2="0" y2="1">
+      <stop stop-color="#a7a498"/><stop offset=".16" stop-color="#fff"/>
+      <stop offset=".45" stop-color="#f4f4ef"/><stop offset=".8" stop-color="#aaa89f"/>
+      <stop offset="1" stop-color="#d6d4cb"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#2b2115" stop-opacity=".55"/><stop offset=".56" stop-color="#372d1d" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#372d1d" stop-opacity="0"/>
+    </radialGradient>
+
+    <g id="port">
+      <ellipse cx="-2" cy="8" rx="23" ry="19" fill="url(#shadow)"/>
+      <path d="M-17 2-8.5-13H8.5L17 2 8.5 17H-8.5Z" fill="#716c61" stroke="#524f47"/>
+      <path d="M-17 0-8.5-14.7H8.5L17 0 8.5 14.7H-8.5Z" fill="url(#nickel)" stroke="#777369"/>
+      <path d="M-17 0-8.5-14.7 0 0ZM8.5 14.7 17 0H0Z" fill="#5e594d" opacity=".65"/>
+      <circle cy="1" r="14.2" fill="#5a554a"/>
+      <circle r="14" fill="url(#nickel)" stroke="#868377" stroke-width=".65"/>
+      <circle r="12.3" fill="#615f58"/>
+      <circle r="11.8" fill="url(#collar)"/>
+      <path d="M-10 0a10 10 0 0 1 20 0" fill="none" stroke="white"/>
+      <circle r="7.8" fill="#fffdf7"/>
+      <circle cy="-.5" r="7.6" fill="#77756c"/>
+      <circle cy=".35" r="6.7" fill="#272723"/>
+      <circle cy="-.4" r="5.6" fill="#090a09"/>
+    </g>
+    <g id="group">
+      <rect x="14.5" y=".5" width="148" height="52" rx="9" fill="none" stroke="#37352e" stroke-width="1.55"/>
+      <path d="M35 31H141" stroke="#37352e" stroke-width="1.5"/>
+    </g>
+
+    <!-- 下方两个调速阀仅为面板图案。 -->
+    <g id="valve">
+      <ellipse cy="10" rx="51" ry="20" fill="url(#shadow)"/>
+      <g fill="url(#barrel)" stroke="#99978f" stroke-width=".7">
+        <rect x="-43" y="-7.5" width="86" height="15" rx="3"/>
+        <rect x="-45" y="-10" width="4" height="20" rx="1.5"/>
+        <rect x="41" y="-10" width="4" height="20" rx="1.5"/>
+        <rect x="-37" y="-10" width="74" height="20" rx="3"/>
+        <rect x="-28" y="-11" width="56" height="22" rx="2"/>
+      </g>
+      <path d="M-21-15H21L24-12V12L20 16H-20L-24 12V-12Z" fill="url(#collar)" stroke="#96948b"/>
+      <path d="M-21 11V-11L-19-13H19L21-11V11" stroke="#fff" stroke-width="1.5" fill="none"/>
+      <circle cy="1" r="14" fill="#7b776e"/>
+      <circle r="13.5" fill="url(#nickel)"/>
+      <circle r="11.7" fill="#48453d"/>
+      <circle r="10.3" fill="url(#nickel)" stroke="#b9b4a9" stroke-dasharray="1 1.6" stroke-width="2"/>
+      <circle r="8.5" fill="#948c7e" stroke="#635d54"/>
+      <path d="M-6 0H6" stroke="#4a463f" stroke-width="2.2" transform="rotate(-32)"/>
+      <path d="M-14 28-6 24V26H6V24L14 28 6 32V30H-6V32Z" fill="none" stroke="#252522" stroke-width="1.4"/>
+    </g>
+  </defs>
+
+  <rect x=".5" y=".5" width="176" height="449" rx="2" fill="url(#panel)" stroke="#bcbcb6"/>
+  <path d="M1.5 449V1.5H176" fill="none" stroke="white"/>
+  <g font-size="9.4" letter-spacing=".55">
+    <use href="#group" y="13"/>
+    <text x="34" y="25">3A01</text><text x="86" y="25">3A02</text><text x="141" y="25">3A03</text>
+    <use href="#port" x="34" y="44"/><use href="#port" x="86" y="43"/><use href="#port" x="141" y="44"/>
+    <use href="#group" y="79"/>
+    <text x="34" y="91">3B01</text><text x="87" y="91">3B02</text><text x="141" y="91">3B03</text>
+    <use href="#port" x="34" y="110"/><use href="#port" x="87" y="109"/><use href="#port" x="141" y="109"/>
+    <use href="#group" y="145"/>
+    <text x="34" y="157">3C01</text><text x="87" y="157">3C02</text><text x="139" y="157">3C03</text>
+    <use href="#port" x="34" y="177"/><use href="#port" x="87" y="177"/><use href="#port" x="139" y="175"/>
+    <use href="#group" y="210"/>
+    <text x="35" y="222">3D01</text><text x="88" y="222">3D02</text><text x="140" y="222">3D03</text>
+    <use href="#port" x="35" y="241"/><use href="#port" x="88" y="241"/><use href="#port" x="140" y="241"/>
+  </g>
+  <g font-size="10">
+    <text x="88.5" y="300">调速阀1</text>
+    <use href="#valve" x="88.5" y="330"/>
+    <text x="88.5" y="376">调速阀2</text>
+    <use href="#valve" x="88.5" y="406"/>
+  </g>
+</svg>

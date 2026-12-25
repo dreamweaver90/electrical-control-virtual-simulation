@@ -106,9 +106,9 @@
       "default": "",
       "adjustable": true,
       "display": {
-        "x": 127,
-        "y": 310,
-        "fontSize": 14,
+        "x": 117,
+        "y": 307,
+        "fontSize": 12,
         "class": "yellow-plate"
       }
     }
@@ -123,7 +123,7 @@
       "id": "default",
       "x": 0,
       "y": 0,
-      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='183' height='450'><image href='images/交流接触器热继电器.png' x='0' y='0' width='183' height='450'/></svg>"
+      "string": "<div><img src='images/schneider_thermal_relay.svg#contactor' width='183' height='450'></div>"
     },
     {
       "id": "得电字样",
@@ -143,7 +143,7 @@
       "id": "overload",
       "x": 0,
       "y": 0,
-      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='183' height='450'><rect x='16.5' y='263' width='150' height='74' rx='12' fill='#e74c3c' opacity='0.15'/><text x='91.5' y='285' font-size='34' font-weight='bold' fill='#e74c3c' stroke='#fff' stroke-width='3' paint-order='stroke' text-anchor='middle' dominant-baseline='middle'>过载</text><text x='91.5' y='315' font-size='17' font-weight='bold' fill='#e74c3c' stroke='#fff' stroke-width='2' paint-order='stroke' text-anchor='middle' dominant-baseline='middle'>请复位</text></svg>",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='183' height='450'><rect x='19' y='274' width='79' height='63' rx='5' fill='#a3211d' opacity='.94'/><g text-anchor='middle' font-weight='bold' fill='white'><text x='58.5' y='304' font-size='27'>过载</text><text x='58.5' y='328' font-size='16'>请复位</text></g></svg>",
       "bind": "tripped"
     }
   ],

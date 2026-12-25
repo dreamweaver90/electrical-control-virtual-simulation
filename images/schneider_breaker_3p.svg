@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 322 300"
+     font-family="Arial, sans-serif" font-weight="bold" fill="#f9fafb" text-anchor="middle">
+  <title>施耐德 TeSys GV2PM10C 旋钮式三极断路器</title>
+  <view id="off" viewBox="0 0 161 300"/>
+  <view id="on" viewBox="161 0 161 300"/>
+  <defs>
+    <linearGradient id="shell">
+      <stop stop-color="#383b3e"/><stop offset=".018" stop-color="#898b8e"/>
+      <stop offset=".05" stop-color="#636468"/><stop offset=".6" stop-color="#525357"/>
+      <stop offset=".96" stop-color="#434549"/><stop offset=".99" stop-color="#68696d"/>
+      <stop offset="1" stop-color="#27292d"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#87898b"/><stop offset=".08" stop-color="#66676b"/>
+      <stop offset=".93" stop-color="#45474b"/><stop offset="1" stop-color="#25272b"/>
+    </linearGradient>
+    <linearGradient id="steel" x1=".2" y1="0" x2=".85" y2="1">
+      <stop stop-color="#575d60"/><stop offset=".22" stop-color="#ebecea"/>
+      <stop offset=".34" stop-color="#a2a7a8"/><stop offset=".56" stop-color="#565a5c"/>
+      <stop offset=".82" stop-color="#c2c6c4"/><stop offset="1" stop-color="#76797b"/>
+    </linearGradient>
+    <linearGradient id="badge" x2="0" y2="1">
+      <stop stop-color="#68d883"/><stop offset=".1" stop-color="#20b95c"/>
+      <stop offset=".85" stop-color="#099e49"/><stop offset="1" stop-color="#087637"/>
+    </linearGradient>
+    <linearGradient id="disc" x1=".15" y1="0" x2=".7" y2="1">
+      <stop stop-color="#45474a"/><stop offset=".52" stop-color="#282a2c"/>
+      <stop offset="1" stop-color="#38393b"/>
+    </linearGradient>
+    <linearGradient id="grip">
+      <stop stop-color="#121416"/><stop offset=".09" stop-color="#4f5053"/>
+      <stop offset=".28" stop-color="#363739"/><stop offset=".75" stop-color="#28292b"/>
+      <stop offset="1" stop-color="#0d0f11"/>
+    </linearGradient>
+    <linearGradient id="mint">
+      <stop stop-color="#12a367"/><stop offset=".07" stop-color="#8affc5"/>
+      <stop offset=".18" stop-color="#55efaa"/><stop offset=".82" stop-color="#39e99a"/>
+      <stop offset="1" stop-color="#10a465"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop offset=".65" stop-color="#111317" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#131519" stop-opacity="0"/>
+    </radialGradient>
+    <g id="terminal">
+      <circle cy=".7" r="14.8" fill="#a1a2a3"/>
+      <circle r="14.6" fill="#303236"/>
+      <circle r="13.4" fill="#0d0e11"/>
+      <circle cy="1.1" r="10.8" fill="url(#steel)" stroke="#3f4244"/>
+      <circle cy="1.1" r="9.6" fill="none" stroke="#fff" stroke-opacity=".47" stroke-width=".6"/>
+      <path d="M-10.4-1.8H-3.7L-2-3.5V-7H2V-3.5L3.7-1.8H10.4V1.8H3.7L2 3.5V7H-2V3.5L-3.7 1.8H-10.4Z"
+            fill="#1a1c1f" stroke="#424448" stroke-width=".7"/>
+      <path d="M-9 2.3H-3.5L-2 4M9 2.3H3.5L2 4" fill="none" stroke="#edece7" stroke-width=".8"/>
+    </g>
+    <g id="vent">
+      <path d="M0 .7H7M0 8H7M0 15.3H7" stroke="#939599" stroke-linecap="round" stroke-width="3.4"/>
+      <path d="M0 0H7M0 7.3H7M0 14.6H7" stroke="#121418" stroke-linecap="round" stroke-width="3.1"/>
+    </g>
+    <pattern id="ridges" width="35" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 1H35" stroke="#eff0ef" stroke-width="1.3"/>
+      <path d="M0 2.5H35" stroke="#5e6063" stroke-width=".7"/>
+    </pattern>
+    <g id="body">
+      <!-- 上下接线座 -->
+      <rect x="9" y="10" width="141" height="282" rx="5" fill="url(#shell)" stroke="#25272a"/>
+      <path d="M11 53V15Q11 11 15 11H145M12 289H146" stroke="#adb0b2" stroke-width=".8" fill="none"/>
+      <g font-size="11">
+        <text x="35" y="22">1L1</text><text x="75" y="22">3L2</text><text x="120" y="22">5L3</text>
+        <text x="35" y="289">2T1</text><text x="75" y="289">4T2</text><text x="120" y="289">6T3</text>
+      </g>
+      <use href="#terminal" transform="translate(35 38) rotate(-36)"/>
+      <use href="#terminal" transform="translate(75 38) rotate(32)"/>
+      <use href="#terminal" transform="translate(120 38) rotate(-10)"/>
+      <use href="#terminal" transform="translate(35 264) rotate(28)"/>
+      <use href="#terminal" transform="translate(75 264) rotate(-13)"/>
+      <use href="#terminal" transform="translate(120 264) rotate(39)"/>
+      <rect x="8" y="55" width="146" height="28" rx="2" fill="url(#edge)" stroke="#242629"/>
+      <g transform="translate(15 61)">
+        <use href="#vent"/><use href="#vent" x="18"/><use href="#vent" x="36"/>
+        <use href="#vent" x="54"/><use href="#vent" x="72"/><use href="#vent" x="90"/>
+        <use href="#vent" x="108"/><use href="#vent" x="126"/>
+      </g>
+      <rect x="9" y="221" width="145" height="30" rx="2" fill="url(#edge)" stroke="#313336"/>
+      <path d="M43 225V250M118 225V250" stroke="#27292b" stroke-width="2"/>
+      <circle cx="27" cy="242" r="5.3" fill="#17181a" stroke="#77797b"/>
+      <circle cx="135" cy="242" r="5.3" fill="#17181a" stroke="#77797b"/>
+
+      <!-- 固定面板和整定旋钮 -->
+      <rect x="8" y="83" width="147" height="148" rx="9" fill="url(#shell)" stroke="#26292b"/>
+      <path d="M10 213V92Q10 85 17 85H146Q153 85 153 92" fill="none" stroke="#a7a8aa"/>
+      <path d="M12 174V97H43M12 176H54V161" stroke="#2c2e30" fill="none"/>
+      <rect x="21" y="84" width="28" height="10" rx="1" fill="url(#steel)" stroke="#676a6c"/>
+      <path d="M29 85V93M42 85V93" stroke="#fff" opacity=".65"/>
+      <circle cx="31" cy="115" r="12.8" fill="url(#disc)" stroke="#a7a9ac"/>
+      <path d="M22 113H29V107H33V113H40V117H33V123H29V117H22Z" fill="#0f1114" transform="rotate(40 31 115)"/>
+      <path d="M36 124 36 119 40 122Z" fill="#f6f7f8"/>
+      <g font-size="7">
+        <text x="42" y="132">4</text><text x="17" y="129">5</text>
+        <text x="21" y="104">6</text><text x="38" y="101">6.3</text>
+      </g>
+      <path d="M17 116H14M24 128 22 131M30 101V98" stroke="#edeef0"/>
+      <rect x="25" y="141" width="6" height="13" rx="1" fill="#16191c" stroke="#adb1b5"/>
+      <text x="30" y="163" font-size="8.2">4–6.3 A</text>
+      <rect x="13" y="166" width="41" height="10" rx="2" fill="url(#edge)" stroke="#95999c"/>
+      <text x="27" y="174" font-size="7.3">TEST</text>
+      <path d="M44 168 39 171 44 174Z"/><path d="M45 171H53" stroke="#0b0d10" stroke-width="5"/>
+
+      <!-- 手柄转轴位于原开关热区中心 (98,136)。 -->
+      <circle cx="97" cy="142" r="56" fill="url(#shade)"/>
+      <circle cx="98" cy="136" r="46.2" fill="url(#disc)" stroke="#222529"/>
+      <path d="M52 136A46 46 0 0 1 144 136" stroke="#9a9b9e" stroke-width=".8" fill="none"/>
+      <path d="M49 134A49 49 0 0 1 85 88M46 131 49 135 52 131" fill="none" stroke="#fff" stroke-width="1.1"/>
+      <text x="41" y="145" font-size="8.4">OFF</text>
+      <text transform="translate(138 98) rotate(30)" font-size="9">ON</text>
+      <g transform="translate(63 94) rotate(-42)">
+        <rect x="-12" y="-5" width="24" height="10" rx="1" fill="#e5e6e6"/>
+        <text y="2.8" font-size="7.5" fill="#55585b">TRIP</text>
+      </g>
+      <rect x="134" y="168" width="10" height="9" rx="1" fill="url(#disc)" stroke="#86888a"/>
+      <text x="143" y="165" font-size="8">I &gt;&gt;</text>
+      <rect x="13" y="181" width="32" height="32" fill="#a4a5a7" stroke="#5a5c5f"/>
+      <rect x="14" y="182" width="30" height="30" fill="url(#ridges)"/>
+      <g text-anchor="start" font-size="9.5">
+        <text x="50" y="192">GV2PM10C</text>
+        <path d="M51 202H58L65 196M64 202H73M68 199 72 205M72 199 68 205" fill="none" stroke="#f6f7f8"/>
+        <text x="50" y="213">Power</text>
+      </g>
+      <path d="M9 216H154V219Q154 230 143 230H20Q9 230 9 219Z" fill="url(#badge)"/>
+      <text x="29" y="226.5" font-size="9.5">TeSys</text>
+      <text x="127" y="223" font-size="8.4">Schneider</text>
+      <text x="134" y="228.5" font-size="5.8">Electric</text>
+    </g>
+    <g id="handle">
+      <rect x="-15" y="-44" width="32" height="90" rx="8" fill="#07090b" opacity=".5"/>
+      <rect x="-15" y="-44" width="29" height="88" rx="6" fill="url(#grip)" stroke="#151719"/>
+      <path d="M-14 37V-37Q-14-43-8-43H7" stroke="#86898b" stroke-width=".8" fill="none"/>
+      <path d="M-12-40Q-12-43-9-43H9Q12-43 12-40V-30L6-23V39Q6 41 4 41H-4Q-6 41-6 39V-23L-12-30Z"
+            fill="url(#mint)" stroke="#123e30" stroke-width=".8"/>
+      <path d="M-5 39V-23L-11-30V-40Q-11-42-9-42H9" fill="none" stroke="#afffdb" stroke-width=".8"/>
+      <path d="M-2.5-47H2.5V-30H-2.5Z" fill="url(#mint)"/>
+    </g>
+  </defs>
+  <use href="#body"/>
+  <use href="#handle" transform="translate(98 136) rotate(-90)"/>
+  <g transform="translate(161 0)">
+    <use href="#body"/>
+    <use href="#handle" transform="translate(98 136)"/>
+  </g>
+</svg>

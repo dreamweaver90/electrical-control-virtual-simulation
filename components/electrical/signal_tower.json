@@ -1,0 +1,83 @@
+{
+  "class": "IndicatorInstance",
+  "category": "按钮&指示灯",
+  "id": "signal_tower",
+  "name": "三色灯",
+  "description": "底部 COM 为公共端，R、Y、G 分别控制上层红灯、中层黄灯和下层绿灯。三层可同时点亮，默认直流 24 V，右键统一设置电压类型和电压值。",
+  "tags": ["三色灯", "塔灯", "信号灯", "警示灯", "指示灯"],
+  "size": { "width": 120, "height": 300 },
+  "terminalHitRadius": 12,
+  "image": [
+    {
+      "id": "default",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='120' height='300' viewBox='0 0 144 360'><image href='images/signal_tower.png' x='6' y='-6' width='132' height='330'/><image href='images/signal_tower.svg#terminals' width='144' height='360'/></svg>"
+    },
+    {
+      "id": "red_on",
+      "bind": "lit_red",
+      "string": "<img src='images/signal_tower.svg#red' width='120' height='300' alt='红灯亮'>"
+    },
+    {
+      "id": "yellow_on",
+      "bind": "lit_yellow",
+      "string": "<img src='images/signal_tower.svg#yellow' width='120' height='300' alt='黄灯亮'>"
+    },
+    {
+      "id": "green_on",
+      "bind": "lit_green",
+      "string": "<img src='images/signal_tower.svg#green' width='120' height='300' alt='绿灯亮'>"
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "com": { "x": 20, "y": 286.67, "dir": "down", "tip": "COM 公共端" },
+        "r": { "x": 46.67, "y": 286.67, "dir": "down", "tip": "R 红灯输入" },
+        "y": { "x": 73.33, "y": 286.67, "dir": "down", "tip": "Y 黄灯输入" },
+        "g": { "x": 100, "y": 286.67, "dir": "down", "tip": "G 绿灯输入" }
+      },
+      "loads": {
+        "red": { "pins": ["r", "com"], "state": "lit_red", "fault": { "level": 1, "types": ["open"] } },
+        "yellow": { "pins": ["y", "com"], "state": "lit_yellow", "fault": { "level": 1, "types": ["open"] } },
+        "green": { "pins": ["g", "com"], "state": "lit_green", "fault": { "level": 1, "types": ["open"] } }
+      }
+    }
+  },
+  "params": [
+    {
+      "id": "lampType",
+      "label": "电压类型",
+      "type": "select",
+      "options": [
+        { "value": "ac", "label": "交流" },
+        { "value": "dc", "label": "直流" }
+      ],
+      "default": "dc",
+      "adjustable": true
+    },
+    {
+      "id": "lampVoltage",
+      "label": "电压值",
+      "type": "number",
+      "unit": "V",
+      "min": 1,
+      "max": 690,
+      "step": 1,
+      "default": 24,
+      "adjustable": true
+    },
+    { "id": "impedance", "label": "交流阻抗", "type": "number", "unit": "Ω", "default": 50000 },
+    { "id": "dcResistance", "label": "直流电阻", "type": "number", "unit": "Ω", "default": 1000 },
+    { "id": "lit_red", "type": "bool", "default": false },
+    { "id": "lit_yellow", "type": "bool", "default": false },
+    { "id": "lit_green", "type": "bool", "default": false },
+    {
+      "id": "name",
+      "label": "名称",
+      "type": "text",
+      "default": "",
+      "adjustable": true,
+      "display": { "x": 60, "y": 216.67, "fontSize": 14, "class": "yellow-plate" }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 360">
+  <title>三色灯的四位接线座及各层发光效果</title>
+  <view id="terminals" viewBox="0 0 144 360"/>
+  <view id="red" viewBox="144 0 144 360"/>
+  <view id="yellow" viewBox="288 0 144 360"/>
+  <view id="green" viewBox="432 0 144 360"/>
+  <defs>
+    <linearGradient id="block" x2="0" y2="1">
+      <stop stop-color="#676c70"/><stop offset=".09" stop-color="#3f4449"/>
+      <stop offset=".37" stop-color="#24282c"/><stop offset=".45" stop-color="#44494e"/>
+      <stop offset=".91" stop-color="#2e3338"/><stop offset="1" stop-color="#13171c"/>
+    </linearGradient>
+    <radialGradient id="steel" cx=".32" cy=".21" r=".84">
+      <stop stop-color="#fff"/><stop offset=".46" stop-color="#e1e6e7"/>
+      <stop offset=".84" stop-color="#8d9499"/><stop offset="1" stop-color="#d8dada"/>
+    </radialGradient>
+    <g id="screw">
+      <circle r="11.7" fill="#11161a" stroke="#646b70"/>
+      <circle r="9" fill="url(#steel)" stroke="#c0c6ca" stroke-width=".8"/>
+      <path d="M-8-1.5H-1.5V-6H1.5V-1.5H8V1.5H1.5V6H-1.5V1.5H-8Z"
+            fill="#30353a" stroke="#fbfbfb" stroke-width=".6" transform="rotate(-25)"/>
+    </g>
+    <!-- 曲面边界沿实物灯罩的上下接缝。 -->
+    <path id="lens" d="M22.5 0C25 13.5 119 13.5 121.5 0V65.5C119 79 25 79 22.5 65.5Z"/>
+    <radialGradient id="core" cy=".56" r=".58">
+      <stop stop-color="#fff" stop-opacity=".94"/>
+      <stop offset=".23" stop-color="#fffde9" stop-opacity=".78"/>
+      <stop offset=".53" stop-color="#fff5cf" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="prism" width="3.6" height="4.6" patternUnits="userSpaceOnUse">
+      <rect x=".55" y=".6" width="2.1" height="3" rx=".9" fill="#fff" opacity=".25"/>
+    </pattern>
+    <filter id="glow" x="-.3" y="-.3" width="1.6" height="1.6">
+      <feGaussianBlur stdDeviation="5.5"/>
+    </filter>
+    <g id="lit">
+      <use href="#lens" filter="url(#glow)" opacity=".58"/>
+      <use href="#lens" opacity=".57"/>
+      <use href="#lens" fill="url(#core)"/>
+      <use href="#lens" fill="url(#prism)"/>
+    </g>
+  </defs>
+  <g font-family="Arial, sans-serif" text-anchor="middle" font-size="12" font-weight="bold" fill="white">
+    <rect x="6" y="311" width="132" height="47" rx="4" fill="url(#block)" stroke="#23272b"/>
+    <path d="M40 314V356M72 314V356M104 314V356" stroke="#16191c" stroke-width="1.5"/>
+    <rect x="10" y="314" width="28" height="15" rx="2" fill="#e7ebef"/>
+    <rect x="42" y="314" width="28" height="15" rx="2" fill="#c32929"/>
+    <rect x="74" y="314" width="28" height="15" rx="2" fill="#ffcf21"/>
+    <rect x="106" y="314" width="28" height="15" rx="2" fill="#067d45"/>
+    <text x="24" y="325" font-size="10" fill="#161b21">COM</text>
+    <text x="56" y="326">R</text>
+    <text x="88" y="326" fill="#312300">Y</text>
+    <text x="120" y="326">G</text>
+    <use href="#screw" x="24" y="344"/>
+    <use href="#screw" x="56" y="344"/>
+    <use href="#screw" x="88" y="344"/>
+    <use href="#screw" x="120" y="344"/>
+  </g>
+  <use href="#lit" x="144" y="24" fill="#ff1c0a"/>
+  <use href="#lit" x="288" y="89.5" fill="#ffdd00"/>
+  <use href="#lit" x="432" y="155" fill="#00ff65"/>
+</svg>

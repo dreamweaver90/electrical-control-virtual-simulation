@@ -2,7 +2,7 @@
   "class": "IndicatorInstance",
   "category": "按钮&指示灯",
   "id": "traffic_intersection",
-  "name": "十字路口交通灯",
+  "name": "交通灯",
   "description": "上排控制东、西两面，下排控制南、北两面。每排从左到右为红、黄、绿三对独立端子，同一对端子通电时两个方向的同色灯同步亮起。默认 DC 24 V。",
   "tags": [
     "交通灯",

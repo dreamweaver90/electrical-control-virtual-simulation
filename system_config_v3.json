@@ -111,6 +111,7 @@
     "electrical/button_station.json",
     "electrical/button_module_8.json",
     "electrical/indicator_module_8.json",
+    "electrical/signal_tower.json",
     "electrical/traffic_intersection.json",
     "electrical/wall_socket.json",
     "electrical/household_bulb.json",

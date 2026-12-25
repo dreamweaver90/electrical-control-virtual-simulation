@@ -2,8 +2,8 @@
   "class": "ComponentInstance",
   "category": "气动",
   "id": "pneumatic_parallel",
-  "name": "气路并联模块",
-  "description": "气路并联模块：四组气孔（上/中/下各 3 个）组内三联通（等气压），四组之间互不相通（四条独立通道）。",
+  "name": "并联模块",
+  "description": "并联模块有四组气孔，每组的三个气孔相通，组与组之间互不相通。",
   "tags": [
     "并联模块",
     "分气块",
@@ -20,7 +20,7 @@
       "id": "default",
       "x": 0,
       "y": 0,
-      "string": "<div><img src='images/气路并联模块.png' width='177' height='450'></div>"
+      "string": "<div><img src='images/pneumatic_parallel.svg' width='177' height='450'></div>"
     }
   ],
   "terminals": {

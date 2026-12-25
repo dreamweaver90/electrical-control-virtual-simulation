@@ -4,6 +4,10 @@
 三相主电路在上方/左侧，控制电路采用上 L、下 N 的竖直支路；触点旁弧线表示延时触点，
 带 X 的矩形线圈表示通电延时时间继电器。
 
+同一套绘图库已注册为 DSH skill：`electrical-schematic-drawing`
+（`C:\Users\Administrator\.dsh\skills\electrical-schematic-drawing\SKILL.md`）。
+以后画新原理图可直接让我用该 skill。
+
 ## 文件
 
 - `schematic_lib.py`：可复用的绘图基元（导线、触点、线圈、时间继电器、三极开关、热继电器、电动机）。
@@ -19,6 +23,12 @@ python schematics/draw_schematics.py
 ```
 
 PNG 由浏览器打开 SVG 后截图得到（本次已生成在同目录）。
+
+也可以用已注册 skill 里的同一套脚本重新生成：
+
+```powershell
+python "C:\Users\Administrator\.dsh\skills\electrical-schematic-drawing\examples\two_sequence_schematics.py" --out "output\电气原理图1-2"
+```
 
 ## 逻辑摘要
 
