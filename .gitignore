@@ -23,3 +23,6 @@ package-lock.json
 
 # 工具临时文件
 _github_ssh_pubkey.txt
+
+# 本地原理图生成工具，不入库
+schematics/
