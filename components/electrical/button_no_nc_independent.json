@@ -3,23 +3,26 @@
   "category": "按钮&指示灯",
   "id": "button_no_nc_independent",
   "name": "独立按钮",
-  "description": "独立按钮，含一对常开触点和一对常闭触点，自复位式；钮帽颜色右键可选（红/黄/蓝/绿/白/黑）",
+  "description": "独立按钮，一常开一常闭。右键选择自复位或自保持，并设置钮帽颜色。",
   "tags": [
     "按钮",
     "常开",
     "常闭",
-    "自复位"
+    "自复位",
+    "自保持",
+    "自锁"
   ],
   "zones": [
     {
       "id": "sb",
       "event": "press",
+      "eventParam": "actionMode",
       "action": "toggle",
-      "tips": "自复位按钮",
+      "tips": "独立按钮",
       "state": "pushed",
       "x": 94.81,
-      "y": 15.5,
-      "r": 13
+      "y": 22.5,
+      "r": 20
     }
   ],
   "terminalHitRadius": 8,
@@ -156,6 +159,17 @@
         }
       ],
       "default": "cap-red",
+      "adjustable": true
+    },
+    {
+      "id": "actionMode",
+      "label": "动作方式",
+      "type": "select",
+      "options": [
+        { "value": "press", "label": "自复位" },
+        { "value": "click", "label": "自保持" }
+      ],
+      "default": "press",
       "adjustable": true
     },
     {

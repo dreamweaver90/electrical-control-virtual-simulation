@@ -44,7 +44,7 @@ export class ParamPanel {
     const panel = document.createElement('div');
     panel.className = 'param-panel';
     panel.style.cssText =
-      'position:fixed;z-index:150;width:280px;background:#fff;' +
+      'position:fixed;z-index:150;width:280px;background:#fff;max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box;' +
       'border:1px solid #ccc;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,0.2);padding:14px;font-size:13px;';
     this._el = panel;
 
@@ -301,6 +301,11 @@ export class ParamPanel {
 
   /** 确定：写回 inst.params → 子类参数更新回调 → 刷新显示 → 关闭 */
   save() {
+    const error = this.inst.validateParams?.(this.values);
+    if (error) {
+      G.app.showToast(error, 'warn');
+      return;
+    }
     // ★ number 参数统一按配置 min/max 钳制（input[type=number] 的 min/max 只约束步进/校验标记，
     //   手动输入超范围值不会被浏览器阻止——保存时钳制保证参数永远落在合法区间）
     for (const p of this.inst.definition.adjustableParams()) {
@@ -310,6 +315,12 @@ export class ParamPanel {
         if (p.min !== undefined && v < p.min) v = p.min;
         if (p.max !== undefined && v > p.max) v = p.max;
         if (v !== this.values[p.id]) this.values[p.id] = v;
+      }
+    }
+    // 只在用户切换动作方式时复位。改颜色、改名和导入工程均保留机械位置。
+    for (const z of this.inst.definition.zones || []) {
+      if (z.eventParam && z.state && this.values[z.eventParam] !== this.inst.params[z.eventParam]) {
+        this.inst.params[z.state] = false;
       }
     }
     // ★ 只回写面板渲染过的可调字段。this.values 是打开时刻的全量副本——整体赋值会把

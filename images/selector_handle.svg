@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="136" height="136" viewBox="-41 0 136 136">
+  <title>旋钮手柄</title>
+  <defs>
+    <linearGradient id="edge"><stop offset="0%" stop-color="#121315"/><stop offset="20%" stop-color="#5a5d5e"/><stop offset="40%" stop-color="#24262a"/><stop offset="60%" stop-color="#16171a"/><stop offset="80%" stop-color="#424347"/><stop offset="100%" stop-color="#0b0d0f"/></linearGradient>
+    <linearGradient id="grip" x2="0%" y2="100%"><stop offset="0%" stop-color="#545559"/><stop offset="25%" stop-color="#43454a"/><stop offset="50%" stop-color="#37393e"/><stop offset="75%" stop-color="#44454a"/><stop offset="100%" stop-color="#323338"/></linearGradient>
+    <linearGradient id="mark" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#ebebe7"/><stop offset="100%" stop-color="#d6d7d3"/></linearGradient>
+  </defs>
+  <path d="M11 15Q10 3 26 3H32Q48 3 47 19Q42 63 48 117Q50 134 35 135H21Q5 134 7 119Q13 64 11 15" fill="#050607" opacity=".58"/>
+  <path d="M7 16Q5 3 19 2H35Q49 3 47 16Q40 67 47 119Q48 133 34 134H20Q6 133 7 119Q14 68 7 16" fill="url(#edge)" stroke="#131419" stroke-width="1.5"/>
+  <path d="M10 15Q9 4 21 4H33Q45 4 44 15Q38 64 44 120Q44 131 34 131H20Q10 131 10 120Q16 67 10 15" fill="url(#grip)" stroke="#4b4e50"/>
+  <path d="M10 26L9 15Q9 4 20 4H34Q43 4 44 12" fill="none" stroke="#7a7d80" stroke-width="1.2"/>
+  <path d="M21 3Q27 1 33 3V68A6 6 0 0 1 21 68Z" fill="url(#mark)" stroke="#fafaf9" stroke-width=".6"/>
+</svg>

@@ -1,0 +1,150 @@
+{
+  "class": "ComponentInstance",
+  "category": "接线排",
+  "id": "terminal_block_bridged_6",
+  "name": "六位短接端子排",
+  "description": "6 位接线端子排，一根短接条横跨全部六位。上下 12 个接线孔全部相通，每孔限接一根线。",
+  "tags": [
+    "短接条",
+    "端子排",
+    "接线排",
+    "短接片",
+    "6位",
+    "跳线"
+  ],
+  "terminalHitRadius": 11,
+  "size": {
+    "width": 220,
+    "height": 144
+  },
+  "image": [
+    {
+      "id": "default",
+      "string": "<img src='images/terminal_block_bridged_6.svg' width='220' height='144'>"
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "t1_u": {
+          "x": 20,
+          "y": 16,
+          "dir": "up",
+          "tip": "第 1 位上端 · 六位共接",
+          "connectLimit": 1
+        },
+        "t1_d": {
+          "x": 20,
+          "y": 128,
+          "dir": "down",
+          "tip": "第 1 位下端 · 六位共接",
+          "connectLimit": 1
+        },
+        "t2_u": {
+          "x": 56,
+          "y": 16,
+          "dir": "up",
+          "tip": "第 2 位上端 · 六位共接",
+          "connectLimit": 1
+        },
+        "t2_d": {
+          "x": 56,
+          "y": 128,
+          "dir": "down",
+          "tip": "第 2 位下端 · 六位共接",
+          "connectLimit": 1
+        },
+        "t3_u": {
+          "x": 92,
+          "y": 16,
+          "dir": "up",
+          "tip": "第 3 位上端 · 六位共接",
+          "connectLimit": 1
+        },
+        "t3_d": {
+          "x": 92,
+          "y": 128,
+          "dir": "down",
+          "tip": "第 3 位下端 · 六位共接",
+          "connectLimit": 1
+        },
+        "t4_u": {
+          "x": 128,
+          "y": 16,
+          "dir": "up",
+          "tip": "第 4 位上端 · 六位共接",
+          "connectLimit": 1
+        },
+        "t4_d": {
+          "x": 128,
+          "y": 128,
+          "dir": "down",
+          "tip": "第 4 位下端 · 六位共接",
+          "connectLimit": 1
+        },
+        "t5_u": {
+          "x": 164,
+          "y": 16,
+          "dir": "up",
+          "tip": "第 5 位上端 · 六位共接",
+          "connectLimit": 1
+        },
+        "t5_d": {
+          "x": 164,
+          "y": 128,
+          "dir": "down",
+          "tip": "第 5 位下端 · 六位共接",
+          "connectLimit": 1
+        },
+        "t6_u": {
+          "x": 200,
+          "y": 16,
+          "dir": "up",
+          "tip": "第 6 位上端 · 六位共接",
+          "connectLimit": 1
+        },
+        "t6_d": {
+          "x": 200,
+          "y": 128,
+          "dir": "down",
+          "tip": "第 6 位下端 · 六位共接",
+          "connectLimit": 1
+        }
+      },
+      "permanent": {
+        "block": {
+          "pairs": [
+            ["t1_u", "t1_d"],
+            ["t2_u", "t2_d"],
+            ["t3_u", "t3_d"],
+            ["t4_u", "t4_d"],
+            ["t5_u", "t5_d"],
+            ["t6_u", "t6_d"]
+          ],
+          "fault": {
+            "level": 2,
+            "types": [
+              "open"
+            ]
+          }
+        },
+        "bridge": {
+          "pairs": [
+            ["t1_u", "t2_u"],
+            ["t2_u", "t3_u"],
+            ["t3_u", "t4_u"],
+            ["t4_u", "t5_u"],
+            ["t5_u", "t6_u"]
+          ],
+          "fault": {
+            "level": 2,
+            "types": [
+              "open"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "params": []
+}

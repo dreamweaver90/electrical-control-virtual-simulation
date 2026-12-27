@@ -657,20 +657,37 @@ export class ComponentInstance {
         'border-radius:50%;cursor:pointer;z-index:4;';
       zone.title = z.tips || z.action || '点击操作';
       zone.addEventListener('mousedown', e => e.stopPropagation());   // 防拖动
-      if (z.event === 'press') {
+      // 热区定义由所有实例共享，事件方式在操作时从当前器件参数读取。
+      const isPress = () => ((z.eventParam && this.params[z.eventParam]) || z.event) === 'press';
+      if (z.eventParam) {
+        zone.addEventListener('mouseenter', () => {
+          zone.title = isPress() ? '自复位 · 松开复位' : '自保持 · 再按一次复位';
+        });
+      }
+      if (z.event === 'press' || z.eventParam) {
         // 自复位：按下动作、松开复位（document mouseup 配对注册/移除）
         zone.addEventListener('mousedown', e => {
+          if (e.button !== 0 || !isPress()) return;
           e.stopPropagation();
           this.handleZoneAction(z.id, z.action, 'down');
-          const onUp = () => {
+          const onHidden = () => { if (document.hidden) onUp(); };
+          const onUp = event => {
             document.removeEventListener('mouseup', onUp);
+            window.removeEventListener('blur', onUp);
+            document.removeEventListener('visibilitychange', onHidden);
             this.handleZoneAction(z.id, z.action, 'up');
+            // 失焦时立即完成释放、常闭触点的 1 周期闭合延时、重新求解输入。
+            if (event?.type !== 'mouseup') GS.app?.engine?.scanNow(3);
           };
           document.addEventListener('mouseup', onUp);
+          window.addEventListener('blur', onUp);
+          document.addEventListener('visibilitychange', onHidden);
         });
-      } else {
+      }
+      if (z.event !== 'press' || z.eventParam) {
         // click：点击一次触发动作
         zone.addEventListener('click', e => {
+          if (isPress()) return;
           e.stopPropagation();
           if (z.action === 'parameters') {
             if (!GS.app?._isLocked()) this._openParams(e.clientX, e.clientY);

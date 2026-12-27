@@ -149,7 +149,7 @@ export class PanelManager {
 
   init(rc, ud) { this.rowCount = rc; this.useDuct = ud; this._build(); }
 
-  _build() {
+  _build(minCardWidth = 0) {
     if (this.panelEl) this.panelEl.remove();
     this._ductGeom = null;   // DOM 重建 → 线槽几何缓存失效
     this.panelEl = document.createElement('div');
@@ -159,7 +159,8 @@ export class PanelManager {
 
     if (this.useDuct) {
       // ===== 有线槽：行布局（现有机制不变） =====
-      this._pw = this._ductPanelWidth();
+      // 窄窗口里新增一行时，给待放置的宽器件（如 PLC）留出完整宽度。
+      this._pw = Math.max(this._ductPanelWidth(), minCardWidth + 2 * (this.ductW + this.pad));
       this.panelEl.style.width = this._pw + 'px';
       const VD = this.ductW, HD = this.ductH;
       const IW = this.innerW, RP = this.pad;
@@ -264,7 +265,7 @@ export class PanelManager {
   /** 行满自动加行并返回新行的 slot；超 maxRows 行 → toast + null */
   _addRowAndFind(cw) {
     if (this.rowCount >= this.maxRows) { this._t('⚠ 最大行数' + this.maxRows); return null; }
-    this.rowCount++; this._syncRowInput(); this._build();
+    this.rowCount++; this._syncRowInput(); this._build(cw);
     return this._findSlot(cw, this.rowCount - 1, this.rowCount);
   }
 

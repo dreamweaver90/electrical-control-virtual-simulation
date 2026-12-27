@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="518" height="444" viewBox="0 0 518 444">
+<title>SIMATIC S7-1200 CPU 1214C DC/DC/DC</title>
+<defs>
+  <linearGradient id="shell" x2="0" y2="1">
+    <stop stop-color="#b1c0c9"/><stop offset=".04" stop-color="#899da9"/><stop offset=".38" stop-color="#82949f"/><stop offset="1" stop-color="#52616e"/>
+  </linearGradient>
+  <linearGradient id="cover" x2="0" y2="1">
+    <stop stop-color="#a1b0b9"/><stop offset=".035" stop-color="#8395a2"/><stop offset=".48" stop-color="#768895"/>
+    <stop offset=".79" stop-color="#6b7d8a"/><stop offset=".94" stop-color="#576977"/><stop offset="1" stop-color="#344450"/>
+  </linearGradient>
+  <linearGradient id="metal" x1=".2" x2=".75" y2="1">
+    <stop stop-color="#7f7468"/><stop offset=".33" stop-color="#dfd5be"/><stop offset=".6" stop-color="#9b9282"/><stop offset="1" stop-color="#494644"/>
+  </linearGradient>
+  <linearGradient id="rim">
+    <stop stop-color="#bacad0"/><stop offset=".05" stop-color="#738695"/><stop offset=".82" stop-color="#5c707f"/><stop offset="1" stop-color="#334551"/>
+  </linearGradient>
+  <linearGradient id="groove" x2="0" y2="1">
+    <stop stop-color="#24343e"/><stop offset=".42" stop-color="#17222b"/><stop offset=".85" stop-color="#556571"/><stop offset="1" stop-color="#8a99a2"/>
+  </linearGradient>
+  <g id="screw">
+    <circle r="8.5" fill="#0e1316" stroke="#515557"/>
+    <circle r="6.75" cy=".4" fill="url(#metal)" stroke="#3b3834"/>
+    <path d="M-5 3.8L5 -3.8" stroke="#ede5cc" stroke-width="3.6"/>
+    <path d="M-5 3.4L5 -4.2" stroke="#322f2b" stroke-width="2.4"/>
+  </g>
+  <g id="port">
+    <rect x="-9" y="-21" width="18" height="32" rx="1" fill="#353a3c"/>
+    <rect x="-5" y="-19" width="10" height="8" rx="1" fill="#0b1217" stroke="#545c60"/>
+    <use xlink:href="#screw"/>
+  </g>
+  <g id="led"><rect x="-4.5" y="-3.5" width="9" height="8" rx="1" fill="#adbbc3"/>
+    <rect x="-4.5" y="-4" width="9" height="8" rx="1" fill="#28353b"/>
+    <rect x="-3.5" y="-2.5" width="7" height="5.5" rx=".8" fill="url(#groove)"/>
+  </g>
+</defs>
+<!-- Rear housing, cable recesses and memory card slot -->
+<path d="M13 7H491L503 19V126H511V252H505V418L489 438H22L8 424V265H3V139H10Z" fill="#23303a" stroke="#273944" stroke-width="2"/>
+<path d="M17 4H491L500 14V124H505V413H490V391H248V429H127V407H12V146Z" fill="url(#shell)" stroke="#91a3ae"/>
+<path d="M18 6H467V42H460V50H20Z M249 397H490V430H249Z" fill="#121a20"/>
+<path d="M467 11H489V118H470L463 83Z" fill="#17242d" stroke="#aabac5" stroke-width="3"/>
+<path d="M474 16H485V105H478L474 60Z" fill="url(#rim)"/>
+<path d="M448 378H481Q494 378 494 396H254Q254 378 272 378Z" fill="#10161b"/>
+<g>
+  <use xlink:href="#port" transform="translate(30 32)"/>
+  <use xlink:href="#port" transform="translate(49 32)"/>
+  <use xlink:href="#port" transform="translate(68 32)"/>
+  <use xlink:href="#port" transform="translate(87 32)"/>
+  <use xlink:href="#port" transform="translate(106 32)"/>
+  <use xlink:href="#port" transform="translate(125 32)"/>
+  <use xlink:href="#port" transform="translate(144 32)"/>
+  <use xlink:href="#port" transform="translate(163 32)"/>
+  <use xlink:href="#port" transform="translate(182 32)"/>
+  <use xlink:href="#port" transform="translate(201 32)"/>
+  <use xlink:href="#port" transform="translate(220 32)"/>
+  <use xlink:href="#port" transform="translate(239 32)"/>
+  <use xlink:href="#port" transform="translate(258 32)"/>
+  <use xlink:href="#port" transform="translate(277 32)"/>
+  <use xlink:href="#port" transform="translate(296 32)"/>
+  <use xlink:href="#port" transform="translate(315 32)"/>
+  <use xlink:href="#port" transform="translate(334 32)"/>
+  <use xlink:href="#port" transform="translate(353 32)"/>
+  <use xlink:href="#port" transform="translate(372 32)"/>
+  <use xlink:href="#port" transform="translate(391 32)"/>
+  <use xlink:href="#port" transform="translate(412 32)"/>
+  <use xlink:href="#port" transform="translate(431 32)"/>
+  <use xlink:href="#port" transform="translate(450 32)"/>
+  <use xlink:href="#port" transform="translate(266 411) rotate(180)"/>
+  <use xlink:href="#port" transform="translate(285 411) rotate(180)"/>
+  <use xlink:href="#port" transform="translate(304 411) rotate(180)"/>
+  <use xlink:href="#port" transform="translate(323 411) rotate(180)"/>
+  <use xlink:href="#port" transform="translate(342 411) rotate(180)"/>
+  <use xlink:href="#port" transform="translate(361 411) rotate(180)"/>
+  <use xlink:href="#port" transform="translate(380 411) rotate(180)"/>
+  <use xlink:href="#port" transform="translate(399 411) rotate(180)"/>
+  <use xlink:href="#port" transform="translate(418 411) rotate(180)"/>
+  <use xlink:href="#port" transform="translate(437 411) rotate(180)"/>
+  <use xlink:href="#port" transform="translate(456 411) rotate(180)"/>
+  <use xlink:href="#port" transform="translate(475 411) rotate(180)"/>
+</g>
+<path d="M20 44H460V81L469 113V137H20Z" fill="url(#shell)"/>
+<path d="M13 138H88V404H17L10 397V259Z M256 135H503V398H491Q491 374 473 374H270Q253 374 253 397V428H241V300H256Z" fill="url(#shell)"/>
+<path d="M127 308H247V431H127Z" fill="#26303a"/>
+<path d="M135 316H240V429H136Z" fill="url(#rim)"/>
+<path d="M138 318H236V427H138Z" fill="url(#groove)" opacity=".72"/>
+<path d="M12 276H89V316H131V408H13Z" fill="url(#cover)"/>
+<path d="M11 406H131L121 414H24Z" fill="#1b252c"/>
+<path d="M88 87H261V319H88Z" fill="#172630" stroke="#b8c2c8"/>
+<rect x="90" y="90" width="168" height="221" fill="url(#cover)"/>
+<path d="M167 86V80H181V86 M90 311H258V316H90Z" fill="#43525e"/>
+<path d="M7 152H85V274H8L3 263V163Z M262 152H509L514 162V252L507 274H262Z" fill="url(#cover)" stroke="#364957"/>
+<path d="M5 155H84M91 155H258M263 155H510M9 277H85M264 277H503" stroke="#c0cbd0" stroke-opacity=".7"/>
+<path d="M90 151H258V161H90Z" fill="url(#groove)" opacity=".75"/>
+<path d="M88 89V318M260 87V317M10 275H85M263 275H505" fill="none" stroke="#26303c" stroke-width="2"/>
+<!-- White pad printing and index brackets -->
+<g stroke="#e8f2f5" stroke-width="1" fill="none">
+  <path d="M21 53V65H58V53 M78 53V65H114V53 M117 53V65H400V53 M404 53V65H459V53 M277 167V173H387V167 M396 167V173H477V167 M277 246V234H387V246 M396 246V234H477V246 M257 371V351H485V371 M19 382V364H124V382"/>
+  <path d="M68 48V55M61 55H75M63 58H73M66 61H70"/>
+  <rect x="428" y="112" width="31" height="17"/>
+  <path d="M449 115L455 120L449 125Z" fill="#eef5f7"/>
+</g>
+<g font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#f4f9fb">
+  <text x="30" y="60">L+</text><text x="49" y="60">M</text><text x="68" y="60"></text><text x="87" y="60">L+</text><text x="106" y="60">M</text><text x="125" y="60">1M</text><text x="144" y="60">.0</text><text x="163" y="60">.1</text><text x="182" y="60">.2</text><text x="201" y="60">.3</text><text x="220" y="60">.4</text><text x="239" y="60">.5</text><text x="258" y="60">.6</text><text x="277" y="60">.7</text><text x="296" y="60">.0</text><text x="315" y="60">.1</text><text x="334" y="60">.2</text><text x="353" y="60">.3</text><text x="372" y="60">.4</text><text x="391" y="60">.5</text>
+  <text x="412" y="60">2M</text><text x="431" y="60">0</text><text x="450" y="60">1</text>
+  <text x="40" y="77">24VDC</text><text x="96" y="77">24VDC</text><text x="155" y="77">DI a</text><text x="259" y="77">24VDC INPUTS</text><text x="346" y="77">DI b</text><text x="431" y="77">ANALOG</text><text x="431" y="88">INPUTS</text>
+  <text transform="translate(27 102) rotate(-90)">X10</text><text transform="translate(456 99) rotate(-90)">X11</text>
+  <text x="439" y="124">MC</text>
+  <text x="282" y="165">.0</text><text x="296" y="165">.1</text><text x="310" y="165">.2</text><text x="324" y="165">.3</text><text x="338" y="165">.4</text><text x="352" y="165">.5</text><text x="366" y="165">.6</text><text x="380" y="165">.7</text><text x="402" y="165">.0</text><text x="416" y="165">.1</text><text x="430" y="165">.2</text><text x="444" y="165">.3</text><text x="458" y="165">.4</text><text x="472" y="165">.5</text>
+  <text x="287" y="185">DI a</text><text x="406" y="185">DI b</text>
+  <text x="288" y="230">DQ a</text><text x="406" y="230">DQ b</text>
+  <text x="282" y="246">.0</text><text x="296" y="246">.1</text><text x="310" y="246">.2</text><text x="324" y="246">.3</text><text x="338" y="246">.4</text><text x="352" y="246">.5</text><text x="366" y="246">.6</text><text x="380" y="246">.7</text><text x="402" y="246">.0</text><text x="416" y="246">.1</text>
+  <g font-size="13" text-anchor="end"><text x="489" y="201">CPU 1214C</text><text x="489" y="216">DC/DC/DC</text></g>
+  <text x="439" y="292">214-1AG40-0XB0</text>
+  <text x="371" y="346">24VDC OUTPUTS</text><text x="317" y="362">DQ a</text><text x="465" y="362">DQ b</text>
+  <text x="266" y="372">3L+</text><text x="285" y="372">3M</text><text x="304" y="372">.0</text><text x="323" y="372">.1</text><text x="342" y="372">.2</text><text x="361" y="372">.3</text><text x="380" y="372">.4</text><text x="399" y="372">.5</text><text x="418" y="372">.6</text><text x="437" y="372">.7</text><text x="456" y="372">.0</text><text x="475" y="372">.1</text>
+  <text transform="translate(252 363) rotate(-90)">X12</text>
+  <text transform="translate(36 191) rotate(-90)">RUN / STOP</text>
+  <text transform="translate(54 177) rotate(-90)">ERROR</text>
+  <text transform="translate(72 176) rotate(-90)">MAINT</text>
+  <text x="62" y="298">LINK</text><text x="66" y="318">Rx / Tx</text>
+  <text x="72" y="359">X1 P1</text><text x="72" y="377">PROFINET (LAN)</text><text x="72" y="392">MAC ADDRESS</text>
+  <rect x="105" y="101" width="107" height="25" fill="#007d83"/>
+  <text x="158" y="120" font-size="18" letter-spacing=".8">SIEMENS</text>
+  <text x="105" y="142" font-size="12" text-anchor="start" letter-spacing=".45">SIMATIC S7-1200</text>
+</g>
+<g>
+  <use xlink:href="#led" x="282" y="142"/><use xlink:href="#led" x="296" y="142"/><use xlink:href="#led" x="310" y="142"/><use xlink:href="#led" x="324" y="142"/><use xlink:href="#led" x="338" y="142"/><use xlink:href="#led" x="352" y="142"/><use xlink:href="#led" x="366" y="142"/><use xlink:href="#led" x="380" y="142"/><use xlink:href="#led" x="402" y="142"/><use xlink:href="#led" x="416" y="142"/><use xlink:href="#led" x="430" y="142"/><use xlink:href="#led" x="444" y="142"/><use xlink:href="#led" x="458" y="142"/><use xlink:href="#led" x="472" y="142"/>
+  <use xlink:href="#led" x="282" y="257"/><use xlink:href="#led" x="296" y="257"/><use xlink:href="#led" x="310" y="257"/><use xlink:href="#led" x="324" y="257"/><use xlink:href="#led" x="338" y="257"/><use xlink:href="#led" x="352" y="257"/><use xlink:href="#led" x="366" y="257"/><use xlink:href="#led" x="380" y="257"/><use xlink:href="#led" x="402" y="257"/><use xlink:href="#led" x="416" y="257"/>
+  <use xlink:href="#led" x="33" y="142"/><use xlink:href="#led" x="51" y="142"/><use xlink:href="#led" x="69" y="142"/><use xlink:href="#led" x="34" y="294"/><use xlink:href="#led" x="34" y="314"/>
+</g>
+</svg>

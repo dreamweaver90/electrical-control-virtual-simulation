@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { App } from '../js/app.js';
 import { ComponentInstance } from '../js/components/component-base.js';
+import { PlcInstance } from '../js/components/plc-device.js';
 import { ComponentDefinition } from '../js/config.js';
 import { G } from '../js/globals.js';
 import { PanelManager } from '../js/panel-manager.js';
@@ -40,6 +41,7 @@ function setup(t) {
   });
   globalThis.document = Object.assign(new EventTarget(), { createElement: el, getElementById: el });
   t.mock.method(ComponentInstance.prototype, 'createDOM', function () { this.el = el(); });
+  t.mock.method(PlcInstance.prototype, 'createDOM', function () { this.el = el(); });
   const app = new App();
   G.config = app.config = read('system_config_v3.json');
   app.definitions.set(id, new ComponentDefinition(read('components/electrical/mcb_2p.json')));
@@ -76,6 +78,38 @@ test('逐个拖入元件库的场景，每次只保留该场景的器件和连�
     const endpoints = ({ from, to }) => [from, to];
     assert.deepEqual(state.wires.map(endpoints), (scene.wires || []).map(endpoints), scene.id);
   }
+});
+
+test('窄窗口下加载交通灯时为 PLC 扩宽新行，保留全部接线', t => {
+  const app = setup(t);
+  const panel = app.panel;
+  app.library = { updateSingleton() {} };
+  const scene = read('scenes/traffic1214c.json');
+  app.scenes = [scene];
+  for (const c of scene.components) {
+    app.definitions.set(c.id, new ComponentDefinition(read('components/electrical/' + c.id + '.json')));
+  }
+  const make = document.createElement;
+  document.createElement = () => ({ ...make(), dataset: {}, getContext: () => null });
+  panel.wrapperEl.clientWidth = 615;
+  panel._build = PanelManager.prototype._build;
+  panel._resizeCanvas = panel._redrawWires = () => {};
+  panel._build();
+  app.handleLibraryDrop('scene:traffic1214c', 0);
+  assert.equal(panel.instances.size, 5);
+  assert.equal(app.wiring.wires.size, 21);
+  assert.ok(panel.innerW >= 518 + 12 + 2 * panel.pad);
+  const dual = read('scenes/dual1214c.json');
+  for (const c of dual.components) {
+    app.definitions.set(c.id, new ComponentDefinition(read('components/electrical/' + c.id + '.json')));
+  }
+  app.scenes = [dual];
+  panel.wrapperEl.clientHeight = 780;
+  app.handleLibraryDrop('scene:dual1214c', 0);
+  assert.equal(panel.rowCount, 3);
+  assert.equal(panel.zoom, 0.5);
+  assert.equal(app.wiring.wires.size, 34);
+  assert.deepEqual([...panel.instances.values()].map(d=>d.rowIndex), dual.components.map(c=>c.row));
 });
 
 test('拖入场景替换原器件和连线，跨布局一步撤回和重做', t => {

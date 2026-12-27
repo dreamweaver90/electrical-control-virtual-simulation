@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="220" height="144" viewBox="0 0 220 144">
+  <title>六位接线端子排 · 共用一根短接条</title>
+  <defs>
+    <linearGradient id="silver"><stop offset="0%" stop-color="#565d62"/><stop offset="17%" stop-color="#c9d2d5"/><stop offset="33%" stop-color="#fdfefe"/><stop offset="50%" stop-color="#b7bfc2"/><stop offset="67%" stop-color="#e7eced"/><stop offset="83%" stop-color="#929ca1"/><stop offset="100%" stop-color="#535a60"/></linearGradient>
+    <linearGradient id="black"><stop offset="0%" stop-color="#17181b"/><stop offset="25%" stop-color="#383b40"/><stop offset="50%" stop-color="#242629"/><stop offset="75%" stop-color="#303236"/><stop offset="100%" stop-color="#151619"/></linearGradient>
+    <linearGradient id="steel" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="25%" stop-color="#b3bcc0"/><stop offset="50%" stop-color="#777d80"/><stop offset="75%" stop-color="#e1e4e5"/><stop offset="100%" stop-color="#8c969e"/></linearGradient>
+    <linearGradient id="bakelite" x2="0%" y2="100%"><stop offset="0%" stop-color="#55585e"/><stop offset="33%" stop-color="#383a40"/><stop offset="67%" stop-color="#242629"/><stop offset="100%" stop-color="#191a1c"/></linearGradient>
+    <g id="screw">
+      <circle cy=".6" r="11.7" fill="#4b4f52"/>
+      <circle r="11.5" fill="#0b0d0f" stroke="#101112"/>
+      <circle r="9.5" fill="url(#silver)" stroke="#686963"/>
+      <circle r="8.1" fill="url(#steel)" stroke="#eff1e9" stroke-width=".7"/>
+      <g transform="rotate(-27)">
+        <path d="M-8 0H8M0-5V5" stroke="#f8faf8" stroke-width="3.3"/>
+        <path d="M-8-.6H8M0-5.4V4.6" stroke="#292b2f" stroke-width="2.5"/>
+      </g>
+    </g>
+    <linearGradient id="mould"><stop offset="0%" stop-color="#9fa9af"/><stop offset="25%" stop-color="#d9e0e4"/><stop offset="50%" stop-color="#c1cbd0"/><stop offset="75%" stop-color="#bbc6cc"/><stop offset="100%" stop-color="#a6b3ba"/></linearGradient>
+    <linearGradient id="ledge" x2="0%" y2="100%"><stop offset="0%" stop-color="#eef2f3"/><stop offset="33%" stop-color="#c9d2d6"/><stop offset="67%" stop-color="#b8c3c9"/><stop offset="100%" stop-color="#839199"/></linearGradient>
+    <linearGradient id="comb" x2="0%" y2="100%"><stop offset="0%" stop-color="#ff8671"/><stop offset="20%" stop-color="#e44433"/><stop offset="40%" stop-color="#e23622"/><stop offset="60%" stop-color="#c62c1d"/><stop offset="80%" stop-color="#af271b"/><stop offset="100%" stop-color="#741810"/></linearGradient>
+    <g id="half">
+      <path d="M-17.5 72V5L-15 2H15L17.5 5V72Z" fill="url(#mould)" stroke="#77858d"/>
+      <path d="M-16 31V6L-14 4H14L16 6V31Z" fill="url(#ledge)"/>
+      <path d="M-12 7H12V25H-12Z" fill="#869299" stroke="#f1f4f4"/>
+      <path d="M-11 8H11V24H-11Z" fill="#353f45"/>
+      <path d="M-11 24L-7 20H7L11 24" fill="#bbc3c7"/>
+      <path d="M-11 8L-7 12V20L-11 24M11 8L7 12V20L11 24" fill="#616d71"/>
+      <rect x="-7" y="11" width="14" height="10" rx="1" fill="#141b1f"/>
+      <path d="M-7 20H7" stroke="#cca876" stroke-width="2"/>
+      <path d="M-16 30H16" stroke="#6d7b83" stroke-width="2"/>
+      <rect x="-16" y="31" width="32" height="29" rx="1.5" fill="url(#ledge)"/>
+      <circle cy="45" r="13" stroke="#f2f3ef" fill="#667278"/>
+      <use xlink:href="#screw" y="45"/>
+      <path d="M-16 60H16V64H-16Z" fill="#bbc5c9" stroke="#919fa5"/>
+      <path d="M-14 61H14" stroke="#eef1f1"/>
+      <path d="M-13 65H13V72H-13Z" fill="#252c31"/>
+      <path d="M-5 65H5V72H-5Z" fill="url(#silver)"/>
+    </g>
+    <g id="cell"><use xlink:href="#half"/><use xlink:href="#half" transform="translate(0 144) scale(1 -1)"/></g>
+    <g id="tooth">
+      <rect x="-8" y="65" width="16" height="14" rx="2" fill="#9f281d" stroke="#6f190e"/>
+      <rect x="-7" y="65.6" width="14" height="11" rx="1.5" fill="#e04331"/>
+      <path d="M-6 66H6" stroke="#ff9981"/>
+    </g>
+  </defs>
+  <rect x="2" y="4" width="216" height="136" rx="4" fill="#636f77"/>
+  <use xlink:href="#cell" x="20"/>
+  <use xlink:href="#cell" x="56"/>
+  <use xlink:href="#cell" x="92"/>
+  <use xlink:href="#cell" x="128"/>
+  <use xlink:href="#cell" x="164"/>
+  <use xlink:href="#cell" x="200"/>
+  <rect x="10" y="67" width="200" height="13" rx="1.5" fill="#191f24" opacity=".65"/>
+  <use xlink:href="#tooth" x="20"/>
+  <use xlink:href="#tooth" x="56"/>
+  <use xlink:href="#tooth" x="92"/>
+  <use xlink:href="#tooth" x="128"/>
+  <use xlink:href="#tooth" x="164"/>
+  <use xlink:href="#tooth" x="200"/>
+  <rect x="10" y="66.5" width="200" height="11" rx="1.7" fill="url(#comb)" stroke="#892115"/>
+  <path d="M12 68H208" stroke="#ff9680" stroke-width="1.2"/>
+  <path d="M13 74H207" stroke="#92190c" stroke-width="1.5"/>
+  <path d="M13 75.3H207" stroke="#f35940" stroke-width=".8"/>
+</svg>

@@ -20,6 +20,7 @@ export class SimulationEngine {
     this._timer  = null;
     this.shorted = false;   // 当前是否短路（防止重复弹窗）
     this._leakMarked = new Map();   // 漏气端子标记缓存（instanceId.termId → dotEl）
+    this._supplyTripAt = null; // 电源保护动作后，短路通路只持续一个扫描周期
     this._shortTripAt = null;       // 最近一次"短路跳闸"发生时刻（告警 3 秒后消失）
     this._tickCount = 0;           // 电气仿真时间基准（tick 计数 × 名义周期；后台节流不失真）
   }
@@ -28,6 +29,11 @@ export class SimulationEngine {
   start() {
     if (this._timer) return;
     this._timer = setInterval(() => this._tick(), scanIntervalMs());
+  }
+
+  scanNow(count = 1) {
+    if (!this._timer) return;
+    for (let i = 0; i < count; i++) this._tick();
   }
 
   /** 停止扫描 */
@@ -83,7 +89,10 @@ export class SimulationEngine {
         const v = shorting && shortInsts.has(ps);
         if (ps._scLast !== v) {
           ps._scLast = v;
-          if (v) ps.onShortCircuit(v);
+          if (v) {
+            ps.onShortCircuit(true);
+            if (ps.params.short_circuit) this._supplyTripAt = Date.now();
+          }
         }
       }
 
@@ -121,6 +130,9 @@ export class SimulationEngine {
       const alerts = [];
       if (this._shortTripAt && Date.now() - this._shortTripAt < 3000) {
         alerts.push({ key: 'short_trip', icon: '⚠', text: '短路！断路器跳闸', bg: '#e67e22' });
+      } else if (this._supplyTripAt && Date.now() - this._supplyTripAt < 3000 &&
+                 powerInsts.some(ps => ps.params.short_circuit)) {
+        alerts.push({ key: 'short_supply', icon: '⚠', text: '短路！电源已断开，排除故障后请复位', bg: '#e74c3c' });
       } else if (shorting) {
         alerts.push({ key: 'short_noprot', icon: '⚠', text: '短路！无断路器保护', bg: '#e74c3c' });
       }
@@ -192,7 +204,7 @@ export class SimulationEngine {
   /**
    * 检测短路，并让承载短路的断路器跳闸。
    * 短路判定（严格）：含 ≥2 个 working 电源输出端子的连通分量 = 短路
-   *   （任意两源端子同分量即源间纯导体直通，AC/DC 混接、电源并联均判，无共地例外）。
+   *   （AC/DC 混接、电源并联均判，仅显式声明 sharedReturn 的直流零端允许共地）。
    * 跳闸判定（数值层电流）：闭合断路器触头支路电流 > rules.tripCurrent（短路电流由源内阻限流，
    *   可达数千 A；正常支路电流仅 A 级）→ 跳闸——覆盖并联/分叉支路各自短路、且正常支路断路器不误跳。
    *   ★ 电流判定消费上一 tick 求解结果（@param prevSolve）：单次扫描不迭代，短路持续/无新跳闸的
@@ -214,7 +226,7 @@ export class SimulationEngine {
       if (!ps.working) continue;   // ★ 断电电源输出被短接不算短路
       for (const t of ps.outputTerminals()) srcs.push({ t, ps });
     }
-    // 短路分量：含 ≥2 个源端子的连通分量（任意两源端子同分量 = 短路）
+    // 依连通分量归组，检查是否有多个源端子直连。
     const rootToSrcs = new Map();
     for (const s of srcs) {
       const r = graph.find(s.t);
@@ -223,7 +235,15 @@ export class SimulationEngine {
     }
     const shortRoots = new Set();
     for (const [r, list] of rootToSrcs) {
-      if (list.length >= 2) { shortRoots.add(r); for (const s of list) mark(s); }
+      // PLC 传感器电源允许 M 共地。仅豁免指定回路与至多一个普通直流零端，
+      // 不放宽两个独立电源之间的原有短路判定。
+      if (list.length < 2) continue;
+      if (list.every(({ ps, t }) => {
+        const src = ps.definition.sourceDef;
+        return src?.type === 'dc' && src.pins?.[t.id] === 0;
+      }) && list.filter(({ ps, t }) => ps.definition.sourceDef.sharedReturn !== t.id).length <= 1) continue;
+      shortRoots.add(r);
+      for (const s of list) mark(s);
     }
     if (shortRoots.size === 0) return { shortInsts: shortedInsts, tripped: false };
 

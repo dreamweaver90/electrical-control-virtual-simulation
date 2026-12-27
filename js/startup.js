@@ -36,6 +36,19 @@
     const { App } = await import('./app.js');
     const app = new App();
     await app.init();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        for (const inst of app.panel.instances.values()) inst.link?.resync?.();
+        app.engine.scanNow();
+      }
+    });
+    window.addEventListener('pagehide', () => {
+      for (const inst of app.panel.instances.values()) inst.link?.release?.();
+    });
+    const scene = new URLSearchParams(location.search).get('scene');
+    if (scene === 'traffic1214c' || scene === 'dual1214c') {
+      app.handleLibraryDrop('scene:' + scene, 0);
+    }
     notice.hidden = true;
   } catch (error) {
     console.error('仿真系统启动失败', error);

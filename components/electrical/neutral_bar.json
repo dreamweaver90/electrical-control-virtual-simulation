@@ -3,7 +3,7 @@
   "category": "接线排",
   "id": "neutral_bar",
   "name": "零排",
-  "description": "N 零排，10 个接线孔内部单排全通。不同排之间互相独立。",
+  "description": "N 零排，10 个接线孔内部单排全通。每孔限接一根线，不同排之间互相独立。",
   "tags": [
     "接线排",
     "汇流排",
@@ -25,16 +25,16 @@
   "terminals": {
     "electrical": {
       "pins": {
-        "t1": { "x": 67, "y": 40, "dir": "down", "tip": "N 零排 1" },
-        "t2": { "x": 93, "y": 40, "dir": "down", "tip": "N 零排 2" },
-        "t3": { "x": 119, "y": 40, "dir": "down", "tip": "N 零排 3" },
-        "t4": { "x": 145, "y": 40, "dir": "down", "tip": "N 零排 4" },
-        "t5": { "x": 171, "y": 40, "dir": "down", "tip": "N 零排 5" },
-        "t6": { "x": 197, "y": 40, "dir": "down", "tip": "N 零排 6" },
-        "t7": { "x": 223, "y": 40, "dir": "down", "tip": "N 零排 7" },
-        "t8": { "x": 249, "y": 40, "dir": "down", "tip": "N 零排 8" },
-        "t9": { "x": 275, "y": 40, "dir": "down", "tip": "N 零排 9" },
-        "t10": { "x": 301, "y": 40, "dir": "down", "tip": "N 零排 10" }
+        "t1": { "x": 67, "y": 40, "dir": "down", "tip": "N 零排 1", "connectLimit": 1 },
+        "t2": { "x": 93, "y": 40, "dir": "down", "tip": "N 零排 2", "connectLimit": 1 },
+        "t3": { "x": 119, "y": 40, "dir": "down", "tip": "N 零排 3", "connectLimit": 1 },
+        "t4": { "x": 145, "y": 40, "dir": "down", "tip": "N 零排 4", "connectLimit": 1 },
+        "t5": { "x": 171, "y": 40, "dir": "down", "tip": "N 零排 5", "connectLimit": 1 },
+        "t6": { "x": 197, "y": 40, "dir": "down", "tip": "N 零排 6", "connectLimit": 1 },
+        "t7": { "x": 223, "y": 40, "dir": "down", "tip": "N 零排 7", "connectLimit": 1 },
+        "t8": { "x": 249, "y": 40, "dir": "down", "tip": "N 零排 8", "connectLimit": 1 },
+        "t9": { "x": 275, "y": 40, "dir": "down", "tip": "N 零排 9", "connectLimit": 1 },
+        "t10": { "x": 301, "y": 40, "dir": "down", "tip": "N 零排 10", "connectLimit": 1 }
       },
       "permanent": {
         "bar": {

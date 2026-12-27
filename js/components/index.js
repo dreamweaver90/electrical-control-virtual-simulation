@@ -15,6 +15,7 @@
  * fault-manager/wiring/solver/panel 全部继续 `import { X } from './components.js'`，零改动。
  */
 export { ComponentInstance } from './component-base.js';
+export { PlcInstance } from './plc-device.js';
 export { PowerSupplyBase, AcPowerInstance, RectifierInstance, TransformerInstance } from './power-devices.js';
 export { CoilDeviceInstance } from './coil-device.js';
 export { BreakerInstance } from './switch-breaker.js';
@@ -31,6 +32,7 @@ export { SlideTableInstance } from './slide-table.js';
 export { CAPABILITIES, capabilityViolations } from './capabilities.js';
 
 import { ComponentInstance } from './component-base.js';
+import { PlcInstance } from './plc-device.js';
 import { AcPowerInstance, RectifierInstance, TransformerInstance } from './power-devices.js';
 import { CoilDeviceInstance } from './coil-device.js';
 import { BreakerInstance } from './switch-breaker.js';
@@ -51,6 +53,7 @@ import { capabilityViolations } from './capabilities.js';
    ================================================================ */
 const CLASS_MAP = {
   ComponentInstance,
+  PlcInstance,
   AcPowerInstance, RectifierInstance, TransformerInstance, CoilDeviceInstance,
   BreakerInstance, SurgeProtectorInstance, MotorInstance, IndicatorInstance,
   VoltmeterInstance, AmmeterInstance, ElectricMeterInstance, SpeedMeterInstance,

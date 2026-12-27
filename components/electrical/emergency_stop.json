@@ -1,0 +1,112 @@
+{
+  "class": "ComponentInstance",
+  "category": "按钮&指示灯",
+  "id": "emergency_stop",
+  "name": "急停按钮",
+  "description": "点击蘑菇头下压并保持，常闭触点断开。再次点击复位。",
+  "tags": [
+    "急停",
+    "按钮",
+    "自保持",
+    "蘑菇头",
+    "常闭"
+  ],
+  "terminalHitRadius": 11,
+  "size": {
+    "width": 114,
+    "height": 200
+  },
+  "image": [
+    {
+      "id": "default",
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='114' height='200' viewBox='0 0 114 200'><image href='images/emergency_stop.svg' width='114' height='200'/><image data-bind='actuator' href='images/emergency_cap.svg' width='114' height='86'/></svg>",
+      "anims": {
+        "actuator": {
+          "source": "pushed",
+          "map": {
+            "min": 0,
+            "max": 1
+          },
+          "smooth": true,
+          "move": {
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              28
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "id": "operator",
+      "event": "click",
+      "action": "toggle",
+      "state": "pushed",
+      "tips": "按下急停 / 再按复位",
+      "x": 57,
+      "y": 55,
+      "r": 55
+    }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "nc_in": {
+          "x": 34,
+          "y": 181,
+          "dir": "down",
+          "tip": "11 · 常闭 NC"
+        },
+        "nc_out": {
+          "x": 80,
+          "y": 181,
+          "dir": "down",
+          "tip": "12 · 常闭 NC"
+        }
+      },
+      "contacts": {
+        "nc": {
+          "pairs": [
+            ["nc_in", "nc_out"]
+          ],
+          "when": "!pushed",
+          "closeDelay": 1,
+          "openDelay": 0,
+          "fault": {
+            "level": 0,
+            "types": [
+              "open",
+              "stuck"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "params": [
+    {
+      "id": "pushed",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "name",
+      "label": "名称",
+      "type": "text",
+      "default": "",
+      "adjustable": true,
+      "display": {
+        "x": 57,
+        "y": 138,
+        "fontSize": 12,
+        "class": "yellow-plate"
+      }
+    }
+  ]
+}

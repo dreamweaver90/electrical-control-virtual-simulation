@@ -722,6 +722,7 @@ export class App {
     if (!scene) { this.showToast('场景不存在: ' + sceneId, 'warn'); return; }
     const layoutDef = {
       name: scene.name,
+      fitRows: scene.fitRows === true,
       layout: scene.layout || null,
       components: scene.components || [],
       wires: scene.wires || [],
@@ -837,6 +838,14 @@ export class App {
         this.panel.setUseDuct(targetDuct);
         this._syncLayoutUI();
       }
+      // 成组教学场景可指定各行保持原位，窄窗口优先缩放而非拆散上下对应的器件。
+      const fit = replace && targetDuct && layoutDef.fitRows && this.panel.wrapperEl.clientWidth;
+      if (fit) {
+        const width = Math.max(...comps.map(c => c.left + this.definitions.get(c.id).dispW() + 12));
+        this.panel.rowCount = Math.max(...comps.map(c => c.row)) + 1;
+        this.panel._syncRowInput();
+        this.panel._build(width - this.panel.pad);
+      }
       // 全部器件放置完成后才能解析 bind 引用 "@组件索引"。
       let cursorRow = 0;
       for (const c of comps) {
@@ -862,6 +871,13 @@ export class App {
         placed.push(inst);
       }
       const nPneu = this._restoreConnections(comps, wires, placed);
+      if (fit) {
+        const panel = this.panel;
+        const scale = Math.min(1, panel.wrapperEl.clientWidth / panel._pw,
+          panel.wrapperEl.clientHeight / (panel.panelEl.scrollHeight || 1));
+        panel._zoomAt(0, 0, scale / panel.zoom);
+        panel.wrapperEl.scrollTop = panel.wrapperEl.scrollLeft = 0;
+      }
       const nElec = wires.length - nPneu;
       const name = layoutDef.name || '布局';
       this._pushUndo(before);

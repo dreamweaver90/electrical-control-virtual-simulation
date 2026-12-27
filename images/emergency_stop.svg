@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="114" height="200" viewBox="0 0 114 200">
+  <title>急停按钮 · 常闭触点</title>
+  <defs>
+    <linearGradient id="silver"><stop offset="0%" stop-color="#565d62"/><stop offset="17%" stop-color="#c9d2d5"/><stop offset="33%" stop-color="#fdfefe"/><stop offset="50%" stop-color="#b7bfc2"/><stop offset="67%" stop-color="#e7eced"/><stop offset="83%" stop-color="#929ca1"/><stop offset="100%" stop-color="#535a60"/></linearGradient>
+    <linearGradient id="black"><stop offset="0%" stop-color="#17181b"/><stop offset="25%" stop-color="#383b40"/><stop offset="50%" stop-color="#242629"/><stop offset="75%" stop-color="#303236"/><stop offset="100%" stop-color="#151619"/></linearGradient>
+    <linearGradient id="steel" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="25%" stop-color="#b3bcc0"/><stop offset="50%" stop-color="#777d80"/><stop offset="75%" stop-color="#e1e4e5"/><stop offset="100%" stop-color="#8c969e"/></linearGradient>
+    <linearGradient id="bakelite" x2="0%" y2="100%"><stop offset="0%" stop-color="#55585e"/><stop offset="33%" stop-color="#383a40"/><stop offset="67%" stop-color="#242629"/><stop offset="100%" stop-color="#191a1c"/></linearGradient>
+    <g id="screw">
+      <circle cy=".6" r="11.7" fill="#4b4f52"/>
+      <circle r="11.5" fill="#0b0d0f" stroke="#101112"/>
+      <circle r="9.5" fill="url(#silver)" stroke="#686963"/>
+      <circle r="8.1" fill="url(#steel)" stroke="#eff1e9" stroke-width=".7"/>
+      <g transform="rotate(-27)">
+        <path d="M-8 0H8M0-5V5" stroke="#f8faf8" stroke-width="3.3"/>
+        <path d="M-8-.6H8M0-5.4V4.6" stroke="#292b2f" stroke-width="2.5"/>
+      </g>
+    </g>
+    <g id="bolt">
+      <rect x="-5" y="103" width="10" height="16" rx="4" fill="url(#silver)" stroke="#313332"/>
+      <path d="M-4 107l8 1m-8 2 8 1m-8 2 8 1m-8 2 8 1" fill="none" stroke="#55595b" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <rect x="15" y="135" width="84" height="64" rx="3.5" fill="url(#black)" stroke="#111214"/>
+  <path d="M19 147H95V195H19Z" fill="url(#bakelite)" stroke="#151619"/>
+  <path d="M56 171V198M15 156h3m78 0h3" stroke="#101114" stroke-width="2"/>
+  <g font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" font-size="10" fill="#eee">
+    <text x="34" y="164">11</text><text x="80" y="164">12</text>
+    <rect x="46" y="154" width="22" height="12" rx="1.5" fill="#bc342c"/>
+    <text x="57" y="163.5" font-size="9.5">NC</text>
+  </g>
+  <use xlink:href="#screw" x="34" y="181"/><use xlink:href="#screw" x="80" y="181"/>
+  <path d="M7 107L14 100H100L107 107V135H7Z" fill="url(#steel)" stroke="#484d51"/>
+  <rect x="8" y="109" width="98" height="23" rx="3" fill="url(#bakelite)" stroke="#242627"/>
+  <use xlink:href="#bolt" x="16"/><use xlink:href="#bolt" x="98"/>
+  <ellipse cx="57" cy="110" rx="34" ry="14" fill="#16191b" stroke="#050507"/>
+  <path d="M28 92V107C28 125 86 125 86 107V92Z" fill="url(#black)" stroke="#303237"/>
+  <ellipse cx="57" cy="104" rx="31" ry="12" fill="#171717"/>
+  <path d="M23 61H91V97C91 118 23 118 23 97Z" fill="url(#silver)" stroke="#737779"/>
+  <path d="M24 94C24 115 90 115 90 94" fill="none" stroke="#fafcfd" opacity=".85"/>
+  <path d="M24 65H90V84C85 97 30 97 24 84Z" fill="#333" opacity=".14"/>
+  <path d="M5 123H15L19 128H95L99 123H109V144H101L97 150H17L13 144H5Z" fill="url(#steel)" stroke="#596267"/>
+  <path d="M7 125H14L18 130H96L100 125H107V142H99L96 147H18L15 142H7Z" fill="#a9b3b7"/>
+  <path d="M8 125H14L18 130H96L100 125H106" fill="none" stroke="#f3f5f4"/>
+</svg>

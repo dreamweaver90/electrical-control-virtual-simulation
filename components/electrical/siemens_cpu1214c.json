@@ -1,0 +1,113 @@
+{
+  "class": "PlcInstance",
+  "category": "PLC",
+  "id": "siemens_cpu1214c",
+  "name": "西门子 CPU 1214C",
+  "description": "S7-1200 DC/DC/DC · 14 DI / 10 DQ / 2 AI。左上 L+、M 供电，1M、2M 分别接输入公共端，3L+、3M 单独供电。DI 20～28 V，AI 0～10 V，DQ 仅由 PLCSIM 驱动。右键配置地址。",
+  "tags": [
+    "PLC",
+    "Siemens",
+    "S7-1200",
+    "1214C",
+    "晶体管"
+  ],
+  "size": {
+    "width": 518,
+    "height": 444
+  },
+  "terminalHitRadius": 9,
+  "source": {
+    "type": "dc",
+    "voltage": 24,
+    "pins": {
+      "auxL": 1,
+      "auxM": 0
+    },
+    "sharedReturn": "auxM"
+  },
+  "params": [
+    { "id": "ip", "label": "PLC IP 地址", "type": "text", "default": "192.168.0.1", "adjustable": true },
+    { "id": "diStart", "label": "数字输入起始地址 I", "type": "number", "default": 0, "adjustable": true, "min": 0, "max": 1022, "step": 1, "unit": "字节" },
+    { "id": "dqStart", "label": "数字输出起始地址 Q", "type": "number", "default": 0, "adjustable": true, "min": 0, "max": 1022, "step": 1, "unit": "字节" },
+    { "id": "aiStart", "label": "模拟输入起始地址 IW", "type": "number", "default": 64, "adjustable": true, "min": 0, "max": 1020, "step": 1, "unit": "字节" },
+    { "id": "sourceImpedance", "default": 0.0001 }
+  ],
+  "image": [
+    { "id": "default", "string": "<svg width=\"518\" height=\"444\" viewBox=\"0 0 518 444\"><image href=\"images/siemens_cpu1214c.svg\" width=\"518\" height=\"444\"/></svg>" }
+  ],
+  "terminals": {
+    "electrical": {
+      "pins": {
+        "L": { "x": 30, "y": 32, "dir": "up", "tip": "L+ · CPU 电源输入 +24 V" },
+        "M": { "x": 49, "y": 32, "dir": "up", "tip": "M · CPU 电源输入 0 V" },
+        "fe": { "x": 68, "y": 32, "dir": "up", "tip": "功能接地 FE" },
+        "auxL": { "x": 87, "y": 32, "dir": "up", "tip": "L+ · 传感器电源输出 +24 V" },
+        "auxM": { "x": 106, "y": 32, "dir": "up", "tip": "M · 传感器电源输出 0 V" },
+        "diM": { "x": 125, "y": 32, "dir": "up", "tip": "1M · 数字输入公共端" },
+        "i0": { "x": 144, "y": 32, "dir": "up", "tip": "DI 0" },
+        "i1": { "x": 163, "y": 32, "dir": "up", "tip": "DI 1" },
+        "i2": { "x": 182, "y": 32, "dir": "up", "tip": "DI 2" },
+        "i3": { "x": 201, "y": 32, "dir": "up", "tip": "DI 3" },
+        "i4": { "x": 220, "y": 32, "dir": "up", "tip": "DI 4" },
+        "i5": { "x": 239, "y": 32, "dir": "up", "tip": "DI 5" },
+        "i6": { "x": 258, "y": 32, "dir": "up", "tip": "DI 6" },
+        "i7": { "x": 277, "y": 32, "dir": "up", "tip": "DI 7" },
+        "i8": { "x": 296, "y": 32, "dir": "up", "tip": "DI 8" },
+        "i9": { "x": 315, "y": 32, "dir": "up", "tip": "DI 9" },
+        "i10": { "x": 334, "y": 32, "dir": "up", "tip": "DI 10" },
+        "i11": { "x": 353, "y": 32, "dir": "up", "tip": "DI 11" },
+        "i12": { "x": 372, "y": 32, "dir": "up", "tip": "DI 12" },
+        "i13": { "x": 391, "y": 32, "dir": "up", "tip": "DI 13" },
+        "aiM": { "x": 412, "y": 32, "dir": "up", "tip": "2M · 模拟输入公共端" },
+        "ai0": { "x": 431, "y": 32, "dir": "up", "tip": "AI 0" },
+        "ai1": { "x": 450, "y": 32, "dir": "up", "tip": "AI 1" },
+        "dqL": { "x": 266, "y": 411, "dir": "down", "tip": "3L+ · 晶体管输出电源 +24 V" },
+        "dqM": { "x": 285, "y": 411, "dir": "down", "tip": "3M · 晶体管输出电源 0 V" },
+        "q0": { "x": 304, "y": 411, "dir": "down", "tip": "DQ 0" },
+        "q1": { "x": 323, "y": 411, "dir": "down", "tip": "DQ 1" },
+        "q2": { "x": 342, "y": 411, "dir": "down", "tip": "DQ 2" },
+        "q3": { "x": 361, "y": 411, "dir": "down", "tip": "DQ 3" },
+        "q4": { "x": 380, "y": 411, "dir": "down", "tip": "DQ 4" },
+        "q5": { "x": 399, "y": 411, "dir": "down", "tip": "DQ 5" },
+        "q6": { "x": 418, "y": 411, "dir": "down", "tip": "DQ 6" },
+        "q7": { "x": 437, "y": 411, "dir": "down", "tip": "DQ 7" },
+        "q8": { "x": 456, "y": 411, "dir": "down", "tip": "DQ 8" },
+        "q9": { "x": 475, "y": 411, "dir": "down", "tip": "DQ 9" }
+      },
+      "contacts": {
+        "q0": { "pins": [ "dqL", "q0" ], "resistance": 0.05, "fault": { "level": 10 } },
+        "q1": { "pins": [ "dqL", "q1" ], "resistance": 0.05, "fault": { "level": 10 } },
+        "q2": { "pins": [ "dqL", "q2" ], "resistance": 0.05, "fault": { "level": 10 } },
+        "q3": { "pins": [ "dqL", "q3" ], "resistance": 0.05, "fault": { "level": 10 } },
+        "q4": { "pins": [ "dqL", "q4" ], "resistance": 0.05, "fault": { "level": 10 } },
+        "q5": { "pins": [ "dqL", "q5" ], "resistance": 0.05, "fault": { "level": 10 } },
+        "q6": { "pins": [ "dqL", "q6" ], "resistance": 0.05, "fault": { "level": 10 } },
+        "q7": { "pins": [ "dqL", "q7" ], "resistance": 0.05, "fault": { "level": 10 } },
+        "q8": { "pins": [ "dqL", "q8" ], "resistance": 0.05, "fault": { "level": 10 } },
+        "q9": { "pins": [ "dqL", "q9" ], "resistance": 0.05, "fault": { "level": 10 } }
+      },
+      "loads": {
+        "L": { "pins": [ "L", "M" ], "computed": "plc", "fault": { "level": 10 } },
+        "i0": { "pins": [ "i0", "diM" ], "computed": "plc", "fault": { "level": 10 } },
+        "i1": { "pins": [ "i1", "diM" ], "computed": "plc", "fault": { "level": 10 } },
+        "i2": { "pins": [ "i2", "diM" ], "computed": "plc", "fault": { "level": 10 } },
+        "i3": { "pins": [ "i3", "diM" ], "computed": "plc", "fault": { "level": 10 } },
+        "i4": { "pins": [ "i4", "diM" ], "computed": "plc", "fault": { "level": 10 } },
+        "i5": { "pins": [ "i5", "diM" ], "computed": "plc", "fault": { "level": 10 } },
+        "i6": { "pins": [ "i6", "diM" ], "computed": "plc", "fault": { "level": 10 } },
+        "i7": { "pins": [ "i7", "diM" ], "computed": "plc", "fault": { "level": 10 } },
+        "i8": { "pins": [ "i8", "diM" ], "computed": "plc", "fault": { "level": 10 } },
+        "i9": { "pins": [ "i9", "diM" ], "computed": "plc", "fault": { "level": 10 } },
+        "i10": { "pins": [ "i10", "diM" ], "computed": "plc", "fault": { "level": 10 } },
+        "i11": { "pins": [ "i11", "diM" ], "computed": "plc", "fault": { "level": 10 } },
+        "i12": { "pins": [ "i12", "diM" ], "computed": "plc", "fault": { "level": 10 } },
+        "i13": { "pins": [ "i13", "diM" ], "computed": "plc", "fault": { "level": 10 } },
+        "ai0": { "pins": [ "ai0", "aiM" ], "computed": "plc", "fault": { "level": 10 } },
+        "ai1": { "pins": [ "ai1", "aiM" ], "computed": "plc", "fault": { "level": 10 } },
+        "dqL": { "pins": [ "dqL", "dqM" ], "computed": "plc", "fault": { "level": 10 } }
+      },
+      "permanent": {},
+      "sensors": {}
+    }
+  }
+}

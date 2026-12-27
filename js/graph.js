@@ -34,6 +34,11 @@ export class UnionFind {
     this.p.set(rb, ra);
     this.sz.set(ra, (this.sz.get(ra) || 1) + (this.sz.get(rb) || 1));
   }
+
+  /** 端子所在的导通分量内还有其他端子。 */
+  hasConnection(term) {
+    return this.sz.get(this.find(term)) > 1;
+  }
 }
 
 /** 端子对全局唯一键（数值支路对标记用；端子 id 在器件内唯一，实例 id 全局唯一） */
