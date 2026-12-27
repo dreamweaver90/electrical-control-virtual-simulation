@@ -1,5 +1,5 @@
 // 手动联调，仅用于隔离的虚拟 CPU。第一个程序 Q0.0 跟随 I0.0，
-// 其余 CPU 运行 LogicB.scl。会接管指定的实例并在最后将模块输入清零。
+// 其余 CPU 运行 plcsim/test-programs/LogicB.scl。会接管指定的实例并在最后将模块输入清零。
 // node tests/mixed-plcsim.mjs 192.168.0.1 192.168.0.2 [192.168.0.20]
 import assert from 'node:assert/strict';
 import { setTimeout as wait } from 'node:timers/promises';

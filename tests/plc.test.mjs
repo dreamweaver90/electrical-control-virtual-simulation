@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { setup, pin } from './electrical-fixture.mjs';
 import { G } from '../js/globals.js';
 import { SimulationEngine } from '../js/engine.js';
@@ -233,23 +232,27 @@ test('8000 同 IP 接管立即清零，旧会话不能断开新连接或自动�
   assert.equal(plc.driven,0);
 });
 
-test('双 PLC 场景中两套 I0.0、Q0.0 相互独立，第二台可保持四种输入', t => {
-  const { ac, ps, add, scan } = setup(t);
-  const scene = JSON.parse(readFileSync(new URL('../scenes/dual1214c.json', import.meta.url)));
-  const devices = scene.components.map(({ id, params }) => {
-    const inst = [ac, ps].find(x => x.definition.id === id) ?? add(id);
-    Object.assign(inst.params, params);
-    inst.onParamsChanged();
-    return inst;
-  });
-  const [, , , a, traffic, buttons, b, lamps] = devices;
-  const wires = scene.wires.map(({ from, to }) => [from, to].map(([i, id]) => pin(devices[i], id)));
+test('两台 PLC 的 I0.0、Q0.0 相互独立，第二台可保持四种输入', t => {
+  const { plc: a, add, plus, minus, main, dq, run } = rig(t);
+  const b = add('siemens_cpu1214c'), buttons = add('button_module_8');
+  const traffic = add('traffic_intersection'), lamps = add('indicator_module_8');
+  b.params.ip = '192.168.0.2';
+  b.onParamsChanged();
+  const wires = [
+    ...main, ...dq, [minus, a.pin.diM], [plus, a.pin.i0],
+    [a.pin.q2, pin(traffic, 'ew_green_1')], [pin(traffic, 'ew_green_2'), minus],
+    [plus, b.pin.L], [minus, b.pin.M], [plus, b.pin.dqL], [minus, b.pin.dqM], [minus, b.pin.diM],
+    [plus, pin(buttons, 's1_l')], [pin(buttons, 's1_r'), b.pin.i0],
+    [plus, pin(buttons, 's2_l')], [pin(buttons, 's2_r'), b.pin.i1],
+    [b.pin.q0, pin(lamps, 'l1')], [b.pin.q1, pin(lamps, 'l2')], [b.pin.q2, pin(lamps, 'l3')],
+    [pin(lamps, 'com'), minus],
+  ];
   assert.deepEqual([a.params.ip, b.params.ip], ['192.168.0.1','192.168.0.2']);
   t.mock.method(a.link, 'update', () => 12);
   t.mock.method(b.link, 'update', (powered, p, di) => [4,1,1,2][di]);
   for (const [zone, mask, q] of [[null,0,4],['s1',1,1],['s2',3,2],['s1',2,1],['s2',0,4]]) {
     if (zone) buttons.handleZoneAction(zone, 'toggle', 'down');
-    scan(...wires);
+    run(...wires);
     assert.deepEqual([a.di, a.driven, b.di, b.driven], [1,12,mask,q]);
     assert.ok(traffic.params.lit_ew_green);
     for (let i=0; i<3; i++) assert.equal(!!lamps.params['lit_'+(i+1)], !!(q & (1<<i)));
@@ -370,29 +373,26 @@ test('MAINT 保持原接线诊断，只在有 Q 指令且输出组供电无效�
   }
 });
 
-test('交通灯场景开关接 I0.0，六路负载与 PLC 读回的灯序一致', t => {
-  const { ac, ps, add, scan } = setup(t);
-  const scene = JSON.parse(readFileSync(new URL('../scenes/traffic1214c.json', import.meta.url)));
-  const devices = scene.components.map(({ id, params }) => {
-    const inst = [ac, ps].find(x => x.definition.id === id) ?? add(id);
-    Object.assign(inst.params, params);
-    inst.onParamsChanged();
-    return inst;
+test('开关驱动 I0.0，六路交通灯负载跟随 PLC 读回的 Q 位', t => {
+  const { plc, p, add, plus, minus, main, dq, run } = rig(t);
+  const rocker = add('wall_switch_1way'), lamps = add('traffic_intersection');
+  const states = ['ew_red','ew_yellow','ew_green','ns_red','ns_yellow','ns_green'];
+  const wires = [...main, ...dq, [minus, p.diM], [plus, pin(rocker, 'l')], [pin(rocker, 'l1'), p.i0]];
+  states.forEach((key, j) => {
+    wires.push([p['q' + j], pin(lamps, key + '_1')], [pin(lamps, key + '_2'), minus]);
   });
-  const [, , buttons, plc, lamps] = devices;
-  const wires = scene.wires.map(({ from, to }) => [from, to].map(([i, id]) => pin(devices[i], id)));
-  scan(...wires);
+  rocker.handleZoneAction('rocker', 'toggle', 'down');
+  run(...wires);
   assert.equal(plc.di, 1);
   assert.equal(plc.command, 0);
-  const states = ['ew_red','ew_yellow','ew_green','ns_red','ns_yellow','ns_green'];
   let q;
   t.mock.method(plc.link, 'update', () => q);
   for (q of [9,12,10,9,33,17,9]) {
-    scan(...wires);
+    run(...wires);
     assert.equal(plc.driven, q);
     states.forEach((key,j) => assert.equal(lamps.params['lit_' + key], !!(q & (1 << j))));
   }
-  buttons.handleZoneAction('rocker','toggle','down');
-  scan(...wires);
+  rocker.handleZoneAction('rocker', 'toggle', 'down');
+  run(...wires);
   assert.equal(plc.di, 0);
 });

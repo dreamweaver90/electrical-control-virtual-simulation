@@ -45,10 +45,6 @@
     window.addEventListener('pagehide', () => {
       for (const inst of app.panel.instances.values()) inst.link?.release?.();
     });
-    const scene = new URLSearchParams(location.search).get('scene');
-    if (scene === 'traffic1214c' || scene === 'dual1214c') {
-      app.handleLibraryDrop('scene:' + scene, 0);
-    }
     notice.hidden = true;
   } catch (error) {
     console.error('仿真系统启动失败', error);

@@ -80,36 +80,34 @@ test('逐个拖入元件库的场景，每次只保留该场景的器件和连�
   }
 });
 
-test('窄窗口下加载交通灯时为 PLC 扩宽新行，保留全部接线', t => {
+test('窄窗口下按 PLC 宽度扩展行，缩放后保留行号和接线', t => {
   const app = setup(t);
   const panel = app.panel;
   app.library = { updateSingleton() {} };
-  const scene = read('scenes/traffic1214c.json');
-  app.scenes = [scene];
-  for (const c of scene.components) {
-    app.definitions.set(c.id, new ComponentDefinition(read('components/electrical/' + c.id + '.json')));
-  }
+  const plc = new ComponentDefinition(read('components/electrical/siemens_cpu1214c.json'));
+  app.definitions.set(plc.id, plc);
+  const single = { id: 'single', layout: 'duct', components: [{ id: plc.id, row: 0, left: 12 }] };
+  const wide = {
+    id: 'wide', layout: 'duct', fitRows: true,
+    components: [...single.components, { id: plc.id, row: 2, left: 750 }],
+    wires: [{ from: [0, 'q0'], to: [1, 'i0'] }, { from: [0, 'dqM'], to: [1, 'diM'] }],
+  };
+  app.scenes = [single, wide];
   const make = document.createElement;
   document.createElement = () => ({ ...make(), dataset: {}, getContext: () => null });
   panel.wrapperEl.clientWidth = 615;
   panel._build = PanelManager.prototype._build;
   panel._resizeCanvas = panel._redrawWires = () => {};
   panel._build();
-  app.handleLibraryDrop('scene:traffic1214c', 0);
-  assert.equal(panel.instances.size, 5);
-  assert.equal(app.wiring.wires.size, 21);
-  assert.ok(panel.innerW >= 518 + 12 + 2 * panel.pad);
-  const dual = read('scenes/dual1214c.json');
-  for (const c of dual.components) {
-    app.definitions.set(c.id, new ComponentDefinition(read('components/electrical/' + c.id + '.json')));
-  }
-  app.scenes = [dual];
+  app.handleLibraryDrop('scene:single', 0);
+  assert.equal(panel.instances.size, 1);
+  assert.ok(panel.innerW >= plc.size.width + 12 + 2 * panel.pad);
   panel.wrapperEl.clientHeight = 780;
-  app.handleLibraryDrop('scene:dual1214c', 0);
+  app.handleLibraryDrop('scene:wide', 0);
   assert.equal(panel.rowCount, 3);
   assert.equal(panel.zoom, 0.5);
-  assert.equal(app.wiring.wires.size, 34);
-  assert.deepEqual([...panel.instances.values()].map(d=>d.rowIndex), dual.components.map(c=>c.row));
+  assert.deepEqual([...panel.instances.values()].map(d => d.rowIndex), [0, 2]);
+  assert.deepEqual(app._historySnapshot().wires.map(({ from, to }) => ({ from, to })), wide.wires);
 });
 
 test('拖入场景替换原器件和连线，跨布局一步撤回和重做', t => {

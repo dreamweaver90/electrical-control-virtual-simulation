@@ -1,9 +1,11 @@
 # Offline checks against locally installed protobuf types. PowerShell 7+.
 # Does not open PLCSIM or connect to a PLC.
-param([int[]]$Versions=@(18,20))
+param(
+    [int[]]$Versions=@(18,20),
+    [string]$BridgePath=(Join-Path $PSScriptRoot '..\PLCBridge.exe')
+)
 $ErrorActionPreference='Stop'
-$path=Join-Path $PSScriptRoot '..\plcsim\PLCBridge.exe'
-$exe=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($path))
+$exe=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $BridgePath).Path))
 foreach($resource in 'RuntimeClient.dll','Microsoft.Diagnostics.Runtime.dll','ClrMD-LICENSE.txt') {
     if($resource -notin $exe.GetManifestResourceNames()){ throw "Missing resource $resource" }
 }

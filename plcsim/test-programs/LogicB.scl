@@ -1,0 +1,8 @@
+ORGANIZATION_BLOCK "Main"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+BEGIN
+    "XorLamp" := "ButtonA" XOR "ButtonB";
+    "AndLamp" := "ButtonA" AND "ButtonB";
+    "ReadyLamp" := NOT ("ButtonA" OR "ButtonB");
+END_ORGANIZATION_BLOCK

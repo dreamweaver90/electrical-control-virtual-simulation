@@ -1,0 +1,46 @@
+﻿DATA_BLOCK "TrafficState"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+   VAR
+      StepNo : Int := 0;
+      PhaseTimer : TON_TIME;
+      ResetTimer : Bool;
+   END_VAR
+BEGIN
+END_DATA_BLOCK
+
+ORGANIZATION_BLOCK "Main"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+   VAR_TEMP
+      Duration : Time;
+      Done : Bool;
+   END_VAR
+BEGIN
+    // I0.0 off: stay in all red and reset the sequence.
+    IF NOT "TrafficEnable" OR ("TrafficState".StepNo < 0) OR ("TrafficState".StepNo > 5) THEN
+        "TrafficState".StepNo := 0;
+    END_IF;
+
+    // 0 and 3: clearance. 1 and 2: east-west. 4 and 5: north-south.
+    CASE "TrafficState".StepNo OF
+        1, 4: #Duration := T#6s;
+        2, 5: #Duration := T#2s;
+        ELSE #Duration := T#1s;
+    END_CASE;
+
+    "TrafficState".PhaseTimer.TON(IN := "TrafficEnable" AND NOT "TrafficState".ResetTimer,
+                                  PT := #Duration, Q => #Done);
+    "TrafficState".ResetTimer := #Done;
+    IF #Done AND "TrafficEnable" THEN
+        "TrafficState".StepNo := ("TrafficState".StepNo + 1) MOD 6;
+    END_IF;
+
+    "EW_Green" := "TrafficState".StepNo = 1;
+    "EW_Yellow" := "TrafficState".StepNo = 2;
+    "EW_Red" := NOT ("EW_Green" OR "EW_Yellow");
+    "NS_Green" := "TrafficState".StepNo = 4;
+    "NS_Yellow" := "TrafficState".StepNo = 5;
+    "NS_Red" := NOT ("NS_Green" OR "NS_Yellow");
+END_ORGANIZATION_BLOCK
+

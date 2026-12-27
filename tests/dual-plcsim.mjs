@@ -1,4 +1,4 @@
-// 本机联调，需先下载 Traffic.scl 和 LogicB.scl。此脚本会接管两个仿真实例。
+// 本机联调，需先下载 plcsim/test-programs/ 下的 Traffic.scl 和 LogicB.scl。此脚本会接管两个仿真实例。
 // node tests/dual-plcsim.mjs
 import assert from 'node:assert/strict';
 import { setTimeout as wait } from 'node:timers/promises';
