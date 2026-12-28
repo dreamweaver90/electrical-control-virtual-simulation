@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PP 提取安装站 · 试运行</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f6;color:#192f42;font:14px "Microsoft YaHei",sans-serif}
+header,section,.row,footer,.bar{display:flex;align-items:center;justify-content:space-between}
+header{padding:18px 3vw;background:#142b40;color:white}
+h1{font-size:19px;margin:0}h1 b{font:800 21px Arial;color:#64c9ff;margin-right:15px}
+a{color:#c1e5fc;text-decoration:none;font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 328px;max-width:1550px;margin:auto;padding:2vw;gap:16px}
+article,aside{border:1px solid #d3dfe7;border-radius:14px;background:white;overflow:hidden}
+article{position:relative;background:radial-gradient(#fff,#e0eaf2);display:flex;flex-direction:column}
+section,footer{padding:16px 20px;gap:8px;flex-wrap:wrap;font-size:13px;color:#54697d}
+section strong{color:#136098;font-size:16px}
+.stage{flex:1;position:relative;min-height:360px}
+canvas{width:100%;height:100%;display:block;position:absolute;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+aside{padding:23px}
+h2{font-size:15px;margin:0 0 14px}
+.bar{gap:9px}button{font:inherit;font-weight:600;border:none;color:#27455e;padding:9px 14px;border-radius:7px;background:#e6edf3;cursor:pointer}
+button:hover{filter:brightness(.94)}button[aria-pressed=true],#run{background:#066eb6;color:#fff}
+#run{flex:1;padding:12px}
+.row{margin:12px 0;gap:7px}.row span{margin-right:auto}.row button{min-width:66px;font-size:13px}
+#motor button{flex:1}
+hr{border:none;border-top:1px solid #e1e8ee;margin:22px 0}
+.lamps{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px;font-size:13px}
+.lamps span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#cdd9e3;margin-right:8px}
+.lamps span.on:before{background:#05bc83;box-shadow:0 0 0 3px #dbf7eb}
+output{font-variant-numeric:tabular-nums;color:#0874af;font-weight:bold}
+p{font-size:12px;line-height:1.8;margin:14px 0 0;color:#5b7184}
+#message{position:absolute;inset:30% 10% auto;text-align:center;background:white;padding:14px}
+@media(max-width:850px){main{grid-template-columns:1fr}section,footer{padding:10px 14px}.stage{min-height:clamp(310px,80vw,500px)}header{padding:16px}}
+</style>
+</head>
+<body>
+<header><h1><b>PP</b>提取安装站</h1><a href="./index.html">打开接线仿真系统 ↗</a></header>
+<main>
+<article>
+<section><strong id="step">待机</strong><div class="bar"><button id="home">复位视角</button><button id="top">俯视</button></div></section>
+<div class="stage"><canvas aria-label="可旋转的 PP 站三维模型"></canvas><div id="message">正在加载模型…</div></div>
+<footer><span>拖动旋转 · 滚轮缩放</span><output id="coords"></output></footer>
+</article>
+<aside>
+<h2>独立试运行</h2>
+<div class="bar"><button id="run">自动运行</button><button id="reset">复位上料</button></div>
+<p>试运行使用模拟转速与气压。手动操作会接管当前动作，不影响接线盘。</p>
+<hr>
+<div class="row"><h2 style="margin:0">输送带</h2><output id="rpm"></output></div>
+<div class="row" id="motor"><button data-speed="-1000">反转</button><button data-speed="0">停止</button><button data-speed="1000">正转</button></div>
+<hr>
+<h2>气路控制</h2>
+<div class="row"><span>X 横移</span><button data-port="x_in">X− 回</button><button data-port="x_out">X+ 伸</button></div>
+<div class="row"><span>Z 升降</span><button data-port="z_up">Z− 上</button><button data-port="z_down">Z+ 下</button></div>
+<div class="row"><span>S 挡停器</span><button data-port="release">放行</button></div>
+<div class="row"><span>V 真空</span><button data-port="vac">吸取</button></div>
+<hr>
+<h2>检测信号</h2>
+<div class="lamps"><span id="entry">B1 入口</span><span id="center">B2 装配位</span><span id="exit">B3 出口</span><span id="holding">吸附到位</span></div>
+<p id="status"></p>
+</aside>
+</main>
+<script>
+if(location.protocol==='file:') document.getElementById('message').textContent='请通过项目的本地网页服务打开 pp-station.html。';
+</script>
+<script type="module">
+import './js/three.global.js';
+import { ComponentDefinition } from './js/config.js';
+import { PPStationInstance } from './js/components/pp-station.js';
+import { createPPView, stationStatus } from './js/pp-station3d.js';
+
+const $ = id => document.getElementById(id);
+async function start() {
+  const def = new ComponentDefinition(await (await fetch('./components/mechanical/pp_station.json')).json());
+  const station = new PPStationInstance(def,0);
+  const view = createPPView(document.querySelector('canvas'),window.THREE);
+  $('message').hidden = true;
+  $('home').onclick = () => view.reset();
+  $('top').onclick = () => view.reset(true);
+  let speed, ports, running, time;
+  const pn = {pressureOf: term => ports.has(term.id) ? 0.6 : 0};
+  const cycle = [
+    [3.15,'输送至挡停位',1000],
+    [0.7,'下降取件',0,'z_down'],
+    [0.4,'吸附嵌件',0,'vac'],
+    [0.7,'提升嵌件',0,'vac','z_up'],
+    [0.8,'移至装配位',0,'vac','x_out'],
+    [0.7,'下降安装',0,'vac','z_down'],
+    [0.4,'释放嵌件',0],
+    [0.7,'吸盘上升',0,'z_up'],
+    [0.7,'滑台回位',0,'x_in'],
+    [0.65,'挡停器放行',0,'release'],
+    [3.1,'输送成品',1000,'release'],
+  ];
+  let currentStep;
+  const speedButtons = document.querySelectorAll('[data-speed]');
+  const airButtons = document.querySelectorAll('[data-port]');
+  const lamps = document.querySelectorAll('.lamps span');
+  function controls() {
+    for (const b of speedButtons) b.setAttribute('aria-pressed',Number(b.dataset.speed)===speed);
+    for (const b of airButtons) b.setAttribute('aria-pressed',ports.has(b.dataset.port));
+    $('run').textContent = running ? '暂停' : time > 0 ? '继续运行' : '自动运行';
+    $('rpm').textContent = speed+' rpm';
+  }
+  function reset() {
+    station.params = def.defaultParams();
+    running = false;
+    currentStep = null;
+    time = speed = 0;
+    ports = new Set();
+    $('step').textContent = '待机';
+    controls();
+    display();
+  }
+  function manual() {
+    running = false;
+    time = 0;
+    $('step').textContent = '手动操作';
+  }
+  for (const b of speedButtons) b.onclick = () => {
+    manual();
+    speed = Number(b.dataset.speed);
+    controls();
+  };
+  for (const b of airButtons) b.onclick = () => {
+    manual();
+    const key = b.dataset.port, on = !ports.has(key);
+    for (const peer of b.parentElement.querySelectorAll('button')) ports.delete(peer.dataset.port);
+    if (on) ports.add(key);
+    controls();
+  };
+  $('run').onclick = () => {
+    if (!time && !running) reset();
+    running = !running;
+    currentStep = null;
+    if (!running) $('step').textContent = '已暂停';
+    controls();
+  };
+  $('reset').onclick = reset;
+  function display() {
+    const p = station.params;
+    view.update(p);
+    const pct = x => Math.round(x*100)+'%';
+    const coords = 'X '+pct(p.slide)+'　 Z '+pct(p.lift)+'　 工件 '+pct(p.part);
+    if ($('coords').textContent !== coords) $('coords').textContent = coords;
+    if ($('status').textContent !== stationStatus(p)) $('status').textContent = stationStatus(p);
+    for (const el of lamps) el.classList.toggle('on',p[el.id]);
+  }
+  function tick(dt) {
+    if (running) {
+      let t = time;
+      const step = cycle.find(([duration]) => (t -= duration) < 0);
+      if (!step) {
+        manual();
+        speed = 0;
+        ports.clear();
+        $('step').textContent = '循环完成';
+        controls();
+      } else {
+        if (currentStep !== step) {
+          currentStep = step;
+          $('step').textContent = step[1];
+          speed = step[2];
+          ports = new Set(step.slice(3));
+          controls();
+        }
+        time += dt;
+      }
+    }
+    if (running || !time) station.advance(pn,{dt},speed);
+  }
+  reset();
+  let last = performance.now();
+  function frame(now) {
+    let dt = Math.min((now-last)/1000,0.2);
+    last = now;
+    while (dt > 0) { tick(Math.min(dt,0.02)); dt -= 0.02; }
+    display();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+start().catch(error => { $('message').hidden=false; $('message').textContent='模型加载失败，请检查 WebGL 和本地服务。'+error.message; });
+</script>
+</body>
+</html>
+

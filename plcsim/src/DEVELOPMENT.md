@@ -7,9 +7,12 @@
 ```powershell
 .\plcsim\src\Build-PLCBridge.ps1 -BuildOnly
 .\tests\plcsim-status.ps1 -BridgePath .\plcsim\PLCBridge.exe
+.\tests\plcsim-origins.ps1 -BridgePath .\plcsim\PLCBridge.exe
 ```
 
 第一条命令生成 `plcsim\PLCBridge.exe`。第二条命令使用 PowerShell 7 和本机 V18、V20 程序集，离线检查嵌入资源、X1 地址解析和模式识别。只安装一个版本时可传 `-Versions 18` 或 `-Versions 20`。省略 `-BridgePath` 时检查项目根目录的发行文件。
+
+第三条命令用 PowerShell 7 在临时回环端口上验证编译后的 WebSocket 握手和旧版 HTTP 访问限制。测试不传 PLC 地址，不连接仿真器。在线站点只使用 WebSocket，旧版 HTTP 接口仍限本机来源。
 
 使用 `-Publish` 重新构建并同步到项目根目录。单独运行构建脚本、不加任何开关时，编译成功后会启动本地副本。更新前请退出正在占用目标文件的程序。
 

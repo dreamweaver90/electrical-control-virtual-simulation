@@ -21,7 +21,8 @@ public interface ISim {
 class LocalBridge {
     const string Host = "127.0.0.1:18117";
     const string Origin = "http://" + Host;
-    static readonly HashSet<string> Sites = new HashSet<string>(StringComparer.Ordinal) {
+    public const string OnlineOrigin = "https://leng1990.com";
+    static readonly HashSet<string> LocalSites = new HashSet<string>(StringComparer.Ordinal) {
         Origin, "http://127.0.0.1:8000", "http://127.0.0.1:8001",
         "http://localhost:8000", "http://localhost:8001"
     };
@@ -227,7 +228,8 @@ class LocalBridge {
 
     public static bool Upgrade(BridgeRequest req,System.Net.Sockets.TcpClient tcp) {
         string origin=req.Headers["Origin"];
-        if(req.Headers["Host"]!=Host || !Sites.Contains(origin)) {
+        // 只为指定 HTTPS 站点开放 WebSocket。旧版 HTTP 接口仍仅限本机网页。
+        if(req.Headers["Host"]!=Host || (origin!=OnlineOrigin && !LocalSites.Contains(origin))) {
             Reply(req,403,"{}");
             return false;
         }
@@ -291,7 +293,7 @@ class LocalBridge {
         if (r.HttpMethod == "GET") { Static(ctx, path); return; }
         string origin = r.Headers["Origin"];
         if ((path != "/api/plcsim" && path != "/api/plcsim/release" && path != "/api/plcsim/watch") ||
-            !Sites.Contains(origin)) { Reply(ctx,403,"{}"); return; }
+            !LocalSites.Contains(origin)) { Reply(ctx,403,"{}"); return; }
         if (origin != Origin) {
             var headers = ctx.ResponseHeaders;
             headers["Access-Control-Allow-Origin"] = origin;

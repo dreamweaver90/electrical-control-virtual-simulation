@@ -1,0 +1,286 @@
+{
+  "class": "PPStationInstance",
+  "category": "执行机构",
+  "id": "pp_station",
+  "name": "PP 提取安装站",
+  "description": "右键绑定输送带电机。X± 横移、Z± 升降、S 通气放行、V 真空吸取。可绑定气缸、工件位置、入口/装配/出口光电和吸附状态。点上料更换壳体。",
+  "tags": [
+    "MPS",
+    "PP",
+    "提取安装",
+    "传送带",
+    "输送带",
+    "3D",
+    "真空吸盘"
+  ],
+  "singleton": true,
+  "size": {
+    "width": 268,
+    "height": 200
+  },
+  "terminalHitRadius": 14,
+  "pneumatic": {
+    "cylinders": [
+      {
+        "id": "slide",
+        "label": "X 横移缸 · 1 到输送带",
+        "posKey": "slide",
+        "ports": [
+          {
+            "id": "x_out",
+            "target": 1
+          },
+          {
+            "id": "x_in",
+            "target": 0
+          }
+        ]
+      },
+      {
+        "id": "lift",
+        "label": "Z 升降缸 · 1 向下",
+        "posKey": "lift",
+        "ports": [
+          {
+            "id": "z_down",
+            "target": 1
+          },
+          {
+            "id": "z_up",
+            "target": 0
+          }
+        ]
+      },
+      {
+        "id": "gate",
+        "label": "S 挡停器 · 1 放行",
+        "posKey": "gate",
+        "ports": [
+          {
+            "id": "release",
+            "target": 1
+          }
+        ],
+        "noAirTarget": 0
+      }
+    ]
+  },
+  "params": [
+    {
+      "id": "beltMotor",
+      "label": "输送带电机",
+      "type": "bind",
+      "allow": [
+        "speed"
+      ],
+      "adjustable": true
+    },
+    {
+      "id": "travelTime",
+      "label": "输送时间 @1000 rpm",
+      "type": "number",
+      "unit": "s",
+      "min": 1,
+      "max": 120,
+      "step": 0.5,
+      "default": 6,
+      "adjustable": true
+    },
+    {
+      "id": "strokeTime",
+      "label": "气缸行程时间",
+      "type": "number",
+      "unit": "s",
+      "min": 0.2,
+      "max": 10,
+      "step": 0.1,
+      "default": 0.6,
+      "adjustable": true
+    },
+    {
+      "id": "slide",
+      "type": "number",
+      "default": 0,
+      "display": {
+        "x": 43,
+        "y": 115,
+        "fontSize": 13,
+        "color": "#80cbff",
+        "prefix": "X ",
+        "scale": 100,
+        "suffix": "%"
+      }
+    },
+    {
+      "id": "lift",
+      "type": "number",
+      "default": 0,
+      "display": {
+        "x": 123,
+        "y": 115,
+        "fontSize": 13,
+        "color": "#6de6cf",
+        "prefix": "Z ",
+        "scale": 100,
+        "suffix": "%"
+      }
+    },
+    {
+      "id": "gate",
+      "type": "number",
+      "default": 0
+    },
+    {
+      "id": "part",
+      "type": "number",
+      "default": 0,
+      "display": {
+        "x": 211,
+        "y": 115,
+        "fontSize": 13,
+        "color": "#ffd28b",
+        "prefix": "工件 ",
+        "scale": 100,
+        "suffix": "%"
+      }
+    },
+    {
+      "id": "phase",
+      "type": "number",
+      "default": 0
+    },
+    {
+      "id": "vacuum",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "holding",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "installed",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "dropped",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "entry",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "id": "center",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "exit",
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "image": [
+    {
+      "id": "default",
+      "x": 0,
+      "y": 0,
+      "string": "<div><svg xmlns='http://www.w3.org/2000/svg' width='268' height='200' viewBox='0 0 268 200' font-family='Microsoft YaHei,sans-serif' font-weight='bold' text-anchor='middle'><rect x='1' y='1' width='266' height='198' rx='12' fill='#e2eaf1' stroke='#8aa0b5'/><rect x='6' y='6' width='256' height='126' rx='8' fill='#152c40'/><text x='19' y='31' text-anchor='start' font-size='16' fill='#fff'>PP  提取安装站</text><rect x='162' y='13' width='44' height='31' rx='6' fill='#375068'/><text x='184' y='34' font-size='14' fill='#fff'>上料</text><rect x='212' y='13' width='42' height='31' rx='6' fill='#087ad6'/><text x='233' y='35' font-size='18' fill='white'>3D</text><g stroke='#a0bacc' stroke-width='2' fill='#32475a'><rect x='20' y='84' width='228' height='14' rx='7'/><circle cx='28' cy='91' r='4'/><circle cx='240' cy='91' r='4'/></g><g fill='#a9c5d8' font-size='11'><text x='34' y='64'>B1</text><text x='134' y='64'>B2</text><text x='234' y='64'>B3</text></g><g data-bind='case'><rect x='25' y='70' width='18' height='13' rx='2' fill='#ff594c'/><path d='M26 72h16' stroke='#ffb3a1'/></g><rect data-bind='stop' x='147' y='68' width='4' height='15' rx='1' fill='#fdba4a'/><g transform='translate(24 174)'><text y='-20' font-size='14' fill='#264261'>X+</text><circle r='14' fill='#8094aa'/><circle r='11' fill='#1073b8' stroke='#daeeff' stroke-width='2'/><circle r='7' fill='#182b3d'/></g><g transform='translate(68 174)'><text y='-20' font-size='14' fill='#264261'>X−</text><circle r='14' fill='#8094aa'/><circle r='11' fill='#1073b8' stroke='#daeeff' stroke-width='2'/><circle r='7' fill='#182b3d'/></g><g transform='translate(112 174)'><text y='-20' font-size='14' fill='#264261'>Z+</text><circle r='14' fill='#8094aa'/><circle r='11' fill='#1073b8' stroke='#daeeff' stroke-width='2'/><circle r='7' fill='#182b3d'/></g><g transform='translate(156 174)'><text y='-20' font-size='14' fill='#264261'>Z−</text><circle r='14' fill='#8094aa'/><circle r='11' fill='#1073b8' stroke='#daeeff' stroke-width='2'/><circle r='7' fill='#182b3d'/></g><g transform='translate(200 174)'><text y='-20' font-size='14' fill='#264261'>S</text><circle r='14' fill='#8094aa'/><circle r='11' fill='#1073b8' stroke='#daeeff' stroke-width='2'/><circle r='7' fill='#182b3d'/></g><g transform='translate(244 174)'><text y='-20' font-size='14' fill='#264261'>V</text><circle r='14' fill='#8094aa'/><circle r='11' fill='#1073b8' stroke='#daeeff' stroke-width='2'/><circle r='7' fill='#182b3d'/></g></svg></div>",
+      "anims": {
+        "case": {
+          "source": "part",
+          "map": {
+            "min": 0,
+            "max": 1
+          },
+          "move": {
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              200,
+              0
+            ]
+          }
+        },
+        "stop": {
+          "source": "gate",
+          "map": {
+            "min": 0,
+            "max": 1
+          },
+          "move": {
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              20
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "zones": [
+    {
+      "id": "load",
+      "action": "load",
+      "x": 184,
+      "y": 29,
+      "r": 21,
+      "tips": "更换壳体并补充嵌件，不改变气缸位置"
+    },
+    {
+      "id": "view3d",
+      "action": "view3d",
+      "x": 233,
+      "y": 29,
+      "r": 21,
+      "tips": "打开/关闭 PP 站 3D 视图"
+    }
+  ],
+  "terminals": {
+    "pneumatic": {
+      "pins": {
+        "x_out": {
+          "x": 24,
+          "y": 174,
+          "tip": "X+ 横移伸出 · 到输送带"
+        },
+        "x_in": {
+          "x": 68,
+          "y": 174,
+          "tip": "X− 横移缩回 · 到料槽"
+        },
+        "z_down": {
+          "x": 112,
+          "y": 174,
+          "tip": "Z+ 升降伸出 · 吸盘下降"
+        },
+        "z_up": {
+          "x": 156,
+          "y": 174,
+          "tip": "Z− 升降缩回 · 吸盘上升"
+        },
+        "release": {
+          "x": 200,
+          "y": 174,
+          "tip": "S 挡停器通气放行，断气挡停"
+        },
+        "vac": {
+          "x": 244,
+          "y": 174,
+          "tip": "V 真空发生器 · 通气吸取，断气释放"
+        }
+      }
+    }
+  }
+}

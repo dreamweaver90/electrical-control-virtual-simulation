@@ -160,7 +160,11 @@ export class PlcInstance extends PowerSupplyBase {
       e.stopPropagation();
       if (!this.powered) return;
       if (this.link.connected) this.link.release();
-      else this.link.connect();
+      else {
+        this.link.connect();
+        // 在本次点击内发起连接，让浏览器能直接询问本机网络访问权限。
+        this.link.update(this.powered, this.params, this.di, this.ai);
+      }
       this.refreshDisplay();
     });
     card.appendChild(button);
@@ -186,7 +190,7 @@ export class PlcInstance extends PowerSupplyBase {
       this.pin['ai' + i].tip = a + ' · 模拟输入 / 2M' + (this.powered
         ? ' · ' + this.volts[i].toFixed(2) + ' V · 原始值 ' + this.ai[i] : '');
     });
-    button.textContent = this.link.connected ? '已连接' : '连接';
+    button.textContent = this.link.connected ? '已连接' : this.link.connecting ? '连接中…' : '连接';
     button.disabled = !this.powered || this.link.connecting;
     button.style.cursor = button.disabled ? 'default' : 'pointer';
     button.style.background = !this.powered ? '#71818a' : this.link.connected ? '#23734e' : '#006b72';

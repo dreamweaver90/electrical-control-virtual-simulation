@@ -8,9 +8,9 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 
 [assembly: AssemblyTitle("PLCBridge - S7-PLCSIM V16 / V18 / V20")]
-[assembly: AssemblyVersion("1.4.1.0")]
+[assembly: AssemblyVersion("1.5.0.0")]
 static class Program {
-    const string Title = "PLCBridge · PLCSIM V16 / V18 / V20";
+    const string Title = "PLCBridge 1.5 · PLCSIM V16 / V18 / V20";
     public static string LogFile { get; private set; }
 
     [DllImport("user32.dll", CharSet=CharSet.Unicode)]
@@ -111,6 +111,7 @@ static class Program {
             Application.EnableVisualStyles();
             using(var menu=new ContextMenuStrip())
             using(var icon=new NotifyIcon { Text=Title+" · 运行中", Icon=SystemIcons.Application, ContextMenuStrip=menu }) {
+                menu.Items.Add("打开在线仿真（leng1990.com）",null,(s,e)=>Process.Start(LocalBridge.OnlineOrigin+"/"));
                 if(root!=null) {
                     menu.Items.Add("打开仿真系统",null,(s,e)=>Process.Start("http://127.0.0.1:18117/"));
                 }

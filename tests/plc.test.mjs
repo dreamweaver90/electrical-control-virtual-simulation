@@ -146,6 +146,77 @@ function fakeBridge(t,origin='http://127.0.0.1:8001') {
   return sockets;
 }
 
+test('在线站点仅在点击后访问本机通信桥，I/O 不发往网站', t => {
+  const { plc, main, dq, p, minus, plus, run } = rig(t);
+  const sockets = fakeBridge(t, 'https://leng1990.com');
+  const scan = () => run(...main, ...dq, [minus, p.diM], [plus, p.i0]);
+  scan();
+  assert.equal(sockets.length, 0);
+  plc.link.connect();
+  scan();
+  assert.equal(sockets.length, 1);
+  const ws = sockets[0];
+  assert.equal(ws.url.href, 'ws://127.0.0.1:18117/api/plcsim/ws?ip=192.168.0.1&i=0&q=0&a=64');
+  ws.open();
+  assert.deepEqual(ws.sent, ['1,0,0']);
+  ws.receive({q:1,run:true});
+  scan();
+  assert.equal(plc.driven, 1);
+  assert.equal(plc.link.running, true);
+  plc.link.release();
+  assert.equal(plc.driven, 0);
+});
+
+test('仅接受指定 HTTPS 来源，拒绝其他端口、子域名和相似域名', t => {
+  const sockets = fakeBridge(t);
+  for (const origin of ['http://leng1990.com', 'https://leng1990.com:8001',
+    'https://a.leng1990.com', 'https://leng1990.com.example.org', 'null']) {
+    globalThis.location.origin = origin;
+    const link = new PlcsimLink();
+    link.connect();
+    link.update(true, {}, 0, [0, 0]);
+    assert.equal(link.connecting, false, origin);
+    assert.equal(sockets.length, 0);
+  }
+});
+
+test('在线联机区分浏览器阻止与通信程序不可达，权限结果不覆盖新连接', async t => {
+  const { plc } = rig(t), sockets = fakeBridge(t, 'https://leng1990.com');
+  const saved = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  t.after(() => {
+    if (saved) Object.defineProperty(globalThis, 'navigator', saved);
+    else delete globalThis.navigator;
+  });
+  let state = 'denied';
+  const permissions = { async query({name}) {
+    if (name === 'loopback-network') throw new TypeError('unsupported');
+    return {state};
+  } };
+  Object.defineProperty(globalThis, 'navigator', {value:{permissions}, configurable:true});
+  const start = () => {
+    plc.link.connect();
+    plc.link.update(true, plc.params, 0, [0,0]);
+    return sockets.at(-1);
+  };
+  const first = start();
+  const denied = first.onerror();
+  first.onclose?.({code:1006});
+  await denied;
+  assert.match(plc.link.status, /浏览器已阻止/);
+  state = 'granted';
+  await start().onerror();
+  assert.match(plc.link.status, /PLCBridge 1\.5/);
+  state = 'denied';
+  const pending = start().onerror();
+  plc.link.release();
+  const retry = start();
+  retry.open();
+  retry.receive({q:0, run:true});
+  await pending;
+  assert.equal(plc.link.status, '已连接');
+  plc.link.release();
+});
+
 test('WebSocket 断电后迟到的响应失效，异常数据或连接关闭清零', t => {
   const {plc,main,dq,run}=rig(t), sockets=fakeBridge(t,'http://127.0.0.1:18117');
   const scan=()=>run(...main,...dq);

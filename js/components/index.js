@@ -46,6 +46,7 @@ import { MagneticSensorInstance } from './magnetic-sensor.js';
 import { LimitSwitchInstance } from './limit-switch.js';
 import { FuseInstance } from './fuse.js';
 import { SlideTableInstance } from './slide-table.js';
+import { PPStationInstance } from './pp-station.js';
 import { capabilityViolations } from './capabilities.js';
 
 /* ================================================================
@@ -62,6 +63,7 @@ const CLASS_MAP = {
   LimitSwitchInstance,
   FuseInstance,
   SlideTableInstance,
+  PPStationInstance,
 };
 
 export class ComponentFactory {
