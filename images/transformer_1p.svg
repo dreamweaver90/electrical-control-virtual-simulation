@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="300" viewBox="0 0 320 300" font-family="Arial,Microsoft YaHei,sans-serif" text-anchor="middle">
+  <title>单相控制变压器，上端输入，下端输出</title>
+  <defs>
+    <linearGradient id="steel" x2=".1" y2="1">
+      <stop stop-color="#4f626b"/><stop offset=".22" stop-color="#99b0be"/>
+      <stop offset=".54" stop-color="#ecf4f6"/><stop offset=".72" stop-color="#889ba5"/><stop offset="1" stop-color="#485d6b"/>
+    </linearGradient>
+    <linearGradient id="zinc">
+      <stop stop-color="#617888"/><stop offset=".09" stop-color="#d9eaf1"/><stop offset=".32" stop-color="#91a3ac"/>
+      <stop offset=".67" stop-color="#5b727d"/><stop offset=".91" stop-color="#e0eced"/><stop offset="1" stop-color="#637985"/>
+    </linearGradient>
+    <linearGradient id="core" x2="1" y2=".08">
+      <stop stop-color="#32383e"/><stop offset=".15" stop-color="#20262c"/><stop offset=".53" stop-color="#0b1015"/>
+      <stop offset=".82" stop-color="#121921"/><stop offset="1" stop-color="#27333e"/>
+    </linearGradient>
+    <pattern id="laminations" width="48" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H48M0 2.5H48M0 4.5H48M0 6.5H48" stroke="#000" opacity=".56" stroke-width=".7"/>
+      <path d="M0 1.2H48M0 3.2H48M0 7.2H48" stroke="#93a6b4" opacity=".14" stroke-width=".6"/>
+    </pattern>
+    <linearGradient id="resin">
+      <stop stop-color="#862222"/><stop offset=".08" stop-color="#d2423f"/><stop offset=".21" stop-color="#eb5651"/>
+      <stop offset=".35" stop-color="#a02123"/><stop offset=".65" stop-color="#871d21"/>
+      <stop offset=".86" stop-color="#cd3836"/><stop offset="1" stop-color="#76161b"/>
+    </linearGradient>
+    <linearGradient id="redFace" x1=".3" y1="0" x2=".65" y2="1">
+      <stop stop-color="#ab332f"/><stop offset=".23" stop-color="#d4574c"/><stop offset=".73" stop-color="#bd3d38"/>
+      <stop offset="1" stop-color="#ea6f5e"/>
+    </linearGradient>
+    <linearGradient id="moulding">
+      <stop stop-color="#050608"/><stop offset=".055" stop-color="#36373b"/><stop offset=".09" stop-color="#19181b"/>
+      <stop offset=".9" stop-color="#0b0d0f"/><stop offset=".96" stop-color="#292f35"/><stop offset="1" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="0" y1="1" x2=".9" y2=".1">
+      <stop stop-color="#232c38"/><stop offset=".54" stop-color="#303b48"/><stop offset="1" stop-color="#222e3a"/>
+    </linearGradient>
+    <linearGradient id="copper" x1=".05" y1=".93" x2=".96" y2=".12">
+      <stop stop-color="#7c3518"/><stop offset=".2" stop-color="#c4642b"/>
+      <stop offset=".48" stop-color="#ffad58"/><stop offset=".7" stop-color="#b65622"/>
+      <stop offset="1" stop-color="#723116"/>
+    </linearGradient>
+    <g id="bolt">
+      <circle r="11" fill="#617480"/>
+      <circle r="10" fill="url(#steel)" stroke="#cddbe1"/>
+      <path d="M-8 0L-4-7H4L8 0L4 7H-4Z" fill="url(#zinc)" stroke="#40535f"/>
+      <circle r="4" fill="#41505b" stroke="#f3f6f8" stroke-width=".7"/>
+      <circle r="2.8" fill="url(#steel)"/>
+    </g>
+    <g id="screw">
+      <circle r="8.1" fill="#6a191a" stroke="#ee8477" stroke-width=".8"/>
+      <circle r="6.75" fill="#180d0f"/>
+      <circle r="5.35" fill="url(#steel)" stroke="#292324"/>
+      <path d="M-3.7 0H3.7M0-3.7V3.7" transform="rotate(30)" stroke="#292123" stroke-width="2.1"/>
+    </g>
+
+    <!-- 铜线沿绕组转角排列，只从骨架的弧形开口露出。 -->
+    <g id="turn" fill="none">
+      <path d="M79 65Q79 25 121 25" stroke="#4d1c0b" stroke-width="3.4"/>
+      <path d="M79 65Q79 25 121 25" stroke="url(#copper)" stroke-width="2.6"/>
+      <path d="M78.6 65Q78.6 24.6 121 24.6" stroke="#ffe0a5" stroke-width=".65" opacity=".84"/>
+    </g>
+    <path id="opening" d="M80 62Q80 26 116 26V46Q100 46 100 62Z"/>
+    <clipPath id="window"><use href="#opening"/></clipPath>
+    <g id="coilCorner">
+      <use href="#opening" fill="#44140e" stroke="#8d211d" stroke-width="3"/>
+      <g clip-path="url(#window)">
+        <use href="#turn"/><use href="#turn" x="3" y="3"/>
+        <use href="#turn" x="6" y="6"/><use href="#turn" x="9" y="9"/>
+        <use href="#turn" x="12" y="12"/><use href="#turn" x="15" y="15"/>
+        <use href="#turn" x="18" y="18"/><use href="#turn" x="21" y="21"/>
+      </g>
+      <path d="M78 62Q78 24 116 24M102 62Q102 48 116 48" fill="none" stroke="#ff8a7c" stroke-width="1.5" opacity=".8"/>
+      <path d="M74 62Q74 20 116 20" fill="none" stroke="#922321" stroke-width="1.2"/>
+    </g>
+
+    <!-- 上下两端共用同一组安装板、绕组骨架和端子座。 -->
+    <g id="end">
+      <path d="M43 77V22Q43 17 48 17H272Q277 17 277 22V77Z
+        M52 29a4.5 4.5 0 0 1 9 0V43a4.5 4.5 0 0 1-9 0Z
+        M259 29a4.5 4.5 0 0 1 9 0V43a4.5 4.5 0 0 1-9 0Z"
+        fill-rule="evenodd" fill="url(#zinc)" stroke="#6e8491"/>
+      <path d="M46 19H274" stroke="#fff" opacity=".65"/>
+      <path d="M68 78V53Q68 11 109 11H211Q252 11 252 53V78Z" fill="url(#resin)" stroke="#8a2021" stroke-width="1.5"/>
+      <path d="M71 54Q71 14 110 14H210Q249 14 249 54" fill="none" stroke="#ff9a88" stroke-width="1.6" opacity=".65"/>
+      <use href="#coilCorner"/>
+      <use href="#coilCorner" transform="translate(320 0) scale(-1 1)"/>
+      <path d="M16 80V58Q16 53 21 53H65V61H255V53H299Q304 53 304 58V80Z"
+        fill="url(#zinc)" stroke="#657780"/>
+      <path d="M46 62H274V79H46Z" fill="url(#steel)"/>
+      <path d="M47 63H273" stroke="#ecf4f8" stroke-width="1.5"/>
+      <use href="#bolt" x="32" y="65"/><use href="#bolt" x="288" y="65"/>
+
+      <rect x="120" y="5" width="80" height="69" rx="4" fill="url(#moulding)" stroke="#111417"/>
+      <rect x="124" y="9.5" width="72" height="29" rx="2" fill="url(#redFace)" stroke="#70201e"/>
+      <path d="M126 11H194M126 37H194" stroke="#ff9b88" opacity=".7"/>
+      <path d="M160 11V36" stroke="#8e231e"/><path d="M161 11V36" stroke="#ea7664"/>
+      <path d="M126 41H194V60H126Z" fill="url(#resin)"/>
+      <path d="M129 43H191M129 58H191" stroke="#ef6c5d" opacity=".6"/>
+      <path d="M123 62H197V74H123Z" fill="#202429"/>
+      <use href="#screw" x="135" y="24"/><use href="#screw" x="185" y="24"/>
+    </g>
+  </defs>
+
+  <use href="#end"/>
+  <use href="#end" transform="translate(0 300) scale(1 -1)"/>
+  <g fill="#fff6f1" font-size="9.5" font-weight="bold">
+    <text x="151" y="27">P1</text><text x="169" y="27">P2</text>
+    <text x="151" y="279">S1</text><text x="169" y="279">S2</text>
+  </g>
+
+  <!-- 完整的矩形叠片铁芯 -->
+  <rect x="5" y="73" width="310" height="154" rx="3" fill="url(#core)" stroke="#090d10" stroke-width="1.6"/>
+  <rect x="6" y="74" width="308" height="152" rx="2" fill="url(#laminations)"/>
+  <path d="M9 75H311M9 225H311" stroke="#82909b" opacity=".45"/>
+  <path d="M7 77V223M313 77V223" stroke="#52606a" opacity=".52"/>
+  <path d="M7 81H313M7 219H313" stroke="#020507" opacity=".74" stroke-width="1.6"/>
+
+  <!-- 三行铭牌：输入、名称、输出 -->
+  <rect x="83" y="97" width="156" height="110" rx="3" fill="#050709" opacity=".68"/>
+  <rect x="82" y="96" width="156" height="108" rx="3" fill="url(#plate)" stroke="#566673"/>
+  <path d="M84 133H236V167H84Z" fill="#19242e"/>
+  <path d="M89 133H231M89 167H231" stroke="#a9b8c2" stroke-width=".85"/>
+  <g fill="#e6edf1" font-size="14" font-weight="bold">
+    <text x="127" y="121">输入</text><text x="127" y="189">输出</text>
+  </g>
+</svg>

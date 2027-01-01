@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="450" viewBox="0 0 250 450" font-family="Arial,Microsoft YaHei,sans-serif" text-anchor="middle">
+<title>按钮模块</title>
+<defs>
+  <linearGradient id="metal" x2="0" y2="1">
+    <stop stop-color="#f6fafc"/><stop offset=".45" stop-color="#adbac4"/><stop offset="1" stop-color="#7a8994"/>
+  </linearGradient>
+  <linearGradient id="cap" x2=".12" y2="1">
+    <stop stop-color="#49d892"/><stop offset=".52" stop-color="#10ac6d"/><stop offset="1" stop-color="#067145"/>
+  </linearGradient>
+  <g id="jack">
+    <circle r="7.6" fill="currentColor" stroke="#26323a" stroke-width="1"/>
+    <circle r="5.3" fill="url(#metal)"/><circle r="3.9" fill="#14202b"/>
+  </g>
+  <g id="row">
+    <g stroke="#334352" stroke-width="1.5" fill="none">
+      <path d="M22 0H49M49 0L69 -8M73 0H98"/>
+      <circle cx="49" r="2.7" fill="white"/><circle cx="73" r="2.7" fill="white"/>
+      <path d="M132 0H215"/>
+    </g>
+    <use href="#jack" x="15" color="#147456"/>
+    <g transform="translate(115 0)">
+      <circle r="17" stroke="#273643" stroke-width="1.2" fill="url(#metal)"/>
+      <circle r="14.4" fill="#1c252c"/>
+      <circle r="12.5" fill="url(#cap)"/>
+      <path d="M-8-7Q-3-12 4-10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+  </g>
+</defs>
+<rect x="1" y="1" width="248" height="448" rx="7" fill="#f6f8fa" stroke="#9eabb5" stroke-width="1.5"/>
+<path d="M2 24V9Q2 2 9 2H241Q248 2 248 9V24Z" fill="#2b4052"/>
+<text x="125" y="18" font-size="13" font-weight="bold" letter-spacing="1" fill="#fff">按钮模块</text>
+<path d="M215 64V226H15" fill="none" stroke="#334352" stroke-width="1.5"/>
+<use href="#jack" x="15" y="226" color="#384959"/>
+<text x="48" y="219" fill="#243849" font-size="12" font-weight="bold">COM</text>
+  <use href="#row" y="64"/>
+  <use href="#row" y="108"/>
+  <use href="#row" y="152"/>
+  <use href="#row" y="196"/>
+  <use href="#row" y="288"/><use href="#jack" x="215" y="288" color="#384959"/>
+  <use href="#row" y="332"/><use href="#jack" x="215" y="332" color="#384959"/>
+  <use href="#row" y="376"/><use href="#jack" x="215" y="376" color="#384959"/>
+  <use href="#row" y="420"/><use href="#jack" x="215" y="420" color="#384959"/>
+</svg>

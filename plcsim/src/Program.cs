@@ -7,10 +7,10 @@ using System.Threading;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("PLCBridge - S7-PLCSIM V16 / V18 / V20")]
-[assembly: AssemblyVersion("1.5.0.0")]
+[assembly: AssemblyTitle("PLCBridge - S7-PLCSIM")]
+[assembly: AssemblyVersion("1.7.0.0")]
 static class Program {
-    const string Title = "PLCBridge 1.5 · PLCSIM V16 / V18 / V20";
+    const string Title = "PLCBridge 1.7";
     public static string LogFile { get; private set; }
 
     [DllImport("user32.dll", CharSet=CharSet.Unicode)]
@@ -26,8 +26,9 @@ static class Program {
             var data=Path.Combine(Environment.GetFolderPath(
                 Environment.SpecialFolder.LocalApplicationData), "WebPlcsim16");
             Directory.CreateDirectory(data);
-            var path=Path.Combine(data,"PLCBridge.log");
-            File.AppendAllText(path,DateTime.Now+" Starting "+Application.ExecutablePath+Environment.NewLine);
+            // Keep old logs untouched, but don't show historical I/O in the new log.
+            var path=Path.Combine(data,"Connections.log");
+            File.AppendAllText(path,"",System.Text.Encoding.UTF8);
             LogFile=path;
         } catch (UnauthorizedAccessException) { }
           catch (System.Security.SecurityException) { }
@@ -40,7 +41,7 @@ static class Program {
         var message="通信程序启动失败。\n"+cause.Message;
         if(LogFile!=null) {
             try {
-                File.AppendAllText(LogFile,DateTime.Now+" "+ex+Environment.NewLine);
+                File.AppendAllText(LogFile,DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff  ")+"启动失败  "+cause.Message+Environment.NewLine);
                 message+="\n日志："+LogFile;
             } catch (IOException) { }
               catch (UnauthorizedAccessException) { }
@@ -89,6 +90,40 @@ static class Program {
                File.Exists(Path.Combine(path,"js","plcsim-link.js"));
     }
 
+    static void ViewLog() {
+        if(LogFile==null) {
+            ShowNotice("无法写入本机用户目录，本次运行没有保存连接日志。",true);
+            return;
+        }
+        try {
+            Process.Start(Path.Combine(Environment.SystemDirectory,"notepad.exe"),"\""+LogFile+"\"");
+        } catch(Exception ex) {
+            ShowNotice("无法打开连接日志。\n"+LogFile+"\n"+ex.Message,true);
+        }
+    }
+
+    static void RefreshConnections(ContextMenuStrip menu) {
+        // The separator and the two commands stay in place across openings.
+        while(!(menu.Items[0] is ToolStripSeparator)) {
+            var item=menu.Items[0];
+            menu.Items.RemoveAt(0);
+            item.Dispose();
+        }
+        string[] rows=LocalBridge.Connections();
+        if(rows.Length==0) rows=new[]{"未连接 PLCSIM"};
+        for(int i=0;i<rows.Length;i++)
+            menu.Items.Insert(i,new ToolStripMenuItem(rows[i]) { Enabled=false });
+    }
+
+    static ContextMenuStrip CreateMenu() {
+        var menu=new ContextMenuStrip { ShowImageMargin=false };
+        menu.Items.Add(new ToolStripSeparator());
+        menu.Items.Add("查看日志",null,(s,e)=>ViewLog());
+        menu.Items.Add("退出通信程序",null,(s,e)=>Application.Exit());
+        menu.Opening+=(s,e)=>RefreshConnections(menu);
+        return menu;
+    }
+
     static void Run() {
         var dir=new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);
         string root=IsSite(dir.FullName) ? dir.FullName : null;
@@ -109,15 +144,9 @@ static class Program {
         LocalBridge.Start(root);
         try {
             Application.EnableVisualStyles();
-            using(var menu=new ContextMenuStrip())
-            using(var icon=new NotifyIcon { Text=Title+" · 运行中", Icon=SystemIcons.Application, ContextMenuStrip=menu }) {
-                menu.Items.Add("打开在线仿真（leng1990.com）",null,(s,e)=>Process.Start(LocalBridge.OnlineOrigin+"/"));
-                if(root!=null) {
-                    menu.Items.Add("打开仿真系统",null,(s,e)=>Process.Start("http://127.0.0.1:18117/"));
-                }
-                if(LogFile!=null)
-                    menu.Items.Add("查看通信日志",null,(s,e)=>Process.Start("notepad.exe","\""+LogFile+"\""));
-                menu.Items.Add("退出通信程序",null,(s,e)=>Application.Exit());
+            using(var menu=CreateMenu())
+            using(var image=Icon.ExtractAssociatedIcon(Application.ExecutablePath))
+            using(var icon=new NotifyIcon { Text=Title+" · 运行中", Icon=image, ContextMenuStrip=menu }) {
                 icon.Visible=true;
                 Application.Run();
                 icon.Visible=false;

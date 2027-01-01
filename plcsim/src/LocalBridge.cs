@@ -1,9 +1,8 @@
-// S7-PLCSIM V16 (WCF), V18 and V20 (local gRPC). No S7 network connection and no operation for setting outputs.
+// S7-PLCSIM V16/V17 (WCF), V18 and V20 (local gRPC). No S7 network connection and no operation for setting outputs.
 using System;
 using System.IO;
 using System.Diagnostics;
 using System.Linq;
-using System.Management;
 using System.Net;
 using System.Threading;
 using System.ServiceModel;
@@ -18,10 +17,10 @@ public interface ISim {
     [OperationContract] List<SetValueResult> SetValues(ProcessValue[] values);
 }
 
-class LocalBridge {
+partial class LocalBridge {
     const string Host = "127.0.0.1:18117";
     const string Origin = "http://" + Host;
-    public const string OnlineOrigin = "https://leng1990.com";
+    const string OnlineOrigin = "https://leng1990.com";
     static readonly HashSet<string> LocalSites = new HashSet<string>(StringComparer.Ordinal) {
         Origin, "http://127.0.0.1:8000", "http://127.0.0.1:8001",
         "http://localhost:8000", "http://localhost:8001"
@@ -37,12 +36,13 @@ class LocalBridge {
 
     // 每次显式连接建立一个新会话。普通扫描只检查所有权，不重新匹配或抢占。
     readonly string ip;
-    readonly int diStart, dqStart, aiStart;
+    readonly int version;
+    int diStart, dqStart, aiStart;
     readonly string runtime;
     volatile string owner;
     BridgeRequest watcher;
     long expires;
-    string previous;
+    volatile bool simulatorConnected;
     int previousDI=-1, previousAI0, previousAI1;
     long refreshInputs;
     ChannelFactory<ISim> factory;
@@ -50,10 +50,18 @@ class LocalBridge {
     ModernRuntime modern;
     bool warning;
     volatile int runFlag=-1;
-    V16Status status16;
+    V16Status compactStatus;
 
-    LocalBridge(string address, string id, int i, int q, int a) {
-        ip=address; runtime=id; diStart=i; dqStart=q; aiStart=a;
+    LocalBridge(string address, string id, int version) {
+        ip=address; runtime=id; this.version=version;
+    }
+
+    string Label { get { return "PLCSIM V"+version+"："+ip; } }
+
+    // Take a snapshot only when the menu opens. No simulator calls on the UI thread.
+    public static string[] Connections() {
+        return devices.Where(d=>d.simulatorConnected)
+            .Select(d=>d.Label+(d.owner==null ? "    等待连接" : "    已联机")).ToArray();
     }
 
     public static void Log(string message) {
@@ -62,8 +70,8 @@ class LocalBridge {
         try {
             lock (LogLock) {
                 var info = new FileInfo(path);
-                if (info.Exists && info.Length > 2000000) File.WriteAllText(path, "");
-                File.AppendAllText(path, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff ") + message + Environment.NewLine);
+                if (info.Exists && info.Length > 2000000) File.WriteAllText(path, "", Encoding.UTF8);
+                File.AppendAllText(path, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff  ") + message + Environment.NewLine, Encoding.UTF8);
             }
         } catch (UnauthorizedAccessException) { }
           catch (System.Security.SecurityException) { }
@@ -76,7 +84,8 @@ class LocalBridge {
         server = new LoopbackHttp(new Uri(Origin), Dispatch);
         server.Start();
         timer = new Timer(CheckLeases, null, 100, 100);
-        Log("Listening "+Origin+" V16/18/20 WebSocket + HTTP");
+        Log("PLCBridge 已启动");
+        StartDiscovery();
     }
 
     static bool restricted;
@@ -87,16 +96,14 @@ class LocalBridge {
         stopping=true;
         if(timer!=null) timer.Dispose();
         server.Stop();
-        lock (Bindings) foreach(var d in devices) lock(d) if(d.owner!=null) d.Release();
+        StopDiscovery();
+        Log("PLCBridge 已退出");
     }
-
-    sealed class StatusUnavailableException : IOException { }
 
     static void Dispatch(BridgeRequest ctx) {
         try { Handle(ctx); }
-        catch(StatusUnavailableException) { if(!ctx.Replied) Reply(ctx,412,"{}"); }
         catch (Exception ex) {
-            Log(ex.GetBaseException().Message);
+            Log("网页连接异常  "+ex.GetBaseException().GetType().Name);
             if (!ctx.Replied) Reply(ctx,503,"{}");
         }
     }
@@ -110,66 +117,12 @@ class LocalBridge {
         }
     }
 
-    // 按进程创建时间从新到旧，只读取已安装的本机仿真器，匹配前不写入。
-    static string FindRuntime(string address,out bool running,out ModernRuntime modern,out V16Status state16) {
-        state16=null;
-        bool unavailable=false;
-        running=false;
-        modern=null;
-        Exception failure=null;
-        using(var query=new ManagementObjectSearcher(
-            "SELECT ProcessId, ParentProcessId, CreationDate, ExecutablePath, CommandLine FROM Win32_Process WHERE Name='Siemens.Simatic.PlcSim.VplcHost.exe' OR Name='Siemens.Simatic.PlcSim.VplcHost64.exe'"))
-        using(var processes=query.Get()) {
-            var candidates=processes.Cast<ManagementObject>().Select(p=> {
-                using(p) return new {
-                    Path=(string)p["ExecutablePath"], Args=(string)p["CommandLine"] ?? "",
-                    Pid=Convert.ToInt32(p["ProcessId"]), Parent=Convert.ToInt32(p["ParentProcessId"]),
-                    Created=(string)p["CreationDate"]
-                };
-            }).OrderByDescending(p=>p.Created).ToArray();
-            foreach(var p in candidates) {
-                if(String.IsNullOrEmpty(p.Path)) continue;
-                try {
-                    int version=ModernRuntime.InstalledVersion(p.Path);
-                    if(version==16) {
-                        var match=Regex.Match(p.Args,@"/PLCSIM_Runtime/([a-fA-F0-9-]{36})/");
-                        Guid id;
-                        if(!Guid.TryParse(match.Groups[1].Value,out id) || id==Guid.Empty)continue;
-                        running=true;
-                        V16Status status;
-                        try { status=new V16Status(p.Parent,p.Pid,Path.GetDirectoryName(p.Path)); }
-                        catch(Exception ex) {
-                            Log("V16 status "+ex.GetBaseException().Message);
-                            unavailable=true;
-                            continue;
-                        }
-                        Log("V16 X1 "+(status.Address ?? "unavailable")+" "+id);
-                        if(status.Address==address) { state16=status; return id.ToString(); }
-                        if(status.Address==null) unavailable=true;
-                        status.Dispose();
-                    } else if(version==18 || version==20) {
-                        running=true;
-                        var runtime=new ModernRuntime(p.Pid,p.Path);
-                        string key="V"+(FileVersionInfo.GetVersionInfo(p.Path).FileMajorPart/100)+"-"+p.Pid+"-"+p.Created;
-                        Log(key+" X1 "+runtime.Address);
-                        if(runtime.Address==address) { modern=runtime; return key; }
-                        runtime.Dispose();
-                    }
-                } catch(Exception ex) { failure=ex; Log("PLCSIM "+p.Pid+" "+ex.Message); }
-            }
-        }
-        if(unavailable) throw new StatusUnavailableException();
-        if(failure!=null) throw new IOException("PLCSIM discovery failed",failure);
-        return null;
-    }
-
     void OpenRuntime(string id) {
         var binding = new NetNamedPipeBinding {
             OpenTimeout = TimeSpan.FromMilliseconds(500), SendTimeout = TimeSpan.FromMilliseconds(500)
         };
         factory = new ChannelFactory<ISim>(binding,
             new EndpointAddress("net.pipe://"+Environment.MachineName+"/PLCSIM_Runtime/"+id+"/Service"));
-        Log("PLCSIM V16 " + id + " " + ip);
     }
 
     static bool ValidConfig(System.Collections.Specialized.NameValueCollection args,out int i,out int q,out int a) {
@@ -193,37 +146,48 @@ class LocalBridge {
             int.TryParse(v[2],out ai1) && ai1>=0 && ai1<=27648;
     }
 
-    // Called with Bindings held. Probe before takeover so an invalid or
-    // cancelled new connection cannot interrupt an existing controller.
-    static LocalBridge Probe(string ip,int i,int q,int a,out int error) {
-        bool running;
-        ModernRuntime modern;
-        V16Status state16;
-        string id=FindRuntime(ip,out running,out modern,out state16);
-        error=0;
-        if(id==null) {
-            error=running ? 423 : restricted ? 502 : 424;
-            return null;
+    // A click only selects an already-open simulator. During startup, allow the
+    // independent discovery loop to finish one pass without blocking other IPs.
+    static LocalBridge SelectDevice(string ip,out int error) {
+        long until=Clock.ElapsedMilliseconds+3500;
+        int pass=discoveryPass;
+        while(!stopping) {
+            var match=devices.FirstOrDefault(d=>d.simulatorConnected && d.ip==ip);
+            if(match!=null) { error=0; return match; }
+            int wait=(int)(until-Clock.ElapsedMilliseconds);
+            if(wait<=0 || discoveryPass!=pass) break;
+            Monitor.Wait(Bindings,wait);
         }
-        var device=new LocalBridge(ip,id,i,q,a) { status16=state16, modern=modern };
-        try {
-            if(modern==null) device.OpenRuntime(id);
-            device.ReadQ();
-            return device;
-        } catch { device.Disconnect(); throw; }
+        error=stopping ? 503 : discoveryError!=0 ? discoveryError :
+            devices.Any(d=>d.simulatorConnected) ? 423 : restricted ? 502 : 424;
+        Log("网页 PLC 连接失败  "+ip+"  "+(error==423 ? "未匹配到 X1 地址" :
+            error==502 ? "进程访问受限" : error==412 ? "仿真器状态不可用" :
+            error==424 ? "未检测到受支持的 PLCSIM" : "仿真器暂不可用"));
+        return null;
     }
 
-    void Claim(string client,string origin,bool socket) {
-        foreach(var d in devices.Where(x=>x.ip==ip || x.runtime==runtime)) lock(d) {
-            if(d.owner==null) continue;
-            if(d.runtime!=runtime || d.diStart!=diStart || d.aiStart!=aiStart) d.Release();
-            else { d.NotifyLoss(); d.Disconnect(); }
-            Log(ip+" Takeover");
+    // Called under Bindings. Read-only validation must precede any takeover.
+    void Claim(string client,string origin,bool socket,int i,int q,int a) {
+        lock(this) {
+            if(!simulatorConnected || stopping) throw new IOException("PLCSIM unavailable");
+            try { CheckStatus(); }
+            catch { Disconnect(); throw; }
+            ReadQ(q);
+            foreach(var d in devices.Where(x=>x.ip==ip && x.owner!=null)) lock(d) {
+                if(d.owner==null) continue;
+                // The same input range is handed directly to its new owner without a zero pulse.
+                bool reset=d!=this || diStart!=i || aiStart!=a;
+                d.Release(reset);
+                Log("网页 PLC 接管  "+Label);
+            }
+            if(!simulatorConnected || stopping) throw new IOException("PLCSIM unavailable");
+            diStart=i; dqStart=q; aiStart=a;
+            previousDI=-1;
+            warning=false;
+            owner=client;
+            expires=socket ? long.MaxValue : Clock.ElapsedMilliseconds+1000;
+            Log("网页 PLC 已连接  "+Label+"  网页来源 "+origin);
         }
-        owner=client;
-        expires=socket ? long.MaxValue : Clock.ElapsedMilliseconds+1000;
-        devices=devices.Where(d=>d.owner!=null).Concat(new[]{this}).ToArray();
-        Log(ip+" Connected "+origin+(socket ? " WebSocket" : " HTTP"));
     }
 
     public static bool Upgrade(BridgeRequest req,System.Net.Sockets.TcpClient tcp) {
@@ -244,7 +208,7 @@ class LocalBridge {
             if(data==null || !ParseInputs(data,out di,out ai0,out ai1)) { peer.Close(4400); return true; }
             lock(Bindings) {
                 if(stopping) return true;
-                device=Probe(req.QueryString["ip"],i,q,a,out error);
+                device=SelectDevice(req.QueryString["ip"],out error);
                 if(device==null) { peer.Close(4000+error); return true; }
                 // During a cold start the user may release a button or close the tab.
                 // Only keep the latest complete sample before the first write.
@@ -254,7 +218,7 @@ class LocalBridge {
                     if(!ParseInputs(latest,out di,out ai0,out ai1)) { peer.Close(4400); return true; }
                 }
                 if(stopping) return true;
-                device.Claim(client,origin,true);
+                device.Claim(client,origin,true,i,q,a);
             }
             string previousReply=null;
             bool sync=true;
@@ -262,7 +226,7 @@ class LocalBridge {
                 long start=Clock.ElapsedMilliseconds;
                 string reply;
                 lock(device) {
-                    if(device.owner!=client) { peer.Close(4409); return true; }
+                    if(device.owner!=client) { peer.Close(device.simulatorConnected ? 4409 : 4503); return true; }
                     reply=device.ExchangeIO(di,ai0,ai1);
                 }
                 if(sync || reply!=previousReply) peer.Send(reply);
@@ -273,13 +237,11 @@ class LocalBridge {
                 sync=data!=null;
                 if(sync && !ParseInputs(data,out di,out ai0,out ai1)) { peer.Close(4400); return true; }
             }
-        } catch(StatusUnavailableException) { peer.Close(4412); }
-          catch(EndOfStreamException) { }
-          catch(Exception ex) { Log("WebSocket "+ex.GetBaseException().Message); peer.Close(4503); }
+        } catch(EndOfStreamException) { }
+          catch(Exception ex) { Log("网页连接异常  "+(device==null ? "" : device.Label+"  ")+ex.GetBaseException().GetType().Name); peer.Close(4503); }
         finally {
             if(device!=null) lock(device) {
                 if(device.owner==client) device.Release();
-                else if(device.owner==null && (device.factory!=null || device.modern!=null)) device.Disconnect();
             }
             peer.Close(1000);
         }
@@ -347,11 +309,11 @@ class LocalBridge {
               lock (Bindings) {
                 lock(PendingLock) if(stopping || !pending.Contains(client)) { Reply(ctx,409,"{}"); return; }
                 int error;
-                device=Probe(ip,i,q,a,out error);
+                device=SelectDevice(ip,out error);
                 if(device==null) { Reply(ctx,error,"{}"); return; }
                 lock(PendingLock) {
-                    if(stopping || !pending.Contains(client)) { device.Disconnect(); Reply(ctx,409,"{}"); return; }
-                    device.Claim(client,origin,false);
+                    if(stopping || !pending.Contains(client)) { Reply(ctx,409,"{}"); return; }
+                    device.Claim(client,origin,false,i,q,a);
                 }
               }
             } finally { lock(PendingLock) pending.Remove(client); }
@@ -372,9 +334,10 @@ class LocalBridge {
     }
 
     string ExchangeIO(int di,int ai0,int ai1) {
+        if(!simulatorConnected || owner==null) throw new InvalidOperationException("No web session");
         int q;
         try {
-            if(status16!=null) runFlag=status16.Poll();
+            if(compactStatus!=null) runFlag=compactStatus.Poll();
             // Send edges immediately. Refresh held inputs after a CPU restart or
             // external changes without writing identical data on all 50 scans/s.
             long now=Clock.ElapsedMilliseconds;
@@ -383,36 +346,37 @@ class LocalBridge {
                 previousDI=di; previousAI0=ai0; previousAI1=ai1;
                 refreshInputs=now+250;
             }
-            q = ReadQ();
-        } catch { Release(); throw; }
+            q = ReadQ(dqStart);
+        } catch { Disconnect(); throw; }
         int flag=runFlag;
         string run=flag<0 ? "null" : flag==1 ? "true" : "false";
-        string state = ip+" RUN="+run+" I="+di+" AI="+ai0+","+ai1+" Q="+q;
-        if (state != previous) { Log(state); previous=state; }
         return "{\"q\":"+q+",\"run\":"+run+",\"inputWarning\":"+(warning?"true":"false")+"}";
     }
 
     void Disconnect() {
-        if(status16!=null) status16.Dispose();
-        status16=null;
+        if(owner!=null) Release(false);
+        if(simulatorConnected) {
+            simulatorConnected=false;
+            Log("仿真器已断开  "+Label);
+        }
+        if(compactStatus!=null) compactStatus.Dispose();
+        compactStatus=null;
         if(modern!=null) modern.Dispose();
         modern=null;
-        if (channel != null) ((IClientChannel)channel).Abort();
+        if (channel is IClientChannel) ((IClientChannel)channel).Abort();
         channel = null;
         if (factory != null) factory.Abort();
         factory = null;
-        owner = null;
-        previous = null;
     }
 
-    int ReadQ() {
+    int ReadQ(int offset) {
         if(modern!=null) {
-            var reply=modern.Call(dqStart.ToString()).Split(' ');
+            var reply=modern.Call(offset.ToString()).Split(' ');
             runFlag=int.Parse(reply[1]);
             return int.Parse(reply[0]);
         }
         if (channel == null) channel = factory.CreateChannel();
-        var bytes = channel.ReadOutput((ulong)dqStart,2);
+        var bytes = channel.ReadOutput((ulong)offset,2);
         if (bytes == null || bytes.Length != 2) throw new IOException("Missing Q image");
         return bytes[0] | ((bytes[1] & 3) << 8);
     }
@@ -426,7 +390,7 @@ class LocalBridge {
         };
     }
 
-    string[] WriteV16(int di,int ai0,int ai1) {
+    string[] WriteCompact(int di,int ai0,int ai1) {
         if (channel == null) channel = factory.CreateChannel();
         // DI bit 0 = IBn.0; analog words are S7 big-endian.
         var result = channel.SetValues(new[] {
@@ -437,16 +401,14 @@ class LocalBridge {
     }
 
     void WriteI(int di,int ai0,int ai1) {
-        var statuses=modern==null ? WriteV16(di,ai0,ai1)
+        var statuses=modern==null ? WriteCompact(di,ai0,ai1)
             : modern.Call(String.Join(" ",new[]{diStart,aiStart,di,ai0,ai1})).Split(',');
         if(statuses.Length!=3) throw new IOException("Missing I status");
         if (statuses.Any(s=>s!="Success" && s!="AddressOutOfRange"))
             throw new IOException("SetValues: " + string.Join(",",statuses));
         // V16 can return AddressOutOfRange even when the program sees the input.
         // Do not infer successful input writes from the output read.
-        bool warn = statuses.Any(s=>s!="Success");
-        if (warning!=warn || previous==null) Log(ip+" SetValues: " + string.Join(",",statuses));
-        warning = warn;
+        warning = statuses.Any(s=>s!="Success");
     }
 
     void NotifyLoss() {
@@ -458,11 +420,21 @@ class LocalBridge {
         catch (ObjectDisposedException) { }
     }
 
-    void Release() {
+    // Only a page that actually wrote inputs may reset them, exactly once.
+    // Idle monitoring, simulator loss and address changes never write inputs.
+    void Release(bool reset=true) {
+        if(owner==null) return;
+        owner=null;
         NotifyLoss();
-        try { WriteI(0,0,0); Log(ip+" Released, requested zero inputs"); }
-        catch (Exception ex) { Log(ex.Message); }
-        finally { Disconnect(); }
+        Log("网页 PLC 已断开  "+Label);
+        if(reset && previousDI>=0) {
+            try { WriteI(0,0,0); }
+            catch (Exception ex) {
+                Log("断开网页时仿真器无响应  "+Label+"  "+ex.GetBaseException().GetType().Name);
+                Disconnect();
+            }
+        }
+        previousDI=-1;
     }
 
     static void Static(BridgeRequest ctx,string path) {

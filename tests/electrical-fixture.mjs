@@ -29,7 +29,7 @@ export function setup(t) {
   }
   const ac = add('ac_power_380v_3phase'), ps = add('smps_24_28v');
   function scan(...pairs) {
-    G.wiring.wires = new Map(pairs.map(([a, b], id) => [id, { t1: a, t2: b }]));
+    G.wiring.wires = new Map(pairs.map(([a, b], id) => [id, { t1: a, t2: b, media: a.type }]));
     invalidateGraphCache();
     for (let i = 0; i < 6; i++) engine._tick();
     return G.solveResult;

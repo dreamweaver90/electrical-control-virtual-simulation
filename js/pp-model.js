@@ -1,8 +1,5 @@
-// PP 提取安装站，单位 mm。Y 向上，输送沿 X，横移沿 Z。
-// 机械尺寸和放行阈值同时供扫描和视图使用。
-export const conveyor = Object.freeze({
-  travel: 312, radius: 20, stopWidth: 6, releaseAt: 0.8,
-});
+// 提取安装单元，单位 mm。Y 向上，输送沿 X，横移沿 Z。
+import { beams, bin, capSeat, conveyor } from './pp-physics.js';
 
 // 同一刚体内重复的紧固件和型材合并为实例，运动只更新刚体变换。
 export function buildPPModel(T, scene) {
@@ -51,6 +48,11 @@ export function buildPPModel(T, scene) {
   function tube(g, color, r, points) {
     const path = new T.CatmullRomCurve3(points.map(a => new V(...a)));
     return mesh(g, new T.TubeGeometry(path, 32, r, 8), mat(color), 0, 0, 0);
+  }
+  function fitting(g,x,y,z,axis='z') {
+    cyl(g,trim,x,y,z,5.1,6,axis,6);
+    cyl(g,black,x,y,z,4.4,9,axis);
+    cyl(g,blue,x,y,z,3.7,11,axis);
   }
   function plate(g, text, x, y, z, w, h, bg = '#126ca9') {
     const canvas = document.createElement('canvas');
@@ -102,9 +104,14 @@ export function buildPPModel(T, scene) {
     const roll = group(belt, '滚筒', x, 69, 0);
     rollers.push(roll);
     cyl(roll, black, 0, 0, 0, 17, 48, 'z', 48);
-    cyl(roll, trim, 0, 0, 0, 12, 73, 'z');
-    cyl(roll, light, 0, 0, 0, 7, 76, 'z', 6);
-    box(roll, dark, 0, 0, 38, 10, 2, 1);
+    // 只有导轨内的滚筒随带面转动，外侧轴承座和紧固件固定在机架上。
+    const mount = group(belt, '固定轴端', x, 69, 0);
+    for (const side of [-1,1]) {
+      if (side < 0 && x > 0) continue; // 驱动端接减速机
+      cyl(mount, trim, 0, 0, side*34.5, 12, 4, 'z');
+      cyl(mount, light, 0, 0, side*37, 7, 2, 'z', 6);
+      cyl(mount, dark, 0, 0, side*38, 3, 0.5, 'z', 6);
+    }
   }
   const guides = group(belt, '输送导轨');
   for (const s of [-1, 1]) {
@@ -117,7 +124,7 @@ export function buildPPModel(T, scene) {
     }
     for (const x of [-105, 105]) box(guides, light, x, 95, s*24, 170, 5, 4);
   }
-  plate(belt, 'PP   /   CONVEYOR', -65, 65, 34.2, 72, 13);
+  plate(belt, '提取安装单元', -65, 65, 34.2, 72, 13);
   box(belt, trim, 185, 69, -52, 44, 47, 36);
   cyl(belt, dark, 185, 69, -73, 19, 8, 'z');
   cyl(belt, alu, 185, 69, -113, 17, 74, 'z');
@@ -126,15 +133,47 @@ export function buildPPModel(T, scene) {
   box(belt, blue, 185, 86, -122, 23, 12, 26);
   tube(base, black, 2.2, [[185,90,-71],[193,89,-99],[190,16,-119],[142,9,-118]]);
 
-  // 三只光电开关及前侧单作用挡停器。
-  const lamps = [-travel/2, 0, travel/2].map((x, i) => {
-    const g = group(belt, 'B' + (i+1), x, 0, -39);
-    box(g, dark, 0, 83, 0, 15, 48, 10);
-    box(g, blue, 0, 99, 0, 14, 19, 13);
-    cyl(g, red, 0, 100, 7, 4, 2, 'z');
-    plate(g, 'B'+(i+1), 0, 89, 7, 13, 7, '#20303a');
-    tube(g, black, 1.4, [[0,76,-4],[8,52,-15],[0,7,-23],[30,4,-29]]);
-    return mesh(g, new T.BoxGeometry(10, 2.5, 8), new T.MeshBasicMaterial(), 0, 109, 0);
+  // 光电开关朝向带面，发射与接收镜头夹在 Y=100 的检测线两侧。
+  const rounded = (w,h,r,d) => {
+    const a = w/2, b = h/2, s = new T.Shape();
+    s.moveTo(-a+r,-b);
+    s.lineTo(a-r,-b); s.quadraticCurveTo(a,-b,a,-b+r);
+    s.lineTo(a,b-r); s.quadraticCurveTo(a,b,a-r,b);
+    s.lineTo(-a+r,b); s.quadraticCurveTo(-a,b,-a,b-r);
+    s.lineTo(-a,-b+r); s.quadraticCurveTo(-a,-b,-a+r,-b);
+    return new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:5});
+  };
+  const shellGeo = rounded(22,36,3,11), windowGeo = rounded(20,27.5,2.3,0.65);
+  const lampGeo = new T.SphereGeometry(1.65,16,10);
+  const green = new T.MeshBasicMaterial({color:0x40ff85});
+  const lamps = beams.map(({x}, i) => {
+    const g = group(belt, 'B' + (i+1), x, 0, -46);
+    box(g, trim, 0, 76, -7, 22, 21, 3);
+    box(g, trim, 0, 66, 1, 22, 3, 22);
+    mesh(g,shellGeo,mat(0x17191e),0,97,-5.5);
+    mesh(g,windowGeo,mat(0x76111a),0,100.5,5.5);
+    box(g,0x470a10,0,85,5.88,6,10,0.6);
+    box(g,0x350610,0,100,6.2,6.4,9,0.5);
+    for (const side of [-1,1]) {
+      const y = 100+side*4;
+      cyl(g,0x220611,0,y,6.5,3.1,1,'z');
+      cyl(g,side>0?0xd6221a:0x600710,0,y,7.1,2.35,0.65,'z');
+      cyl(g,0xff9384,-0.7,y+0.8,7.46,0.48,0.2,'z');
+      cyl(g,light,side*6.7,83,5.95,2.45,1,'z');
+      cyl(g,black,side*6.7,83,6.55,1.55,0.5,'z',6);
+      for (const y1 of [95,98,101,104]) box(g,0xad2b29,side*7,y1,6.2,2.6,0.8,0.23);
+      cyl(g,black,side*6,111.5,6.25,2.2,0.7,'z');
+    }
+    plate(g,'B'+(i+1),0,90,6.4,10,5.5,'#29121a');
+    cyl(g,black,0,76.5,0,2.7,5);
+    tube(g,black,1.4,[[0,74,0],[0,71,-4],[6,69,-14],[8,52,-18],[0,7,-23],[30,4,-29]]);
+    const out = new T.MeshBasicMaterial();
+    for (const [side,led] of [[-1,out],[1,green]]) {
+      mesh(g,lampGeo,led,side*6,111.5,6.6).scale.z=0.6;
+      // 上沿的导光条便于俯视时分辨两盏灯。
+      mesh(g,new T.BoxGeometry(4,0.75,4),led,side*6,115.1,2.6);
+    }
+    return out;
   });
   // 以带中心为伸出端。挡块下沿 Y=100，越过 Y=97.5 的导轨，左面与装配位壳体相切。
   const stop = group(base, '挡停器', radius + stopWidth/2, 0, belt.position.z);
@@ -151,7 +190,20 @@ export function buildPPModel(T, scene) {
   const rod = mesh(stop, new T.CylinderGeometry(3,3,1,32), mat(light), 0, axisY, 0);
   rod.name = '挡停杆';
   rod.rotation.x = pi/2;
-  tube(base, hoseBlue, 2, [[34,103,144],[60,97,149],[82,12,148],[100,7,105],[104,5,-74]]);
+  fitting(stop,14,103,80,'x');
+  tube(base, hoseBlue, 2, [[42.5,103,144],[60,99,149],[77,19,147],[98,6,106],
+    [103,5,20],[116,8,-7],[122,72,-21],[110,121,-32],[110,121,-45]]);
+
+  const tray = group(scene,'接料箱');
+  bin.forEach(([x,y,z,w,h,d],i) => {
+    box(tray,i ? 0x196a98 : 0x264c65,x,y,z,w,h,d);
+    if (i) box(tray,0x3b9bcb,x,y+h/2,z,w+2,3,d+2);
+  });
+  for (const x of [221,339]) for (const z of [0,128]) {
+    if (x>230) box(tray,trim,x,-15.5,z,18,31,15);
+  }
+  for (const x of [220,238,322,340]) box(tray,0x18517a,x,26,141,4,48,3);
+  plate(tray,'OUT',280,30,140.5,56,18,'#133f62');
 
   // 嵌件料道，末端嵌件与装配面等高。
   const feeder = group(base, '斜料槽', 0, 0, -51);
@@ -170,25 +222,52 @@ export function buildPPModel(T, scene) {
   box(feeder, alu, 0, 109, 0, 43, 8, 44);
   for (const z of [-20,20]) box(feeder, trim, 0, 117, z, 43, 10, 5);
   box(feeder, dark, 19, 117, 0, 5, 10, 41);
-  function insert(g, x, y) {
-    cyl(g, 0x0681b7, x, y+3, 0, 16, 6);
-    cyl(g, light, x, y+6.1, 0, 13, 0.3);
-    cyl(g, 0x19415b, x, y+6.3, 0, 10, 0.3);
-    box(g, light, x, y+6.5, 0, 13, 0.3, 1.4);
+  // 绕 Y 轴旋转空壳截面，保留底板、内壁及深 4 mm 的装盖止口。
+  const shell = new T.Group(), lid = new T.Group();
+  shell.name = '空心壳体';
+  lid.name = '盖子';
+  function lathe(g,color,profile,origin) {
+    const points = profile.map(([r,y]) => new T.Vector2(r,y-origin));
+    mesh(g,new T.LatheGeometry(points,64),mat(color),0,0,0);
   }
-  for (let i = 0; i < 4; i++) insert(chute, -18-i*36, 0.5);
-  const disc = group(scene, '活动嵌件');
-  insert(disc, 0, 0);
-  const part = group(scene, '工件壳体', -travel/2, 86, belt.position.z);
-  cyl(part, red, 0, 13.5, 0, radius, 27, 'y', 64);
-  cyl(part, 0x90231c, 0, 4, 0, 20.1, 2, 'y', 64);
-  cyl(part, dark, 0, 27, 0, 16, 0.25);
-  const rim = new T.Shape();
-  rim.absarc(0, 0, radius, 0, 2*pi);
-  const hole = new T.Path();
-  hole.absarc(0, 0, 16.5, 0, 2*pi, true);
-  rim.holes.push(hole);
-  mesh(part, new T.ExtrudeGeometry(rim, {depth: 4, bevelEnabled: false}), mat(red), 0, 31, 0).rotation.x = pi/2;
+  lathe(shell,red,[[0,0],[19,0],[radius,1],[20,3],[19.6,3.5],[19.6,5],[20,5.5],
+    [20,30],[19,31],[16.6,31],[16.6,27],[14,27],[14,4],[13,3],[0,3]],15.5);
+  lathe(lid,0x0087bb,[[0,0],[15.3,0],[16,0.7],[16,5.5],[15.5,6],[0,6]],3);
+  mesh(lid,new T.CylinderGeometry(13,13,0.3,48),mat(light),0,3.1,0);
+  mesh(lid,new T.CylinderGeometry(10,10,0.3,48),mat(0x19415b),0,3.3,0);
+  mesh(lid,new T.BoxGeometry(13,0.2,1.4),mat(light),0,3.5,0);
+  const fitted = lid.clone();
+  fitted.position.y = 14.5;
+  shell.add(fitted);
+  // 复用网格与材质，离开带面后使用刚体的四元数姿态。
+  const pool = {shell:[],cap:[]};
+  function syncParts(p) {
+    const used = {shell:0,cap:0};
+    function show(kind,x,y,z,installed=false,q=null,angle=0) {
+      const n = used[kind]++;
+      let g = pool[kind][n];
+      if (!g) {
+        g = (kind==='cap' ? lid : shell).clone();
+        pool[kind].push(g);
+        scene.add(g);
+      }
+      g.visible = true;
+      g.position.set(x,y,z);
+      if (q) g.quaternion.fromArray(q);
+      else g.rotation.set(0,0,angle);
+      if (kind==='shell') g.getObjectByName('盖子').visible = installed;
+    }
+    for (const part of p.line) show('shell',part.x,101.5,64,part.installed);
+    for (let i=0;i<p.stock;i++) {
+      const seat = capSeat(i,p.remaining);
+      show('cap',seat.x,seat.y,seat.z,false,null,seat.angle);
+    }
+    if (p.holding) show('cap',0,172+lift.position.y,slide.position.z);
+    for (const b of p.loose) show(b.kind,b.x,b.y,b.z,b.installed,b.q);
+    for (const kind of ['shell','cap']) {
+      for (let i=used[kind];i<pool[kind].length;i++) pool[kind][i].visible = false;
+    }
+  }
 
   // 立柱、阀岛、导向轴、移动滑座。
   box(base, trim, 61, 6, -88, 85, 12, 95);
@@ -206,11 +285,29 @@ export function buildPPModel(T, scene) {
     box(base, light, 103, y, -77, 45, 18, 47);
     box(base, dark, 128, y, -77, 14, 18, 46);
     box(base, blue, 126, y, -53, 9, 9, 3);
-    for (const x of [93,110]) {
-      cyl(base, black, x, y, -51, 5, 7, 'z');
-      cyl(base, blue, x, y, -47, 4, 2, 'z');
-    }
-    tube(base, hoseBlue, 2.1, [[110,y,-46],[114,y,-25],[147,y-10,-34],[151,38,-45],[128+i*6,5,-92]]);
+    for (const x of i<2 ? [110] : [93,110]) fitting(base,x,y,-50);
+    if (i<2) plate(base,i===0?'V':'S',93,y,-53,14,11);
+    cyl(base,0xffbc39,134,y,-54,1.6,2,'z');
+  }
+  // V：阀岛单管供气 → 文丘里真空发生器 → 吸盘软管。
+  // 后置 L 形支架留出立柱与接头的装拆间隙，真空管从立柱后侧引出。
+  const venturiZ = -136;
+  box(base,trim,100,158,-119,31,36,6);
+  box(base,light,100,176,-135,43,6,38);
+  for (const x of [91,109]) bolt(base,x,151,-122,'z');
+  box(base,trim,100,189,venturiZ,40,20,28);
+  box(base,blue,100,189,venturiZ-15,33,17,4);
+  const backLabel = group(base,'真空发生器',100,189,venturiZ-17.2);
+  backLabel.rotation.y = pi;
+  plate(backLabel,'VAC',0,0,0,24,10);
+  fitting(base,122,189,venturiZ,'x');
+  fitting(base,78,189,venturiZ,'x');
+  cyl(base,0xc49d65,110,204,venturiZ-1,4,13);
+  tube(base,hoseBlue,2,[[110,101,-44.5],[139,97,-17],[165,121,-34],[157,177,-124],[127.5,189,venturiZ]]);
+  // X：缸体固定，两个工作口分别接前、后端盖。
+  for (const [x,z] of [[93,-109],[110,70]]) {
+    fitting(base,69,239,z,'x');
+    tube(base,hoseBlue,2,[[x,161,-44.5],[x+5,165,-21],[x+14,209,-15],[94,231,z],[74.5,239,z]]);
   }
   box(base, alu, 49, 240, -19, 34, 46, 212);
   box(base, blue, 49, 263, -19, 26, 2, 188);
@@ -223,6 +320,7 @@ export function buildPPModel(T, scene) {
   plate(base, 'X', 49, 241, 94.2, 22, 17);
   for (const x of [37,61]) for (const y of [224,256]) bolt(base, x, y, 94, 'z');
   const slide = group(base, 'X 横移滑台');
+  for (const y of [216,269]) fitting(slide,-21,y,-7,'x');
   box(slide, trim, 20, 240, 0, 21, 50, 43);
   box(slide, alu, 0, 242, 0, 36, 66, 36);
   for (const y of [211,275]) box(slide, dark, 0, y, 0, 38, 9, 38);
@@ -244,16 +342,21 @@ export function buildPPModel(T, scene) {
   cyl(lift, dark, -13, 191, 0, 3.6, 20, 'x');
   // 软管在固定端和滑台之间弯曲。更新已有顶点，避免每帧分配几何和 GPU 缓冲区。
   const hoses = [0,1,2].map(i => {
-    const start = new V(57+i*8, 254, -112+i*11);
-    const end = new V();
-    const curve = new T.CubicBezierCurve3(start, new V(46,376,-165+i*21), new V(), end);
+    // 两根 Z 缸管从阀岛绕过横梁，真空管从发生器跟随升降端。
+    const path = i===2
+      ? [[72.5,189,venturiZ],[48,191,-139],[-6,213,-148],[-85,259,-94]]
+      : [[93+17*i,141,-44.5],[103+24*i,146,-12],[130+16*i,231,-48],
+         [85+16*i,300,-89],[-10,344+19*i,-73],[-63-12*i,324+18*i,-36]];
+    const points = path.map(a=>new V(...a));
+    const bend = new V(), end = new V();
+    const curve = new T.CatmullRomCurve3([...points,bend,end]);
     const geometry = new T.TubeGeometry(curve, 32, 2.3, 8);
     const hose = mesh(base, geometry, mat(i === 1 ? black : hoseBlue), 0,0,0);
     hose.frustumCulled = false;
     return () => {
-      end.set(i === 2 ? -23 : -17, i === 2 ? lift.position.y+191 : 215+i*55, slide.position.z+i*5-10);
-      if (i === 2) end.z = slide.position.z;
-      curve.v2.set(-96+i*10, i===2 ? 256 : 360, end.z+26);
+      if (i===2) end.set(-23,lift.position.y+191,slide.position.z);
+      else end.set(-26.5,216+i*53,slide.position.z-7);
+      bend.set(-65-i*6,end.y+20,end.z-10);
       curve.updateArcLengths();
       const {normals,binormals} = curve.computeFrenetFrames(32, false);
       const {position,normal} = geometry.attributes;
@@ -294,14 +397,9 @@ export function buildPPModel(T, scene) {
     const tip = head.position.z + halfDepth;
     rod.scale.y = gland - tip;
     rod.position.z = (gland + tip)/2;
-    part.position.x = (p.part-0.5)*travel;
+    syncParts(p);
     stripes.position.x = ((p.phase*travel)%26+26)%26;
     rollers.forEach(r => r.rotation.z = -p.phase*6*pi);
-    disc.visible = !p.dropped;
-    if (p.holding) disc.position.set(0,168.5+lift.position.y,slide.position.z);
-    else if (p.installed) disc.position.set(part.position.x,113,64);
-    else disc.position.set(0,113,-51);
-    [p.entry,p.center,p.exit].forEach((lit,i) => lamps[i].material.color.setHex(lit ? 0x45ff89 : 0x334652));
+    [p.entry,p.center,p.exit].forEach((lit,i) => lamps[i].color.setHex(lit ? 0xff3320 : 0x291317));
   };
 }
-

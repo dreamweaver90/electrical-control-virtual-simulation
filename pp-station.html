@@ -3,29 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PP 提取安装站 · 试运行</title>
+<title>提取安装单元 · 试运行</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#edf2f6;color:#192f42;font:14px "Microsoft YaHei",sans-serif}
 header,section,.row,footer,.bar{display:flex;align-items:center;justify-content:space-between}
-header{padding:18px 3vw;background:#142b40;color:white}
-h1{font-size:19px;margin:0}h1 b{font:800 21px Arial;color:#64c9ff;margin-right:15px}
+header{padding:15px 3vw;background:#142b40;color:white}
+h1{font-size:19px;margin:0}
 a{color:#c1e5fc;text-decoration:none;font-size:13px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 328px;max-width:1550px;margin:auto;padding:2vw;gap:16px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 336px;max-width:1550px;margin:auto;padding:1.4vw;gap:16px}
 article,aside{border:1px solid #d3dfe7;border-radius:14px;background:white;overflow:hidden}
 article{position:relative;background:radial-gradient(#fff,#e0eaf2);display:flex;flex-direction:column}
 section,footer{padding:16px 20px;gap:8px;flex-wrap:wrap;font-size:13px;color:#54697d}
 section strong{color:#136098;font-size:16px}
 .stage{flex:1;position:relative;min-height:360px}
 canvas{width:100%;height:100%;display:block;position:absolute;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
-aside{padding:23px}
+aside{padding:18px 22px}
 h2{font-size:15px;margin:0 0 14px}
 .bar{gap:9px}button{font:inherit;font-weight:600;border:none;color:#27455e;padding:9px 14px;border-radius:7px;background:#e6edf3;cursor:pointer}
 button:hover{filter:brightness(.94)}button[aria-pressed=true],#run{background:#066eb6;color:#fff}
 #run{flex:1;padding:12px}
 .row{margin:12px 0;gap:7px}.row span{margin-right:auto}.row button{min-width:66px;font-size:13px}
 #motor button{flex:1}
-hr{border:none;border-top:1px solid #e1e8ee;margin:22px 0}
+hr{border:none;border-top:1px solid #e1e8ee;margin:15px 0}
+#pressure{display:block;padding:9px 15px;background:#132d41;color:#8edeff;border-radius:7px;font:600 21px monospace}
+#pressure:before{content:"吸盘表压";color:white;font:13px sans-serif;margin-right:30px}
+#feed,#refill{flex:1;font-size:13px}
+#status{min-height:20px;margin-top:10px}
 .lamps{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px;font-size:13px}
 .lamps span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#cdd9e3;margin-right:8px}
 .lamps span.on:before{background:#05bc83;box-shadow:0 0 0 3px #dbf7eb}
@@ -36,17 +40,19 @@ p{font-size:12px;line-height:1.8;margin:14px 0 0;color:#5b7184}
 </style>
 </head>
 <body>
-<header><h1><b>PP</b>提取安装站</h1><a href="./index.html">打开接线仿真系统 ↗</a></header>
+<header><h1>提取安装单元</h1><a href="./index.html">打开接线仿真系统 ↗</a></header>
 <main>
 <article>
 <section><strong id="step">待机</strong><div class="bar"><button id="home">复位视角</button><button id="top">俯视</button></div></section>
-<div class="stage"><canvas aria-label="可旋转的 PP 站三维模型"></canvas><div id="message">正在加载模型…</div></div>
+<div class="stage"><canvas aria-label="可旋转的提取安装单元三维模型"></canvas><div id="message">正在加载模型…</div></div>
 <footer><span>拖动旋转 · 滚轮缩放</span><output id="coords"></output></footer>
 </article>
 <aside>
 <h2>独立试运行</h2>
-<div class="bar"><button id="run">自动运行</button><button id="reset">复位上料</button></div>
-<p>试运行使用模拟转速与气压。手动操作会接管当前动作，不影响接线盘。</p>
+<div class="bar"><button id="run">自动运行</button><button id="reset">重置</button></div>
+<p>自动运行一次装配。手动控制使用模拟电机和气源，点击已选气口可断气。</p>
+<div class="row"><button id="feed">上料脉冲 +24 V</button><button id="refill">补充盖子</button></div>
+<div class="bar"><span id="stock"></span><span id="count"></span></div>
 <hr>
 <div class="row"><h2 style="margin:0">输送带</h2><output id="rpm"></output></div>
 <div class="row" id="motor"><button data-speed="-1000">反转</button><button data-speed="0">停止</button><button data-speed="1000">正转</button></div>
@@ -57,8 +63,9 @@ p{font-size:12px;line-height:1.8;margin:14px 0 0;color:#5b7184}
 <div class="row"><span>S 挡停器</span><button data-port="release">放行</button></div>
 <div class="row"><span>V 真空</span><button data-port="vac">吸取</button></div>
 <hr>
-<h2>检测信号</h2>
-<div class="lamps"><span id="entry">B1 入口</span><span id="center">B2 装配位</span><span id="exit">B3 出口</span><span id="holding">吸附到位</span></div>
+<output id="pressure"></output>
+<h2 style="margin-top:16px">检测信号</h2>
+<div class="lamps"><span id="entry">B1 上料位</span><span id="center">B2 装配位</span><span id="exit">B3 出料位</span><span id="sealed">真空达标</span></div>
 <p id="status"></p>
 </aside>
 </main>
@@ -79,36 +86,39 @@ async function start() {
   $('message').hidden = true;
   $('home').onclick = () => view.reset();
   $('top').onclick = () => view.reset(true);
-  let speed, ports, running, time;
+  let speed, ports, running, index, elapsed;
   const pn = {pressureOf: term => ports.has(term.id) ? 0.6 : 0};
+  const p = station.params;
+  const atStop = () => p.line.some(b=>b.x===0 && !b.installed);
   const cycle = [
-    [3.15,'输送至挡停位',1000],
-    [0.7,'下降取件',0,'z_down'],
-    [0.4,'吸附嵌件',0,'vac'],
-    [0.7,'提升嵌件',0,'vac','z_up'],
-    [0.8,'移至装配位',0,'vac','x_out'],
-    [0.7,'下降安装',0,'vac','z_down'],
-    [0.4,'释放嵌件',0],
-    [0.7,'吸盘上升',0,'z_up'],
-    [0.7,'滑台回位',0,'x_in'],
-    [0.65,'挡停器放行',0,'release'],
-    [3.1,'输送成品',1000,'release'],
+    [()=>p.lift===0 && p.gate===0,'气缸回位',0,'z_up'],
+    [()=>p.slide===0 && atStop(),'输送至挡停位',1000,'x_in'],
+    [()=>p.lift===1,'下降取盖',0,'z_down'],
+    [()=>p.pressure<=-0.05 && elapsed>0.35,'建立真空',0,'vac'],
+    [()=>p.lift===0,'提升盖子',0,'vac','z_up'],
+    [()=>p.slide===1,'移至装配位',0,'vac','x_out'],
+    [()=>p.lift===1,'下降安装',0,'vac','z_down'],
+    [()=>elapsed>=0.35,'释放盖子',0],
+    [()=>p.lift===0,'吸盘上升',0,'z_up'],
+    [()=>p.slide===0,'滑台回位',0,'x_in'],
+    [()=>p.gate===1,'挡停器放行',0,'release'],
+    [()=>!p.line.some(b=>b.installed),'输送成品',1000,'release'],
+    [()=>elapsed>=0.75,'落入接料箱',0],
   ];
-  let currentStep;
   const speedButtons = document.querySelectorAll('[data-speed]');
   const airButtons = document.querySelectorAll('[data-port]');
   const lamps = document.querySelectorAll('.lamps span');
   function controls() {
     for (const b of speedButtons) b.setAttribute('aria-pressed',Number(b.dataset.speed)===speed);
     for (const b of airButtons) b.setAttribute('aria-pressed',ports.has(b.dataset.port));
-    $('run').textContent = running ? '暂停' : time > 0 ? '继续运行' : '自动运行';
+    $('run').textContent = running ? '暂停' : index >= 0 ? '继续运行' : '自动运行';
     $('rpm').textContent = speed+' rpm';
   }
   function reset() {
-    station.params = def.defaultParams();
+    station.resetStation();
     running = false;
-    currentStep = null;
-    time = speed = 0;
+    index = -1;
+    speed = 0;
     ports = new Set();
     $('step').textContent = '待机';
     controls();
@@ -116,7 +126,7 @@ async function start() {
   }
   function manual() {
     running = false;
-    time = 0;
+    index = -1;
     $('step').textContent = '手动操作';
   }
   for (const b of speedButtons) b.onclick = () => {
@@ -132,44 +142,72 @@ async function start() {
     controls();
   };
   $('run').onclick = () => {
-    if (!time && !running) reset();
+    if (index < 0) {
+      if (p.holding || p.line.some(b=>b.installed || b.x>0) || p.line.length>1) {
+        $('step').textContent = '请先手动出料或重置';
+        return;
+      }
+      if (!p.line.length) pulse();
+      index = 0;
+      elapsed = 0;
+    }
     running = !running;
-    currentStep = null;
-    if (!running) $('step').textContent = '已暂停';
+    if (running) selectStep();
+    else $('step').textContent = '已暂停';
     controls();
   };
+  function pulse() {
+    const accepted = station.setFeedSignal(true);
+    station.setFeedSignal(false);
+    return accepted;
+  }
+  $('feed').onclick = () => {
+    manual();
+    $('step').textContent = pulse() ? '已上料' : '入口被占用，忽略本次脉冲';
+    controls();
+  };
+  $('refill').onclick = () => station.refillCaps();
   $('reset').onclick = reset;
   function display() {
     const p = station.params;
     view.update(p);
     const pct = x => Math.round(x*100)+'%';
-    const coords = 'X '+pct(p.slide)+'　 Z '+pct(p.lift)+'　 工件 '+pct(p.part);
+    const coords = 'X '+pct(p.slide)+'　 Z '+pct(p.lift)+'　 S '+pct(p.gate);
+    const summary = {stock:p.refillPending ? '等待补盖' : '料槽 '+p.stock+' / 5',
+      count:'在带 '+p.line.length+'　已出料 '+p.discharge, pressure:p.pressure.toFixed(3)+' MPa'};
+    for (const [id,s] of Object.entries(summary)) if ($(id).textContent!==s) $(id).textContent=s;
     if ($('coords').textContent !== coords) $('coords').textContent = coords;
     if ($('status').textContent !== stationStatus(p)) $('status').textContent = stationStatus(p);
-    for (const el of lamps) el.classList.toggle('on',p[el.id]);
+    for (const el of lamps) el.classList.toggle('on',el.id==='sealed' ? p.pressure<=-0.05 : p[el.id]);
+  }
+  function selectStep() {
+    const step = cycle[index];
+    speed = step[2];
+    ports = new Set(step.slice(3));
+    $('step').textContent = step[1];
+    controls();
   }
   function tick(dt) {
-    if (running) {
-      let t = time;
-      const step = cycle.find(([duration]) => (t -= duration) < 0);
-      if (!step) {
-        manual();
-        speed = 0;
-        ports.clear();
-        $('step').textContent = '循环完成';
-        controls();
-      } else {
-        if (currentStep !== step) {
-          currentStep = step;
-          $('step').textContent = step[1];
-          speed = step[2];
-          ports = new Set(step.slice(3));
-          controls();
-        }
-        time += dt;
+    if (!running && index>=0) return;
+    station.advance(pn,{dt},speed);
+    if (!running) return;
+    elapsed += dt;
+    if (cycle[index][0]()) {
+      if (++index < cycle.length) {
+        elapsed = 0;
+        selectStep();
+        return;
       }
+      $('step').textContent = '循环完成';
+    } else {
+      if (elapsed < (index===3 ? 1 : 8)) return;
+      $('step').textContent = index===3 ? '未吸住，请补充盖子后重试' : '动作超时，请检查机构';
     }
-    if (running || !time) station.advance(pn,{dt},speed);
+    running=false;
+    index=-1;
+    speed=0;
+    ports.clear();
+    controls();
   }
   reset();
   let last = performance.now();
@@ -186,4 +224,3 @@ start().catch(error => { $('message').hidden=false; $('message').textContent='�
 </script>
 </body>
 </html>
-

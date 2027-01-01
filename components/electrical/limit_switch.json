@@ -17,30 +17,30 @@
   },
   "image": [
     {
+      "id": "default",
+      "x": 0,
+      "y": 0,
+      "string": "<img src='images/limit_switch.svg' width='114' height='200'>"
+    },
+    {
       "id": "复位",
       "x": 0,
       "y": 0,
-      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='114' height='200'><image href='images/行程开关.png' x='0' y='0' width='114' height='200'/></svg>",
+      "string": "<img src='images/limit_switch_lever.svg' width='114' height='200'>",
       "bind": "!(actuated || forced)"
     },
     {
       "id": "动作",
       "x": 0,
       "y": 0,
-      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='114' height='200'><image href='images/行程开关_动作.png' x='0' y='0' width='114' height='200'/></svg>",
+      "string": "<img src='images/limit_switch_lever.svg' width='114' height='200' style='transform-origin:57px 60px;transform:rotate(30deg)'>",
       "bind": "actuated || forced"
-    },
-    {
-      "id": "端子",
-      "x": 0,
-      "y": 0,
-      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='114' height='200'><circle cx='14' cy='186' r='8' fill='none' stroke='#FC404D' stroke-width='2.5'/><circle cx='43' cy='186' r='8' fill='none' stroke='#FC404D' stroke-width='2.5'/><circle cx='71' cy='186' r='8' fill='none' stroke='#5ce2d1' stroke-width='2.5'/><circle cx='100' cy='186' r='8' fill='none' stroke='#5ce2d1' stroke-width='2.5'/><text x='28.5' y='170' font-size='12' font-weight='bold' fill='#FC404D' stroke='#fff' stroke-width='2.5' paint-order='stroke' text-anchor='middle'>NO</text><text x='85.5' y='170' font-size='12' font-weight='bold' fill='#5ce2d1' stroke='#fff' stroke-width='2.5' paint-order='stroke' text-anchor='middle'>NC</text></svg>"
     },
     {
       "id": "强制字样",
       "x": 0,
       "y": 0,
-      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='114' height='200'><text x='55' y='40' font-size='18' font-weight='bold' fill='#e74c3c' stroke='#fff' stroke-width='3' paint-order='stroke' text-anchor='middle' dominant-baseline='middle'>强制</text></svg>",
+      "string": "<div style='position:absolute;left:6px;top:24px;font:bold 11px/18px Microsoft YaHei,sans-serif;width:34px;border-radius:3px;text-align:center;background:#cb401c;color:white;'>强制</div>",
       "bind": "forced"
     }
   ],
@@ -51,9 +51,9 @@
       "action": "toggle",
       "state": "forced",
       "tips": "点击强制动作/解除强制",
-      "x": 55,
-      "y": 40,
-      "r": 20
+      "x": 65,
+      "y": 32,
+      "r": 29
     }
   ],
   "terminals": {
@@ -178,11 +178,12 @@
       "default": "",
       "adjustable": true,
       "display": {
-        "x": 55,
-        "y": 140,
+        "x": 57,
+        "y": 139,
         "fontSize": 12,
         "class": "yellow-plate"
       }
     }
-  ]
+  ],
+  "thumbnail": "<svg xmlns='http://www.w3.org/2000/svg' width='114' height='200' viewBox='0 0 114 200'><image href='images/limit_switch.svg' width='114' height='200'/><image href='images/limit_switch_lever.svg' width='114' height='200'/></svg>"
 }

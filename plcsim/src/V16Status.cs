@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using Microsoft.Diagnostics.Runtime;
 
-// PLCSIM V16 has one callback target, the Siemens Compact application.
+// V16 Compact view; V17 is probed using the same controller layout.
 // Observe its existing controller via ClrMD, never replace the callback.
 // No screenshots, debugging events, process suspension or memory dumps.
 sealed class V16Status : IDisposable {
@@ -34,7 +34,7 @@ sealed class V16Status : IDisposable {
             string expected=Path.Combine(bin,"Siemens.Simatic.PlcSim.Compact.exe");
             if(panel.SessionId!=Process.GetCurrentProcess().SessionId ||
                !String.Equals(panel.MainModule.FileName,expected,StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("V16 panel mismatch");
+                throw new InvalidOperationException("Compact panel mismatch");
             target=DataTarget.AttachToProcess(parent,2000,AttachFlag.Passive);
             // Use the matching Windows .NET Framework DAC, never a downloaded DLL.
             string dac=Path.Combine(RuntimeEnvironment.GetRuntimeDirectory(),"mscordacwks.dll");
@@ -47,7 +47,7 @@ sealed class V16Status : IDisposable {
     }
 
     ClrObject FindController() {
-        if(panel.HasExited) throw new IOException("V16 panel closed");
+        if(panel.HasExited) throw new IOException("Compact panel closed");
         ulong tag;
         if(controller!=0 && runtime.ReadPointer(controller,out tag) && tag==methodTable) {
             var cached=runtime.Heap.GetObject(controller);
@@ -64,7 +64,7 @@ sealed class V16Status : IDisposable {
             controller=obj.Address;
             return obj;
         }
-        throw new IOException("V16 controller not available");
+        throw new IOException("Compact controller not available");
     }
 
     bool Matches(ClrObject obj) {
@@ -77,7 +77,7 @@ sealed class V16Status : IDisposable {
     string Sample(out int flag) {
         var state=FindController().GetObjectField("<State>k__BackingField");
         if(state.IsNull || state.Type.Name!=Prefix+"SimulationRuntimeCallback")
-            throw new IOException("V16 state not available");
+            throw new IOException("Compact state not available");
         int op=state.GetField<int>("<OperatingMode>k__BackingField");
         flag=op==8 || op==9 || op==18 ? 1 : op>0 && op<=18 ? 0 : -1;
         var map=state.GetObjectField("NetworkAddress_");
@@ -103,29 +103,40 @@ sealed class V16Status : IDisposable {
         return null;
     }
 
+    // Synchronous address check when idle or before handing control to a page.
+    public int Refresh() {
+        lock(gate) {
+            if(closed || changed) throw new IOException("Compact X1 unavailable");
+            int flag;
+            try {
+                if(Sample(out flag)!=Address) {
+                    changed=true;
+                    throw new IOException("Compact X1 address changed");
+                }
+            } catch {
+                mode=-1;
+                methodTable=0;
+                throw;
+            }
+            mode=flag;
+            Interlocked.Exchange(ref lastGood,Stopwatch.GetTimestamp());
+            return flag;
+        }
+    }
+
     public int Poll() {
         long now=Stopwatch.GetTimestamp();
-        if(changed) throw new IOException("V16 X1 address changed");
+        if(changed) throw new IOException("Compact X1 address changed");
         if(now>=nextPoll && Interlocked.CompareExchange(ref busy,1,0)==0) {
             nextPoll=now+Stopwatch.Frequency/4;
             ThreadPool.QueueUserWorkItem(_=>{
-                lock(gate) {
-                    try {
-                        if(closed) return;
-                        int flag;
-                        string ip=Sample(out flag);
-                        if(ip!=Address) { changed=true; mode=-1; return; }
-                        mode=flag;
-                        Interlocked.Exchange(ref lastGood,Stopwatch.GetTimestamp());
-                    } catch(Exception) {
-                        mode=-1;
-                        methodTable=0; // re-resolve on next poll
-                    } finally { Interlocked.Exchange(ref busy,0); }
-                }
+                try { Refresh(); }
+                catch(Exception) { mode=-1; }
+                finally { Interlocked.Exchange(ref busy,0); }
             });
         }
         long elapsed=now-Interlocked.Read(ref lastGood);
-        if(elapsed>Stopwatch.Frequency*3) throw new IOException("V16 status unavailable");
+        if(elapsed>Stopwatch.Frequency*3) throw new IOException("Compact status unavailable");
         return elapsed>Stopwatch.Frequency ? -1 : mode;
     }
 

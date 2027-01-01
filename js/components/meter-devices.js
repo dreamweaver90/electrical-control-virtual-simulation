@@ -8,14 +8,26 @@
  * 读数写入 image 层中带 data-mv 属性的元素（配置字符串约定；key 指定 data-mv 属性值过滤）。
  */
 import { ComponentInstance } from './component-base.js';
+import { nextDeviceName } from './nameplate.js';
 import { G as GS } from '../globals.js';
 
 /** 仪表公共基类：读数写入 image 层中带 data-mv 属性的元素（配置字符串约定） */
 class MeterInstance extends ComponentInstance {
+  constructor(def, rowIndex) {
+    super(def, rowIndex);
+    this.params.name = nextDeviceName(this.constructor.namePrefix);
+  }
+
   _setReadout(t, key) {
     if (!this.el) return;
     const sel = key ? '[data-mv="' + key + '"]' : '[data-mv]';
-    this.el.querySelectorAll(sel).forEach(el => { if (el.textContent !== t) el.textContent = t; });
+    this.el.querySelectorAll(sel).forEach(el => {
+      if (el.textContent === t) return;
+      el.textContent = t;
+      // 只在长读数时收小字号，给直流正负号、单位和累计电能留出空间。
+      const size = Math.min(18, (key ? 192 : 168) / t.length);
+      el.style.fontSize = size + 'px';
+    });
   }
 }
 
@@ -25,6 +37,8 @@ class MeterInstance extends ComponentInstance {
  * （直流带极性：t1(电压+) − t2(电压−)，反接显示负值），未定义显示 "---"。
  */
 export class VoltmeterInstance extends MeterInstance {
+  static namePrefix = 'PV';
+
   scan(G, ctx) {
     super.scan(G, ctx);
     const solve = ctx && ctx.solve;
@@ -57,6 +71,8 @@ export class VoltmeterInstance extends MeterInstance {
  * 显示 "AC 1.42A" / "DC +0.50A"（直流带极性：支路方向 = 传感器条目 a→b，a 接电源侧为正，反接显示负值），未定义显示 "---"。
  */
 export class AmmeterInstance extends MeterInstance {
+  static namePrefix = 'PA';
+
   scan(G, ctx) {
     super.scan(G, ctx);
     const solve = ctx && ctx.solve;
@@ -90,6 +106,8 @@ export class AmmeterInstance extends MeterInstance {
  * 电压/电流/参考系判定全部复用 SolveResult（potential/sameReference/currentOf），无重复实现。
  */
 export class ElectricMeterInstance extends MeterInstance {
+  static namePrefix = 'PJ';
+
   constructor(def, rowIndex) {
     super(def, rowIndex);
     this._energyKWh = 0;    // 累计电能（kW·h）

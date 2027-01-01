@@ -62,10 +62,15 @@ public static class RuntimeClient {
     }
 
     static string Execute(RuntimeSvc.RuntimeSvcClient api, string command) {
-        if(command=="IP") {
+        if(command=="IP" || command=="STATE") {
             var current=api.GetCurrentState(new GetCurrentStateRequest(),deadline:Deadline());
             running=RunFlag(current);
             nextState=Environment.TickCount64+200;
+            if(command=="STATE") {
+                if(Address(current)!=address) throw new InvalidOperationException("PLCSIM X1 address changed");
+                pendingState=null;
+                return running.ToString();
+            }
             address=Address(current);
             return address;
         }

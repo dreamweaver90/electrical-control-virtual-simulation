@@ -113,6 +113,16 @@ sealed class ModernRuntime : IDisposable {
         return version==18 || version==20;
     }
 
+    // Siemens encodes V16/V17 as 1600/1700 in the host's file version.
+    static int HostVersion(int fileMajor) {
+        int version=fileMajor/100;
+        return version==16 || version==17 || version==18 || version==20 ? version : 0;
+    }
+
+    public static bool IsCompact(int version) {
+        return version==16 || version==17;
+    }
+
     // Get the actual path from the running host and cross-check it against the
     // machine installer. Never load a runtime based on PATH or the working directory.
     public static int InstalledVersion(string file) {
@@ -121,19 +131,20 @@ sealed class ModernRuntime : IDisposable {
         if(!String.Equals(name,"Siemens.Simatic.PlcSim.VplcHost.exe",StringComparison.OrdinalIgnoreCase) &&
            !String.Equals(name,"Siemens.Simatic.PlcSim.VplcHost64.exe",StringComparison.OrdinalIgnoreCase)) return 0;
         var info=FileVersionInfo.GetVersionInfo(file);
-        int version=info.FileMajorPart/100;
-        if((version!=16 && version!=18 && version!=20) || info.ProductName!="S7-PLCSIM" ||
+        int version=HostVersion(info.FileMajorPart);
+        if(version==0 || info.ProductName!="S7-PLCSIM" ||
            (info.CompanyName!="Siemens AG" && info.CompanyName!="Siemens Industry AG")) return 0;
+        bool compact=IsCompact(version);
         string subkey=@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Siemens Installer Assistant - "+
-                      (version==16 ? "S7_PLCSIM_V16" : "PLCSIM_V"+version);
+                      (compact ? "S7_PLCSIM_V" : "PLCSIM_V")+version;
         foreach(var view in new[]{RegistryView.Registry32,RegistryView.Registry64}) {
             using(var machine=RegistryKey.OpenBaseKey(RegistryHive.LocalMachine,view))
             using(var key=machine.OpenSubKey(subkey)) {
                 string root=key==null ? null : key.GetValue("InstallLocation") as string;
                 if(String.IsNullOrWhiteSpace(root)) continue;
-                string bin=version==16 ? Path.Combine(root,"Bin") : Path.Combine(root,"resources","bin");
+                string bin=compact ? Path.Combine(root,"Bin") : Path.Combine(root,"resources","bin");
                 if(!String.Equals(Path.GetFullPath(Path.Combine(bin,name)),file,StringComparison.OrdinalIgnoreCase)) continue;
-                if(version==16 || (File.Exists(Path.ChangeExtension(file,"runtimeconfig.json")) &&
+                if(compact || (File.Exists(Path.ChangeExtension(file,"runtimeconfig.json")) &&
                    File.Exists(Path.Combine(bin,"Siemens.Simatic.PlcSim.VplcApi.dll")))) return version;
             }
         }

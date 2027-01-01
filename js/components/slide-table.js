@@ -78,11 +78,14 @@ export class SlideTableInstance extends ComponentInstance {
   /** 3D 窗数据注入（窗开才执行）：位置 + 转速 → 视图/丝杠动画 + HUD 文本 */
   _push3D() {
     if (!this._view) return;
-    this._view.setState(this.params.x_pos ?? 0.5, this.params.y_pos ?? 0.5, this._lastRpm.x, this._lastRpm.y);
+    this._view.setState(this.params.x_pos ?? 0.5, this.params.y_pos ?? 0.5);
     const h = this._hudEls;
     if (h) {
-      h.x.textContent = 'X ' + Math.round((this.params.x_pos ?? 0.5) * 100) + ' %';
-      h.y.textContent = 'Y ' + Math.round((this.params.y_pos ?? 0.5) * 100) + ' %';
+      for (const {key} of AXES) {
+        const value = Math.round((this.params[key+'_pos'] ?? 0.5) * 100);
+        const label = key.toUpperCase()+' '+value+'% · '+Math.round(this._lastRpm[key])+' rpm';
+        if (h[key].textContent !== label) h[key].textContent = label;
+      }
     }
   }
 
@@ -108,18 +111,23 @@ export class SlideTableInstance extends ComponentInstance {
     win.className = 'table3d-window';
     win.innerHTML =
       '<div class="table3d-title"><span class="table3d-name"></span>' +
-      '<button class="table3d-close" title="关闭">×</button></div>' +
+      '<div><button class="table3d-pose" data-home>复位视角</button>' +
+      '<button class="table3d-pose" data-top>俯视</button>' +
+      '<button class="table3d-close" title="关闭">×</button></div></div>' +
       '<div class="table3d-canvas-wrap"><canvas class="table3d-canvas"></canvas></div>' +
       '<div class="table3d-hud"><span class="hud-x"></span><span class="hud-y"></span>' +
-      '<span class="table3d-hint">左键拖动旋转 · 滚轮缩放</span></div>';
+      '<span class="table3d-hint">拖动旋转 · 滚轮缩放 · 双击复位</span></div>';
+    win.querySelector('[data-home]').onclick = () => this._view?.reset();
+    win.querySelector('[data-top]').onclick = () => this._view?.reset(true);
     win.querySelector('.table3d-name').textContent = (this.displayName() || '十字工作台') + ' · 3D 视图';
     win.querySelector('.table3d-close').addEventListener('click', () => this._close3D());
     // 拖动：仅标题栏（canvas 旋转/按钮/底部 HUD 不触发窗体拖动）；保存 dispose 供关窗摘除
     this._winDragDispose = makeDraggable(win, 'button, canvas, .table3d-hud');
     // 初始定位：视口居中偏上（夹紧在视口内）；CSS 不写 transform（与 makeDraggable 的 offsetLeft 兼容）
-    const w = 620, x = Math.max(8, Math.min(window.innerWidth - w - 8, Math.round((window.innerWidth - w) / 2)));
-    win.style.left = x + 'px';
-    win.style.top = '90px';
+    win.style.width = 'min(740px,96vw)';
+    win.style.height = 'min(642px,94vh)';
+    win.style.left = Math.max(4,(innerWidth-740)/2)+'px';
+    win.style.top = Math.max(4,(innerHeight-642)/2)+'px';
     document.body.appendChild(win);
     this._win = win;
     this._hudEls = {
@@ -132,7 +140,7 @@ export class SlideTableInstance extends ComponentInstance {
     // three 惰性加载（首次开窗注入 script；失败提示后关闭）
     this._loadThree()
       .then(() => {
-        if (!this._win) return;   // 等待期间已被关闭
+        if (this._win !== win) return;
         try {
           this._view = new Table3DView(win.querySelector('.table3d-canvas'));
           this._view.resize();

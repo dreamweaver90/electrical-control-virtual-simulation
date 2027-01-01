@@ -7,6 +7,14 @@
  * （实例级状态属性如 working 不在此校验——原型级检查不适用，语义由注册表 desc 说明。）
  */
 export const CAPABILITIES = {
+  photoelectric: {
+    desc: '光电检测（按检测点返回光束是否被遮挡）',
+    methods: ['photoelectricPoints'],
+  },
+  pressure: {
+    desc: '气压检测（按测点返回表压，MPa）',
+    methods: ['pressurePoints'],
+  },
   power: {
     desc: '电源（求解器源注册/短路检测/带电检测；实例属性 working = 是否供电）',
     methods: ['outputTerminals', 'sourceEmf'],

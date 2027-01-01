@@ -24,6 +24,7 @@
  *   随输出电压等比缩放。
  */
 import { ComponentInstance } from './component-base.js';
+import { nextDeviceName } from './nameplate.js';
 // 全局单例用别名 GS：scan(G, ctx) 的参数 G 是并查集，会遮蔽模块级 G
 import { G as GS } from '../globals.js';
 
@@ -256,9 +257,14 @@ export class RectifierInstance extends PowerSupplyBase {
 
 /**
  * 变压器：与整流器完全同构（input 初级严格检查 + working 门控 + 次级 AC 源 + 功率反射折算），
- * 零覆写——差异全部由配置表达：source.type:"ac"（次级相量）、input（初级检查）、
+ * 电气差异由配置表达：source.type:"ac"（次级相量）、input（初级检查）、
  * loads computed:"reflect"（初级折算支路）、params 可调输入/输出电压。
  * 输出端子与其他电源混接自动判短路：次级端子 working 时注册为源端子，
  * 与其他工作电源源端子同分量即短路（与整流器/交流电源同一套 power 语义）。
  */
-export class TransformerInstance extends RectifierInstance {}
+export class TransformerInstance extends RectifierInstance {
+  constructor(def, rowIndex) {
+    super(def, rowIndex);
+    this.params.name = nextDeviceName('TC');
+  }
+}

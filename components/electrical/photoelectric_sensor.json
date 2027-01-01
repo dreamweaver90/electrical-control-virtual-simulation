@@ -1,13 +1,12 @@
 {
-  "class": "MagneticSensorInstance",
+  "class": "PhotoelectricSensorInstance",
   "category": "传感器",
   "id": "photoelectric_sensor",
   "name": "光电传感器",
-  "description": "三线制光电开关。红接 +24V、蓝接 0V、黑为输出。绑定 PP 站，选择 B1/B2/B3，检测位置 1 表示有工件。也可按工件的归一化位置检测。",
+  "description": "三线制光电开关。红接 +24 V，蓝接 0 V，黑为输出。右上绿灯 PWR 表示供电正常，左上红灯 OUT 表示输出有效。常开有料输出，常闭无料输出。",
   "tags": [
     "光电开关",
     "工件到位",
-    "PP",
     "NPN",
     "PNP"
   ],
@@ -16,19 +15,26 @@
     "width": 92,
     "height": 200
   },
-  "thumbnail": "<div><svg xmlns='http://www.w3.org/2000/svg' width='92' height='200' viewBox='0 0 92 200'><rect x='6' y='2' width='80' height='151' rx='8' fill='#152936'/><rect x='10' y='7' width='72' height='60' rx='5' fill='#0a111a'/><circle cx='46' cy='37' r='24' fill='#390f17' stroke='#46515a' stroke-width='3'/><circle cx='46' cy='37' r='16' fill='#ba2338'/><circle cx='41' cy='32' r='7' fill='#ff8585'/><rect x='10' y='72' width='72' height='72' rx='4' fill='#11649d'/><circle cx='24' cy='88' r='7' fill='#103142'/><text x='38' y='93' font-size='12' fill='white'>OUT</text><text x='46' y='116' text-anchor='middle' font-size='13' fill='white'>光电开关</text><g stroke-width='6'><path d='M18 153v31' stroke='#2461cd'/><path d='M46 153v31' stroke='#ed3e34'/><path d='M74 153v31' stroke='#1c242c'/></g><g stroke='#bbb' stroke-width='3' fill='#303640'><circle cx='18' cy='184' r='7'/><circle cx='46' cy='184' r='7'/><circle cx='74' cy='184' r='7'/></g></svg></div>",
+  "thumbnail": "<div><img src='images/photoelectric_sensor.svg' width='92' height='200' alt='光电开关'></div>",
   "image": [
     {
       "id": "default",
       "x": 0,
       "y": 0,
-      "string": "<div><svg xmlns='http://www.w3.org/2000/svg' width='92' height='200' viewBox='0 0 92 200'><rect x='6' y='2' width='80' height='151' rx='8' fill='#152936'/><rect x='10' y='7' width='72' height='60' rx='5' fill='#0a111a'/><circle cx='46' cy='37' r='24' fill='#390f17' stroke='#46515a' stroke-width='3'/><circle cx='46' cy='37' r='16' fill='#ba2338'/><circle cx='41' cy='32' r='7' fill='#ff8585'/><rect x='10' y='72' width='72' height='72' rx='4' fill='#11649d'/><circle cx='24' cy='88' r='7' fill='#103142'/><text x='38' y='93' font-size='12' fill='white'>OUT</text><text x='46' y='116' text-anchor='middle' font-size='13' fill='white'>光电开关</text><g stroke-width='6'><path d='M18 153v31' stroke='#2461cd'/><path d='M46 153v31' stroke='#ed3e34'/><path d='M74 153v31' stroke='#1c242c'/></g><g stroke='#bbb' stroke-width='3' fill='#303640'><circle cx='18' cy='184' r='7'/><circle cx='46' cy='184' r='7'/><circle cx='74' cy='184' r='7'/></g></svg></div>"
+      "string": "<div><img src='images/photoelectric_sensor.svg' width='92' height='200' alt='光电开关'></div>"
     },
     {
-      "id": "LED",
+      "id": "powerLED",
       "x": 0,
       "y": 0,
-      "string": "<div><div style='position:absolute;left:18px;top:82px;width:12px;height:12px;border-radius:50%;background:#27ae60;box-shadow:0 0 6px #2ecc71;'></div></div>",
+      "string": "<div style='position:absolute;left:63px;top:14px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#faffea 2%,#a6ff9a 19%,#32ff61 45%,#04cf52 74%,#008636);box-shadow:0 0 3px 1px #59ff8f,0 0 9px 2px #00ff667d;'></div>",
+      "bind": "powered"
+    },
+    {
+      "id": "outputLED",
+      "x": 0,
+      "y": 0,
+      "string": "<div style='position:absolute;left:18px;top:14px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff7d8 2%,#ff9a78 19%,#ff3b20 45%,#ff1305 74%,#bc0300);box-shadow:0 0 3px 1px #ff5437,0 0 10px 3px #ff1305c9;'></div>",
       "bind": "lit"
     }
   ],
@@ -96,10 +102,10 @@
   "params": [
     {
       "id": "target",
-      "label": "绑定执行机构",
+      "label": "绑定模块",
       "type": "bind",
       "allow": [
-        "relative-position"
+        "photoelectric"
       ],
       "adjustable": true
     },
@@ -107,25 +113,26 @@
       "id": "unit",
       "label": "检测单元",
       "type": "select",
-      "options": "bound:target.relativePositions",
+      "options": "bound:target.photoelectricPoints",
       "default": 0,
       "adjustable": true
     },
     {
-      "id": "detect",
-      "label": "检测位置",
-      "type": "number",
-      "min": 0,
-      "max": 1,
-      "step": 0.01,
-      "default": 1,
+      "id": "mode",
+      "label": "输出方式",
+      "type": "select",
+      "options": [
+        {
+          "value": "no",
+          "label": "常开 · 检测有料"
+        },
+        {
+          "value": "nc",
+          "label": "常闭 · 检测无料"
+        }
+      ],
+      "default": "no",
       "adjustable": true
-    },
-    {
-      "id": "tolerance",
-      "label": "到位容差",
-      "type": "number",
-      "default": 0.02
     },
     {
       "id": "sensorType",
@@ -177,6 +184,16 @@
       "default": false
     },
     {
+      "id": "powered",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "id": "valid",
+      "type": "bool",
+      "default": false
+    },
+    {
       "id": "name",
       "label": "名称",
       "type": "text",
@@ -184,7 +201,7 @@
       "adjustable": true,
       "display": {
         "x": 46,
-        "y": 132,
+        "y": 105,
         "fontSize": 12,
         "class": "yellow-plate"
       }

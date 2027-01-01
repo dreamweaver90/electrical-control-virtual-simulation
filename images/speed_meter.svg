@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="160" viewBox="0 0 260 160" font-family="Arial,Microsoft YaHei,sans-serif" text-anchor="middle">
+<title>转速表 · ±3000 rpm</title>
+<defs>
+  <linearGradient id="metal" x1=".1" y1=".15" x2=".84" y2=".95">
+    <stop stop-color="#535e6a"/><stop offset=".18" stop-color="#f5f8fb"/><stop offset=".37" stop-color="#a4b1bb"/>
+    <stop offset=".57" stop-color="#707c88"/><stop offset=".8" stop-color="#dce3e8"/><stop offset="1" stop-color="#697681"/>
+  </linearGradient>
+  <linearGradient id="body" x2="0" y2="1">
+    <stop stop-color="#fcfdff"/><stop offset=".07" stop-color="#edf2f6"/><stop offset=".94" stop-color="#dfe6ec"/><stop offset="1" stop-color="#bcc8d2"/>
+  </linearGradient>
+  <g id="screw">
+    <circle r="4.4" fill="#384451"/><circle r="3.7" fill="url(#metal)"/>
+    <path d="M-2.4 0H2.4M0-2.4V2.4" transform="rotate(26)" stroke="#34404a" stroke-width="1.3"/>
+  </g>
+  <g id="jack">
+    <circle r="8.1" fill="#222b32" stroke="#fff" stroke-width="1.5"/>
+    <circle r="7" fill="currentColor"/>
+    <circle r="5" fill="url(#metal)"/><circle cy=".3" r="3.7" fill="#151c22"/>
+    <path d="M-3 2Q0 5 3 2" fill="none" stroke="#65717c" stroke-width=".8"/>
+  </g>
+  <radialGradient id="face" cy=".86" r=".95">
+    <stop stop-color="#fff"/><stop offset=".85" stop-color="#f8faf9"/><stop offset="1" stop-color="#ced5da"/>
+  </radialGradient>
+</defs>
+<rect x="2" y="2" width="256" height="156" rx="11" fill="#1a232b"/>
+<rect x="4" y="4" width="252" height="151" rx="10" fill="#394450" stroke="#68727d"/>
+<rect x="10" y="10" width="240" height="139" rx="6" fill="url(#face)" stroke="#141b20" stroke-width="3"/>
+<g transform="translate(130 111)">
+  <path d="M-78 0A78 78 0 0 1 78 0" fill="none" stroke="#22313e" stroke-width="1.2"/>
+  <path d="M-80 0A80 80 0 0 1-77.27-20.71M77.27-20.71A80 80 0 0 1 80 0" fill="none" stroke="#da4534" stroke-width="3"/>
+    <path transform="rotate(-90)" d="M0-78v12" stroke="#263746" stroke-width="2.2"/>
+    <path transform="rotate(-87)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-84)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-81)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-78)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-75)" d="M0-78v8" stroke="#263746" stroke-width="1.6"/>
+    <path transform="rotate(-72)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-69)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-66)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-63)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-60)" d="M0-78v12" stroke="#263746" stroke-width="2.2"/>
+    <path transform="rotate(-57)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-54)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-51)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-48)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-45)" d="M0-78v8" stroke="#263746" stroke-width="1.6"/>
+    <path transform="rotate(-42)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-39)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-36)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-33)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-30)" d="M0-78v12" stroke="#263746" stroke-width="2.2"/>
+    <path transform="rotate(-27)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-24)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-21)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-18)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-15)" d="M0-78v8" stroke="#263746" stroke-width="1.6"/>
+    <path transform="rotate(-12)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-9)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-6)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(-3)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(0)" d="M0-78v12" stroke="#cf3126" stroke-width="2.2"/>
+    <path transform="rotate(3)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(6)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(9)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(12)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(15)" d="M0-78v8" stroke="#263746" stroke-width="1.6"/>
+    <path transform="rotate(18)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(21)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(24)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(27)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(30)" d="M0-78v12" stroke="#263746" stroke-width="2.2"/>
+    <path transform="rotate(33)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(36)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(39)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(42)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(45)" d="M0-78v8" stroke="#263746" stroke-width="1.6"/>
+    <path transform="rotate(48)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(51)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(54)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(57)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(60)" d="M0-78v12" stroke="#263746" stroke-width="2.2"/>
+    <path transform="rotate(63)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(66)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(69)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(72)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(75)" d="M0-78v8" stroke="#263746" stroke-width="1.6"/>
+    <path transform="rotate(78)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(81)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(84)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(87)" d="M0-78v4" stroke="#263746" stroke-width="0.85"/>
+    <path transform="rotate(90)" d="M0-78v12" stroke="#263746" stroke-width="2.2"/>
+  <g font-size="10.7" font-weight="bold" fill="#1c2f40">
+    <text x="-89.00" y="13.8">−3000</text>
+    <text x="-85.00" y="-44.00">−2000</text>
+    <text x="-47.00" y="-74.44">−1000</text>
+    <text x="0.00" y="-86.50" fill="#c83925">0</text>
+    <text x="47.00" y="-74.44">1000</text>
+    <text x="85.00" y="-44.00">2000</text>
+    <text x="89.00" y="13.8">+3000</text>
+  </g>
+  <path d="M-43 18H43" stroke="#b1bec6"/>
+  <text y="31" font-size="11.5" letter-spacing="1.2" fill="#344654">±3000 rpm</text>
+</g>
+<use href="#screw" x="23" y="24"/><use href="#screw" x="237" y="24"/>
+<use href="#screw" x="23" y="135"/><use href="#screw" x="237" y="135"/>
+</svg>

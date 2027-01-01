@@ -76,7 +76,7 @@ sealed class LoopbackHttp {
                 if(!slots.Wait(0)) { client.Close(); continue; }
                 new Thread(()=>Serve(client)) { IsBackground=true }.Start();
             } catch(ObjectDisposedException) { return; }
-              catch(SocketException ex) { if(!stopping) { LocalBridge.Log(ex.Message); Thread.Sleep(100); } }
+              catch(SocketException ex) { if(!stopping) { LocalBridge.Log("监听异常  "+ex.SocketErrorCode); Thread.Sleep(100); } }
         }
     }
 
@@ -100,7 +100,7 @@ sealed class LoopbackHttp {
             }
         } catch(IOException) { }
           catch(SocketException) { }
-          catch(Exception ex) { LocalBridge.Log(ex.ToString()); }
+          catch(Exception ex) { LocalBridge.Log("网页连接异常  "+ex.GetBaseException().GetType().Name); }
         finally { slots.Release(); }
     }
 

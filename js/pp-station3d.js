@@ -1,5 +1,6 @@
 import { makeDraggable } from './multimeter.js';
-import { buildPPModel, conveyor } from './pp-model.js';
+import { buildPPModel } from './pp-model.js';
+import { conveyor } from './pp-physics.js';
 
 // 视图按需重绘。避免静止时不断占用 GPU，也不更改十字工作台的相机或全局事件。
 export function createPPView(canvas, T) {
@@ -33,8 +34,8 @@ export function createPPView(canvas, T) {
       if (state) sync(state);
       const d = 1100*Math.cos(elevation);
       const y = 114;
-      camera.position.set(d*Math.sin(theta), y+1100*Math.sin(elevation), d*Math.cos(theta));
-      camera.lookAt(0,y,0);
+      camera.position.set(43+d*Math.sin(theta), y+1100*Math.sin(elevation), d*Math.cos(theta));
+      camera.lookAt(43,y,0);
       camera.zoom = zoom;
       camera.updateProjectionMatrix();
       renderer.render(scene,camera);
@@ -43,13 +44,13 @@ export function createPPView(canvas, T) {
   function reset(top = false) {
     theta = top ? 0 : -0.61;
     elevation = top ? 1.566 : 0.48;
-    zoom = top ? 1.16 : 1;
+    zoom = top ? 1.05 : 1;
     draw();
   }
   reset();
   const resize = new ResizeObserver(() => {
     const w = Math.max(1,canvas.clientWidth), h = Math.max(1,canvas.clientHeight);
-    const scale = Math.max(615/w, 545/h)/2;
+    const scale = Math.max(726/w, 565/h)/2;
     Object.assign(camera, {left:-w*scale,right:w*scale,top:h*scale,bottom:-h*scale});
     renderer.setSize(w,h,false);
     draw();
@@ -76,7 +77,7 @@ export function createPPView(canvas, T) {
   }, {...options,passive:false});
   canvas.addEventListener('dblclick', () => reset(), options);
 
-  const tracked = ['part','gate','phase','slide','lift','holding','installed','dropped','entry','center','exit'];
+  const tracked = ['line','loose','gate','phase','slide','lift','holding','stock','remaining','entry','center','exit'];
   return {
     reset,
     update(p) {
@@ -105,17 +106,16 @@ export function createPPView(canvas, T) {
 }
 
 export function stationStatus(p) {
-  if (p.dropped) return '嵌件掉落，请重新上料';
-  if (p.holding) return '已吸附';
-  if (p.installed) return p.exit ? '成品到达出口' : '安装完成';
-  if (p.vacuum) return '真空开启';
+  if (p.holding) return '已吸住盖子';
+  if (p.vacuum) return p.stock ? '真空开启 · 未吸住' : '料槽已空 · 未吸住';
+  if (p.line.some(b=>b.installed && Math.abs(b.x)<1)) return '安装完成';
   if (p.center) return '装配位有料';
   if (p.entry) return '入口有料';
   if (p.exit) return '出口有料';
-  return '输送区有料';
+  return p.line.length ? '输送区有料' : '等待上料';
 }
 
-export function openStationWindow(name, close, load) {
+export function openStationWindow(name, close, refill, resetStation) {
   const win = document.createElement('div');
   win.className = 'table3d-window';
   win.style.cssText = 'width:min(740px,96vw);height:min(660px,94vh);left:' +
@@ -124,7 +124,8 @@ export function openStationWindow(name, close, load) {
     <div class="table3d-title"><span class="table3d-name"></span>
       <div><button class="btn-sm" data-reset>复位视角</button>
       <button class="btn-sm" data-top>俯视</button>
-      <button class="btn-sm" data-load>重新上料</button>
+      <button class="btn-sm" data-refill>补充盖子</button>
+      <button class="btn-sm" data-restart title="清空工件并恢复初始状态，保留外部接线">重置</button>
       <button class="table3d-close" title="关闭">×</button></div></div>
     <div class="table3d-canvas-wrap" style="background:radial-gradient(#fff,#d2dfe9)">
       <canvas class="table3d-canvas" style="touch-action:none"></canvas>
@@ -139,7 +140,8 @@ export function openStationWindow(name, close, load) {
   }
   find('.table3d-name').textContent = name + '  ·  3D';
   find('.table3d-close').onclick = close;
-  find('[data-load]').onclick = load;
+  find('[data-refill]').onclick = refill;
+  find('[data-restart]').onclick = resetStation;
   find('[data-reset]').onclick = () => view?.reset();
   find('[data-top]').onclick = () => view?.reset(true);
   const release = makeDraggable(win,'button,canvas,.table3d-hud');
@@ -163,10 +165,10 @@ export function openStationWindow(name, close, load) {
       speed = rpm;
       view?.update(p);
       const labels = [Math.round(rpm)+' rpm', 'X '+percent(p.slide)+'   Z '+percent(p.lift),
-        '工件 '+percent(p.part)+' · '+(p.gate >= conveyor.releaseAt ? '放行' : '挡停'), stationStatus(p)];
+        '盖子 '+p.stock+'/5 · '+(p.gate >= conveyor.releaseAt ? '放行' : '挡停')+' · '+p.pressure.toFixed(3)+' MPa',
+        (p.refillPending ? '等待补盖' : stationStatus(p))+' · 已出料 '+p.discharge];
       fields.forEach((el,i) => { if (el.textContent !== labels[i]) el.textContent = labels[i]; });
     },
     dispose() { view?.dispose(); release(); win.remove(); },
   };
 }
-

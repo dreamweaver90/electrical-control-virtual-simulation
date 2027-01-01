@@ -26,7 +26,9 @@ export { VoltmeterInstance, AmmeterInstance, ElectricMeterInstance, SpeedMeterIn
 export { PressureSourceInstance, PneumaticValveInstance, PressureRegulatorInstance } from './pneumatic-devices.js';
 export { CylinderInstance } from './cylinder.js';
 export { MagneticSensorInstance } from './magnetic-sensor.js';
+export { PhotoelectricSensorInstance, PressureSensorInstance } from './station-sensors.js';
 export { LimitSwitchInstance } from './limit-switch.js';
+export { PotentiometerInstance } from './potentiometer.js';
 export { FuseInstance } from './fuse.js';
 export { SlideTableInstance } from './slide-table.js';
 export { CAPABILITIES, capabilityViolations } from './capabilities.js';
@@ -43,7 +45,9 @@ import { VoltmeterInstance, AmmeterInstance, ElectricMeterInstance, SpeedMeterIn
 import { PressureSourceInstance, PneumaticValveInstance, PressureRegulatorInstance } from './pneumatic-devices.js';
 import { CylinderInstance } from './cylinder.js';
 import { MagneticSensorInstance } from './magnetic-sensor.js';
+import { PhotoelectricSensorInstance, PressureSensorInstance } from './station-sensors.js';
 import { LimitSwitchInstance } from './limit-switch.js';
+import { PotentiometerInstance } from './potentiometer.js';
 import { FuseInstance } from './fuse.js';
 import { SlideTableInstance } from './slide-table.js';
 import { PPStationInstance } from './pp-station.js';
@@ -60,7 +64,9 @@ const CLASS_MAP = {
   VoltmeterInstance, AmmeterInstance, ElectricMeterInstance, SpeedMeterInstance,
   PressureSourceInstance, PneumaticValveInstance, PressureRegulatorInstance, CylinderInstance,
   MagneticSensorInstance,
+  PhotoelectricSensorInstance, PressureSensorInstance,
   LimitSwitchInstance,
+  PotentiometerInstance,
   FuseInstance,
   SlideTableInstance,
   PPStationInstance,

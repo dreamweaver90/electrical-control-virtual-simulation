@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 160" width="130" height="160">
+  <defs>
+    <linearGradient id="case" x2="0" y2="1">
+      <stop stop-color="#f5f8fa"/><stop offset=".94" stop-color="#dfe6eb"/><stop offset="1" stop-color="#bbc6d0"/>
+    </linearGradient>
+    <linearGradient id="lcd" x2=".15" y2="1">
+      <stop stop-color="#bed3ca"/><stop offset=".14" stop-color="#dcebe3"/><stop offset="1" stop-color="#cadfd5"/>
+    </linearGradient>
+    <g id="socket">
+      <circle r="10" fill="currentColor" stroke="#283742"/>
+      <circle r="7.2" fill="#b6bdc4" stroke="#131e27"/>
+      <circle r="5" fill="#101820" stroke="#f1f5f6" stroke-width=".8"/>
+    </g>
+  </defs>
+  <rect x="2" y="3" width="126" height="154" rx="7" fill="url(#case)" stroke="#8899a6" stroke-width="1.5"/>
+  <rect x="3" y="3" width="124" height="98" rx="6" fill="#293f51" stroke="#213444"/>
+  <path d="M35 10V28" stroke="#637889"/>
+  <rect x="8" y="34" width="114" height="60" rx="4" fill="url(#lcd)" stroke="#122633" stroke-width="2"/>
+  <path d="M34 116H46M40 110V122M84 116H96" stroke="#384b5b" stroke-width="2"/>
+  <use href="#socket" x="40" y="140" color="#db483d"/>
+  <use href="#socket" x="90" y="140" color="#39444e"/>
+</svg>

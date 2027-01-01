@@ -2,7 +2,7 @@
   "class": "PlcInstance",
   "category": "PLC",
   "id": "siemens_cpu1214c",
-  "name": "西门子 CPU 1214C",
+  "name": "西门子 1214",
   "description": "S7-1200 DC/DC/DC · 14 DI / 10 DQ / 2 AI。左上 L+、M 供电，1M、2M 分别接输入公共端，3L+、3M 单独供电。DI 20～28 V，AI 0～10 V，DQ 仅由 PLCSIM 驱动。右键配置地址。",
   "tags": [
     "PLC",

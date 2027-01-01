@@ -4,7 +4,7 @@
 
 在浏览器里搭建电气和气动回路，操作开关，观察电机、阀和气缸的动作，用万用表查找故障。教师可以把接好线的回路保存为工程，也可以把只摆好器件的盘面放进元件库，供学生练习接线。
 
-[快速开始](#快速开始) · [接线与编辑](#接线与编辑) · [场景与工程](#场景与工程) · [测量与排故](#测量与排故) · [仿真原理](#仿真原理) · [开发与测试](#开发与测试) · [配置说明](配置说明.md)
+[快速开始](#快速开始) · [接线与编辑](#接线与编辑) · [场景与工程](#场景与工程) · [测量与排故](#测量与排故) · [仿真原理](#仿真原理) · [开发与测试](#开发与测试) · [配置说明](配置说明.md) · [提取安装单元](PP站使用说明.md) · [PLC 联机](plcsim/README.md)
 
 ## 快速开始
 
@@ -14,7 +14,7 @@
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-用现代浏览器打开 [本地仿真系统](http://127.0.0.1:8000/index.html)。页面使用 ES 模块加载 JavaScript，并通过 HTTP 读取 JSON。直接双击 HTML 会看到本地服务提示。项目无需打包或后端服务，十字工作台的 3D 窗口需要 WebGL。
+用现代浏览器打开 [本地仿真系统](http://127.0.0.1:8000/index.html)。页面使用 ES 模块加载 JavaScript，并通过 HTTP 读取 JSON。直接双击 HTML 会看到本地服务提示。项目无需打包或后端服务，十字工作台和提取安装单元的 3D 窗口需要 WebGL。
 
 1. 打开右上角的「元件库」，切到「场景组合」，把「施耐德电机保护实训台」拖到配电盘的元件行。这个场景已接好 31 根导线。
 2. 操作盘面上的断路器、按钮或开关，观察接触器、电机和仪表。右键器件可查看或调整参数。
@@ -60,10 +60,10 @@ python -m http.server 8000 --bind 127.0.0.1
 |---|---|---|
 | [施耐德电机保护实训台](scenes/scene2.json) | 有线槽 | 31 根导线 |
 | [工业机器人系统操作员中级](scenes/scene3.json) | 无线槽 | 待接线 |
-| [低压配电箱安装接线](scenes/scene4.json) | 无线槽 | 待接线 |
-| [单相电能表带照明设备接线](scenes/scene5.json) | 无线槽 | 待接线 |
-| [三相异步电动机单向连续运转](scenes/scene6.json) | 无线槽 | 待接线 |
-| [三相异步电动机正反转运行](scenes/scene7.json) | 无线槽 | 待接线 |
+| [低压电工-低压配电箱安装接线](scenes/scene4.json) | 无线槽 | 待接线 |
+| [低压电工-单相电能表带照明设备接线](scenes/scene5.json) | 无线槽 | 待接线 |
+| [低压电工-三相异步电动机单向连续运转电路接线](scenes/scene6.json) | 无线槽 | 待接线 |
+| [低压电工-三相异步电动机正反转运行电路接线](scenes/scene7.json) | 无线槽 | 待接线 |
 | [测试 · 工业机器人中级](scenes/ceshi1.json) | 无线槽 | 15 根导线、10 根气管 |
 | [测试 · 三相异步电动机正反转控制](scenes/ceshi2.json) | 有线槽 | 49 根导线 |
 
@@ -71,13 +71,13 @@ python -m http.server 8000 --bind 127.0.0.1
 
 要制作练习，先摆好器件，按需要保留或清除连线，导出 JSON。补上唯一的 `id`、`name` 和 `description`，保存到 `scenes/`，把文件名加入主配置的 `scenes` 数组。刷新后即可从元件库拖入。字段及完整示例见 [配置说明](配置说明.md) 第十三节。
 
-### 西门子 CPU 1214C 与普通 PLCSIM V16、V18、V20
+### 西门子 1214 与普通 PLCSIM
 
-1. 在运行 PLCSIM 的电脑上启动 [PLCBridge.exe](PLCBridge.exe) 1.5 或更高版本。从托盘选择「打开在线仿真」进入 [leng1990.com](https://leng1990.com/)，也可继续使用「打开仿真系统」或本机网页服务（[8000](http://127.0.0.1:8000/) 或 [8001](http://127.0.0.1:8001/)）。通信程序可先于 PLCSIM 启动。
-2. 在博途中将硬件组态和程序下载到普通 S7-PLCSIM，切到 RUN。在网页中拖入 [CPU 1214C DC/DC/DC](components/electrical/siemens_cpu1214c.json)，接好 CPU 和输出组的 24 V 电源。
+1. 在运行 PLCSIM 的电脑上启动 [PLCBridge.exe](PLCBridge.exe) 1.7。程序自动查找并连接本机虚拟 CPU，可以先于 PLCSIM 启动。支持 V16、V18 和 V20，V17 为试验性兼容，尚未完成实机联调。
+2. 在博途中将硬件组态和程序下载到普通 S7-PLCSIM，切到 RUN。右键托盘图标，确认目标 CPU 显示「等待连接」。用浏览器打开 [leng1990.com](https://leng1990.com/) 或本机仿真网页，拖入 [西门子 1214](components/electrical/siemens_cpu1214c.json)（CPU 1214C DC/DC/DC），接好 CPU 和输出组的 24 V 电源。
 3. 右键网页 PLC，将 IP 设为虚拟 CPU 的 X1 地址。核对 DI、DQ、AI 的起始字节，点击 IP 下方的「连接」。首次联机若浏览器请求访问本地网络，确认网站为 `https://leng1990.com` 后允许。成功后显示「已连接」，RUN 灯反映虚拟 CPU 的运行状态，即使没有 Q 输出也可亮起。
 
-在线使用时，每位学生的浏览器直接与本机 PLCBridge 交换 I/O。不同电脑可以使用相同的虚拟 CPU 地址。连接失败时，将鼠标停在「连接」上查看提示，详见[联机说明](plcsim/README.md)。
+每位学生的浏览器直接与本机 PLCBridge 交换 I/O。不同电脑可以使用相同的虚拟 CPU 地址。网页接入后，托盘对应行显示「已联机」。网页断开时，通信程序请求将该会话写过的输入清零一次，随后保留仿真器连接，等候下次接入。等待期间不会改写 PLCSIM 输入。详见[联机说明](plcsim/README.md)。
 
 **起始字节要与博途硬件组态和程序变量一致。** 例如将 DQ 起始字节设为 2 后，第一个输出端对应 `Q2.0`。只改网页地址不会移动博途的输出。DI 和 DQ 各占 2 字节，允许从 0～1022 开始。AI 占 4 字节，允许从 0～1020 开始。DI 与 AI 不能重叠。
 
@@ -93,9 +93,26 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ### 器件和练习示例
 
-「独立元件」按配置里的 `category` 分组。电源、断路器、熔断器、浪涌保护器、接触器、时间继电器、热继电器、按钮、传感器、端子排、仪表、电动机、气动模块和十字工作台均可独立放置。标有 `singleton` 的器件在同一盘面只允许放置一个。
+「独立元件」按配置里的 `category` 分组。电源、断路器、熔断器、浪涌保护器、接触器、时间继电器、热继电器、按钮、传感器、端子排、仪表、电动机、气动模块、十字工作台和提取安装单元均可独立放置。标有 `singleton` 的器件在同一盘面只允许放置一个。
 
 **可调直流电源**　下方从左到右为 PE、N、L，上方为 −V、−V、+V、+V，同极端子内部相连。L、N 接入交流 220 V 后自动输出直流 24 V，DC OK 亮绿灯。点击 +V ADJ 旋钮或右键打开参数面板，可在 24–28 V 范围内调压。仿真不设额定输出电流或功率上限。输出短路时亮红灯并停止供电，排除短路后点击指示灯复位。
+
+**电位器**　在「其它」中选择[电位器](components/electrical/potentiometer.json)。1、3 为固定端，2 为滑动端。沿刻度拖动，或按住旋钮中心上下拖动。鼠标悬停在旋钮上时，滚轮每次调节 1 个百分点。旋钮获得焦点后，方向键可微调，`Home` 和 `End` 可移到两端。右键可设置总阻值（10 Ω～1 MΩ）和位置（0～100%）。断电后用万用表测量，顺时针旋转时 1–2 阻值增大，2–3 阻值减小。
+
+做模拟量练习时，给西门子 1214 单独供电 24 V。另取「直流电源」设为 10 V，正端接 3，负端接 1 和 PLC 的 2M，滑动端 2 接 AI0。旋钮在 50% 时，悬停 AI0 可查看约 5 V 的输入电压及原始值。在[电位器与 1214 模拟量实训工程](output/电位器-1214模拟量实训.json)中，AI0 对应默认地址 IW64。理想 5 V 对应 13824，带载分压时可能读到约 13820。无需连接 PLCSIM 即可在网页上观察变化。
+
+**变压器**　[单相变压器](components/electrical/transformer_1p.json) 采用俯视图，矩形铁芯上下露出对称的红色外壳和铜绕组。上方 P1、P2 接输入，下方 S1、S2 接负载。铭牌从上到下显示输入电压、名称和输出电压。右键分别设置两侧额定电压，默认 380 V 输入、220 V 输出。输出短路锁定后，先排除短路，再点击铭牌中央复位。
+
+**多表接线**　新放置的电压表、电流表、电能表和变压器分别从 PV1、PA1、PJ1、TC1 开始编号。可右键改名。删除器件后其余名称保持不变，再放置时会使用空闲编号。 电压表和电流表自动识别交流、直流，直流读数带方向。电压表两端缺少共同参考电位时显示 `---`。
+
+| 仪表 | 接线或绑定 | 读数 |
+|---|---|---|
+| [电压表](components/electrical/voltmeter.json) | 两端并接被测支路 | 直流读数保留极性 |
+| [电流表](components/electrical/ammeter.json) | 串入被测支路 | 显示流经本表的电流 |
+| [电能表](components/electrical/electric_meter.json) | 1 接 L，2 到负载，3 接 N，4 到负载，3 和 4 内部相通 | 显示正向有功功率和累计电能，重新导入工程后从零累计 |
+| [转速表](components/electrical/speed_meter.json) | 右键绑定电机 | 固定量程 −3000～+3000 rpm，正负号表示方向 |
+
+**按钮、指示灯与行程开关**　[按钮模块](components/electrical/button_module_8.json)和[指示灯模块](components/electrical/indicator_module_8.json)的前四路共用 COM，后四路各用一对独立端子。[行程开关](components/electrical/limit_switch.json)的 NO 为常开、NC 为常闭，点击滚轮可强制动作或解除强制。
 
 **家用照明与插座**　灯泡默认交流 220 V、40 W，带灯管的镇流器默认交流 220 V、18 W。镇流器与灯管间的四根线固定连接，顶部开放两个电源端子。插座顶部的 N、PE、L 端子与对应插孔恒连，插孔仅供测量。可配合单控开关、双控开关、零排和地排练习。
 
@@ -118,6 +135,15 @@ python -m http.server 8000 --bind 127.0.0.1
 | KT4 | 红 | 红 | 1 秒 |
 | KT5 | 红 | 绿 | 8 秒 |
 | KT6 | 红 | 黄 | 3 秒 |
+
+**选择对应的灯态时序**　上表是六只时间继电器的设计举例，标称周期为 24 秒。另有两套独立练习。
+
+| 配套资料 | 控制方式 | 标称周期与阶段 |
+|---|---|---|
+| [红绿灯实训手册](output/红绿灯实训手册/00_使用说明.md) | KA 自锁和四只时间继电器 | 12 秒，东西绿 4 秒、东西黄 2 秒、南北绿 4 秒、南北黄 2 秒 |
+| [Traffic.scl 联调程序](plcsim/test-programs/IO.md) | 西门子 1214 与 PLCSIM | 18 秒，每个方向依次经历全红 1 秒、绿灯 6 秒、黄灯 2 秒 |
+
+实训附件保存在本地 `output/` 目录中。若只有网页，可按上面的接线说明搭建练习。
 
 ## 测量与排故
 
@@ -180,6 +206,9 @@ python -m http.server 8000 --bind 127.0.0.1
 - 单线圈阀用电气 `loads` 的状态键驱动气动 `contacts.when`。双线圈阀通过 `pneumatic.valves` 描述阀位、进气口和线圈映射。有压时单侧得电换向，双侧同时得电触发冲突告警。正常失电保持阀位，冲突后两侧失电且有压时回到默认位。
 - 气缸由 `pneumatic.cylinders` 配置，可包含多个单作用或双作用单元。`ports` 指定运动目标，`equalBehavior` 和 `noAirTarget` 分别处理等压、失压。位置按行程时间积分并限制在 0 至 1。
 - 十字工作台分别绑定 X、Y 轴电机。工作台和气缸提供 `relative-position` 能力。磁性传感器按绑定单元的位置、检测容差、直流供电极性和 NPN/PNP 型号驱动输出。行程开关可用相同的位置来源控制触点。
+- [提取安装单元](PP站使用说明.md)的输送带按绑定电机的转速和方向运行。上料端按极性接直流 24 V，每个有效上升沿尝试放入一个空壳。六个气口分别控制横移、升降、挡停和真空。只有 X、Z、S 三个机构提供相对位置。
+- [光电传感器](components/electrical/photoelectric_sensor.json)绑定 B1 上料位、B2 装配位或 B3 出料位。模块报告光束是否被遮挡，传感器按常开或常闭决定输出。接线盘上绿灯表示供电，红灯表示输出有效。
+- [空气压力传感器](components/electrical/pressure_sensor.json)可读气源、调压阀的出气压力或提取安装单元的吸盘真空度。红、蓝线分别接直流正、负端。读数在设定窗口内时黑线导通，窗口外白线导通。失电或绑定无效时两路都断开。测正压时记得更改默认的负压窗口。
 
 ### 故障如何生效
 
@@ -202,8 +231,10 @@ python -m http.server 8000 --bind 127.0.0.1
 | `js/project-io.js`、`undo.js` | 工程读写、跨器件引用、撤回和恢复 |
 | `js/fault-manager.js`、`multimeter.js`、`param-panel.js` | 故障候选与诊断、表笔与测量、参数编辑和绑定 |
 | [js/components.js](js/components.js)、[js/components/](js/components/) | 器件类的统一导出入口、工厂、能力协议及各类器件 |
-| `js/table3d.js`、`js/three.global.js` | 十字工作台 3D 视窗和本地 Three.js 库 |
-| [tests/](tests/) | 接线、场景替换、断路器和浪涌保护器回归测试 |
+| [十字工作台模型](js/table-model.js)、[3D 视窗](js/table3d.js) | 双轴工作台建模、相机与显示 |
+| [提取安装模型](js/pp-model.js)、[物理模拟](js/pp-physics.js)、[3D 视窗](js/pp-station3d.js) | 物料输送、碰撞、吸取和装配，使用本地 Three.js 与 cannon-es |
+| [PLC 通信](js/plcsim-link.js)、[PLCBridge](plcsim/README.md) | 网页 PLC 与本机虚拟 CPU 的会话和 I/O 交换 |
+| [tests/](tests/) | 电气、接线、场景、仪表、电位器、PLC 及提取安装单元回归测试 |
 
 ### 新增器件
 
@@ -226,7 +257,7 @@ python -m http.server 8000 --bind 127.0.0.1
 当现有配置无法描述新的数值模型、状态机或外部资源时，在 [js/components/](js/components/) 扩展器件类。
 
 - [ComponentInstance](js/components/component-base.js) 管理 DOM、拖动、端子对、触点时序及数值支路。覆写 `scan(graph, ctx)` 时先调用 `super.scan(graph, ctx)`。阻抗统一从 `_branchZ()` 取得，动态负载实现 `_computedLoadImpedance(key)`。参数改变后需要重算的缓存放在 `onParamsChanged()`。
-- [能力注册表](js/components/capabilities.js) 定义 `power`、`speed`、`trip`、`pressure-source` 和 `relative-position` 的方法契约。新增能力时登记描述和方法，在提供者类的 `static capabilities` 里声明并实现。消费者通过 `hasCapability()` 或绑定参数的 `allow` 选择目标。
+- [能力注册表](js/components/capabilities.js) 定义 `power`、`speed`、`trip`、`pressure-source`、`relative-position`、`photoelectric` 和 `pressure` 的方法契约。新增能力时登记描述和方法，在提供者类的 `static capabilities` 里声明并实现。消费者通过 `hasCapability()` 或绑定参数的 `allow` 选择目标。
 - 在 [器件工厂](js/components/index.js) 导入并导出新类，登记到 `CLASS_MAP`。`ComponentFactory.create()` 会检查类名和能力契约。器件告警通过 `collectAlerts()` 汇总。销毁器件和万用表时释放全局事件监听器、定时器及 3D 资源。
 - 在模块中从 [globals.js](js/globals.js) 导入 `G`，访问 `G.app`、`G.panel`、`G.wiring`、`G.config`、`G.faultManager`、`G.solveResult` 和 `G.pneumatics`。扫描函数的第一个参数是连通图。
 
@@ -237,6 +268,9 @@ python -m http.server 8000 --bind 127.0.0.1
 | `motor-device.js`、`indicator.js`、`meter-devices.js` | 电动机、指示灯与照明负载、测量仪表 |
 | `pneumatic-devices.js`、`cylinder.js` | 气源、调压阀、电磁阀、气缸与多单元执行模块 |
 | `magnetic-sensor.js`、`limit-switch.js`、`slide-table.js` | 磁性传感器、行程开关、十字工作台 |
+| `potentiometer.js`、`nameplate.js` | 电位器的分段电阻与端点连通、仪表和变压器的自动编号 |
+| `pp-station.js`、`station-sensors.js` | 提取安装单元、光电检测与压力窗口输出 |
+| `plc-device.js` | 西门子 1214 的端子、输入采样和输出驱动 |
 
 ### 修改盘面和存档时的约定
 
@@ -253,6 +287,8 @@ python -m http.server 8000 --bind 127.0.0.1
 ```sh
 node --test --test-isolation=none "tests/*.test.mjs"
 ```
+
+上述命令只运行 `*.test.mjs`，无需启动 PLCSIM。需要联调时，另见 [PLCBridge 开发与验证](plcsim/src/DEVELOPMENT.md)。
 
 修改界面后，还应在浏览器中检查缩放、两种布局的接线预览、场景拖入和撤回。配置加载失败时，检查文件名大小写、JSON 语法、场景和器件 ID、端子引用以及 `class` 注册情况。
 

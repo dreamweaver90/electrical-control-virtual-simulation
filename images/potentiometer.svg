@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="212" viewBox="0 0 156 212" font-family="Arial,sans-serif" text-anchor="middle">
+  <title>线性电位器，2 为滑动端</title>
+  <defs>
+    <linearGradient id="plate" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e3e9ed"/>
+    </linearGradient>
+    <linearGradient id="steel" x2=".35" y2="1">
+      <stop stop-color="#e9f0f4"/><stop offset=".34" stop-color="#8997a1"/>
+      <stop offset=".62" stop-color="#f8fbfe"/><stop offset="1" stop-color="#71808e"/>
+    </linearGradient>
+    <linearGradient id="knob" x1=".3" y1="0" x2=".65" y2="1">
+      <stop stop-color="#414a53"/><stop offset=".48" stop-color="#242a30"/><stop offset="1" stop-color="#15191e"/>
+    </linearGradient>
+    <g id="scale" stroke="#293c4b">
+      <path d="M0 -43V-51" stroke-width="2"/>
+      <path id="tick" d="M0 -44V-48" stroke-width="1.4"/>
+      <use href="#tick" transform="rotate(13.5)"/>
+      <use href="#tick" transform="rotate(27)"/>
+      <use href="#tick" transform="rotate(40.5)"/>
+      <use href="#tick" transform="rotate(54)"/>
+    </g>
+    <g id="jack">
+      <circle r="10" fill="currentColor" stroke="#253440" stroke-width="1.2"/>
+      <circle r="7.5" fill="url(#steel)" stroke="#172432" stroke-width=".8"/>
+      <circle r="5.3" fill="#101924" stroke="#e1e6e9" stroke-width=".6"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="154" height="210" rx="7" fill="url(#plate)" stroke="#99a9b6" stroke-width="1.5"/>
+  <path d="M2 25V8Q2 2 8 2H148Q154 2 154 8V25Z" fill="#293f51"/>
+  <g transform="translate(78 96)">
+    <use href="#scale" transform="rotate(-135)"/>
+    <use href="#scale" transform="rotate(-67.5)"/>
+    <use href="#scale"/>
+    <use href="#scale" transform="rotate(67.5)"/>
+    <path d="M0 -43V-51" transform="rotate(135)" stroke="#293c4b" stroke-width="2"/>
+    <path d="M-28.28 28.28A40 40 0 1 1 28.28 28.28" fill="none" stroke="#147fb5" stroke-width="2.5"/>
+    <circle cy="2" r="36" fill="#20374b" opacity=".2"/>
+    <circle r="36" fill="url(#steel)" stroke="#515e68"/>
+    <circle r="32" fill="#11161c" stroke="#c9d2d8"/>
+    <circle r="29" stroke="#58616a" stroke-width="3" fill="none" stroke-dasharray="1.6 2.54"/>
+    <circle r="26" fill="url(#knob)" stroke="#0b1116" stroke-width="1.5"/>
+    <path d="M-23 -6A24 24 0 0 1 21 -11" fill="none" stroke="#697681" stroke-width=".8"/>
+  </g>
+  <g fill="#213647" font-size="11" font-weight="bold">
+    <text x="35" y="143">0</text><text x="21" y="77">25</text><text x="78" y="40">50</text>
+    <text x="135" y="77">75</text><text x="121" y="143">100</text>
+  </g>
+  <g stroke="#31475a" stroke-width="1.5" fill="none">
+    <path d="M27 181V160H56M100 160H129V181M56 155H100V165H56Z"/>
+    <path d="M78 180V166M74 171L78 166L82 171"/>
+  </g>
+  <use href="#jack" color="#455766" x="27" y="185"/>
+  <use href="#jack" color="#138ac3" x="78" y="185"/>
+  <use href="#jack" color="#455766" x="129" y="185"/>
+  <g fill="#213647" font-size="12" font-weight="bold">
+    <text x="27" y="207">1</text><text x="78" y="207" fill="#076395">2</text><text x="129" y="207">3</text>
+  </g>
+</svg>

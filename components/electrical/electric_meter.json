@@ -15,12 +15,22 @@
     "width": 200,
     "height": 160
   },
+  "params": [
+    {
+      "id": "name",
+      "label": "名称",
+      "type": "text",
+      "default": "",
+      "adjustable": true,
+      "display": { "x": 123, "y": 19, "fontSize": 13, "class": "device-name wide" }
+    }
+  ],
   "image": [
     {
       "id": "default",
       "x": 0,
       "y": 0,
-      "string": "<div><svg xmlns='http://www.w3.org/2000/svg' width='200' height='160' viewBox='0 0 200 160'><rect x='5' y='5' width='190' height='118' rx='8' fill='#fdfdfd' stroke='#333' stroke-width='2'/><rect x='15' y='16' width='170' height='40' rx='4' fill='#1a1a2e'/><text data-mv='p' x='80' y='36' font-size='16' fill='#7cfc00' text-anchor='end' dominant-baseline='middle' font-family='monospace'>---</text><text x='178' y='36' font-size='12' fill='#7cfc00' text-anchor='end' dominant-baseline='middle'>kW</text><rect x='15' y='64' width='170' height='40' rx='4' fill='#1a1a2e'/><text data-mv='e' x='80' y='84' font-size='16' fill='#7cfc00' text-anchor='end' dominant-baseline='middle' font-family='monospace'>0.00</text><text x='178' y='84' font-size='12' fill='#7cfc00' text-anchor='end' dominant-baseline='middle'>kWh</text><circle cx='30' cy='140' r='7' fill='#e74c3c' stroke='#c0392b' stroke-width='1.5'/><circle cx='75' cy='140' r='7' fill='#e74c3c' stroke='#c0392b' stroke-width='1.5'/><circle cx='120' cy='140' r='7' fill='#3498db' stroke='#2980b9' stroke-width='1.5'/><circle cx='165' cy='140' r='7' fill='#3498db' stroke='#2980b9' stroke-width='1.5'/><text x='30' y='131' font-size='9' fill='#333' text-anchor='middle'>1</text><text x='75' y='131' font-size='9' fill='#333' text-anchor='middle'>2</text><text x='120' y='131' font-size='9' fill='#333' text-anchor='middle'>3</text><text x='165' y='131' font-size='9' fill='#333' text-anchor='middle'>4</text></svg></div>"
+      "string": "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='160' viewBox='0 0 200 160' font-family='Arial,sans-serif' font-weight='bold' font-size='18' fill='#102e2a'><image href='images/electric_meter.svg' width='200' height='160'/><g text-anchor='end'><text data-mv='p' x='139' y='56'>---</text><text data-mv='e' x='139' y='85'>0.00000</text></g></svg>"
     }
   ],
   "terminals": {

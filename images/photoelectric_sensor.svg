@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="200" viewBox="0 0 92 200">
+  <title>反射式光电开关</title>
+  <desc>左上红灯指示输出，右上绿灯指示供电。中间为发射、接收镜头，下侧为两个安装孔和三芯电缆。</desc>
+  <defs>
+    <linearGradient id="case" x1="0" x2=".85" y2="1">
+      <stop stop-color="#27282b"/><stop offset=".13" stop-color="#545458"/>
+      <stop offset=".32" stop-color="#28282a"/><stop offset=".78" stop-color="#161719"/>
+      <stop offset=".94" stop-color="#353638"/><stop offset="1" stop-color="#151518"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#363639"/><stop offset=".035" stop-color="#7a7775"/>
+      <stop offset=".09" stop-color="#2b2c2c"/><stop offset=".17" stop-color="#0a090b"/>
+      <stop offset=".86" stop-color="#242428"/><stop offset="1" stop-color="#101013"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".12" y1="0" x2=".65" y2="1">
+      <stop stop-color="#ffb5a1"/><stop offset=".15" stop-color="#8e3935"/>
+      <stop offset=".4" stop-color="#351216"/><stop offset=".72" stop-color="#ad4a43"/>
+      <stop offset="1" stop-color="#541921"/>
+    </linearGradient>
+    <linearGradient id="shaft">
+      <stop stop-color="#101114"/><stop offset=".2" stop-color="#35363a"/>
+      <stop offset=".34" stop-color="#4b4b4d"/><stop offset=".63" stop-color="#282829"/>
+      <stop offset=".93" stop-color="#121315"/><stop offset="1" stop-color="#070709"/>
+    </linearGradient>
+    <linearGradient id="steel" x1=".29" y1="0" x2=".71" y2="1">
+      <stop stop-color="#2d2d2e"/><stop offset=".16" stop-color="#767574"/>
+      <stop offset=".38" stop-color="#eeeae6"/><stop offset=".47" stop-color="#888784"/>
+      <stop offset=".62" stop-color="#3d3b3c"/><stop offset=".82" stop-color="#e3ded6"/>
+      <stop offset="1" stop-color="#979594"/>
+    </linearGradient>
+    <linearGradient id="copper">
+      <stop stop-color="#934521"/><stop offset=".36" stop-color="#ffddb1"/>
+      <stop offset=".66" stop-color="#eaa365"/><stop offset="1" stop-color="#893918"/>
+    </linearGradient>
+    <radialGradient id="window" cx=".49" cy=".32" r=".77">
+      <stop stop-color="#9e171a"/><stop offset=".38" stop-color="#741016"/>
+      <stop offset=".78" stop-color="#40090e"/><stop offset="1" stop-color="#24080f"/>
+    </radialGradient>
+    <linearGradient id="glaze" x1=".16" x2=".82" y2="1">
+      <stop stop-color="#ffe1d5" stop-opacity=".19"/><stop offset=".27" stop-color="#ffa499" stop-opacity=".025"/>
+      <stop offset=".5" stop-color="#ff5c55" stop-opacity=".045"/><stop offset=".51" stop-color="#f06051" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#ef4e4a" stop-opacity=".035"/><stop offset="1" stop-color="#ffa59c" stop-opacity=".13"/>
+    </linearGradient>
+    <radialGradient id="optic" cx=".45" cy=".33" r=".68">
+      <stop stop-color="#eb4a34"/><stop offset=".3" stop-color="#b01313"/>
+      <stop offset=".63" stop-color="#690309"/><stop offset=".84" stop-color="#3d0208"/>
+      <stop offset="1" stop-color="#ff3a28"/>
+    </radialGradient>
+    <radialGradient id="sensor" cx=".59" cy=".54" r=".52">
+      <stop stop-color="#7d1420"/><stop offset=".43" stop-color="#48070f"/>
+      <stop offset=".77" stop-color="#1b060c"/><stop offset="1" stop-color="#ad1b20"/>
+    </radialGradient>
+    <path id="cover" d="M9 112V21Q9 9 21 9H70Q82 9 82 21V112Q82 115 79 115H66Q57 115 57 125V138H34V125Q34 115 25 115H12Q9 115 9 112Z"/>
+    <g id="mount" fill-rule="evenodd">
+      <path fill="#08080a" d="M-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/>
+      <path fill="url(#steel)" d="M-8.8 0a8.8 8.8 0 1 0 17.6 0a8.8 8.8 0 1 0-17.6 0M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/>
+      <path d="M-6 0a6 6 0 0 1 12 0" fill="none" stroke="#171617" stroke-width="1.4"/>
+      <path d="M-6.4 1a6.5 6.5 0 0 0 12.8 0" fill="none" stroke="#fff" stroke-width=".85"/>
+    </g>
+    <g id="socket">
+      <circle r="6.4" fill="#200509" stroke="#b44e41" stroke-width=".85"/>
+      <circle r="5.2" fill="#15171b" stroke="#000" stroke-width="1.3"/>
+      <path d="M-3.7-1A4 4 0 0 1 1-3.7" stroke="#ffede6" stroke-opacity=".44" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="terminal">
+      <rect x="-1.85" y="174" width="3.7" height="11" fill="url(#copper)"/>
+      <circle cy="184" r="4.9" fill="#b36a32" stroke="#703716" stroke-width=".9"/>
+      <circle cy="183.8" r="3.75" fill="#e79d55" stroke="#fbc88b" stroke-width=".8"/>
+      <path d="M-3 183a3 3 0 0 1 3-2" fill="none" stroke="#fff1d1"/>
+    </g>
+    <g id="smd">
+      <rect x="-3.4" y="-1.6" width="6.8" height="3.2" rx=".5" fill="#e43a34"/>
+      <path d="M-2-1.6h4v3.2h-4z" fill="#45070c"/>
+    </g>
+  </defs>
+
+  <!-- 原有端子中心，蓝线 0 V，红线正极，黑线输出。 -->
+  <use href="#terminal" x="18"/><use href="#terminal" x="46"/><use href="#terminal" x="74"/>
+  <g fill="none" stroke-width="5.9">
+    <path d="M41 151C41 166 18 160 18 176" stroke="#155ab0"/>
+    <path d="M46 151V176" stroke="#cf2520"/>
+    <path d="M51 151C51 166 74 160 74 176" stroke="#141519"/>
+  </g>
+  <g fill="none" stroke-width="1.3">
+    <path d="M39.8 153C39.8 164 16.8 159 16.8 175" stroke="#5aacf2"/>
+    <path d="M44.8 153V175" stroke="#ff7560"/>
+    <path d="M49.8 153C49.8 166 72.8 161 72.8 175" stroke="#515459"/>
+  </g>
+  <path d="M37 134H55V155Q46 157 37 155Z" fill="url(#shaft)" stroke="#121114"/>
+  <rect x="35" y="136" width="22" height="13" rx="2" fill="url(#shaft)" stroke="#100f12"/>
+  <path d="M36 143H56M36 146H56M37.6 150H54" stroke="#0a090c" stroke-width="1.2"/>
+  <path d="M37 144H44M37 147H44" stroke="#65656b" stroke-width=".7"/>
+
+  <!-- 注塑外壳和贯通的安装孔。 -->
+  <path fill="url(#edge)" stroke="#0d0d0f" stroke-width="1" fill-rule="evenodd"
+        d="M5 131V18Q5 3 21 3H71Q87 3 87 19V131Q87 140 78 140H14Q5 140 5 131Z
+           M14 127a6 6 0 1 0 12 0a6 6 0 1 0-12 0M65 127a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/>
+  <path d="M7 19Q7 5 21 5H70Q82 5 85 15" stroke="#939291" stroke-width="1" fill="none"/>
+  <path fill="url(#case)" stroke="#18181a" stroke-width="1" fill-rule="evenodd"
+        d="M5.5 132V21Q5.5 6.5 20 6.5H71Q84.5 6.5 84.5 21V132Q84.5 139 78 139H12Q5.5 139 5.5 132Z
+           M13 127a7 7 0 1 0 14 0a7 7 0 1 0-14 0M64 127a7 7 0 1 0 14 0a7 7 0 1 0-14 0"/>
+  <path d="M6.8 118V20Q7 9 17 8" stroke="#96918f" fill="none" opacity=".48"/>
+  <use href="#mount" x="20" y="127"/><use href="#mount" x="71" y="127"/>
+
+  <!-- 红色透光盖板下的电路与光学器件。 -->
+  <use href="#cover" fill="url(#window)" stroke="#080408" stroke-width="3.4"/>
+  <g fill="none" stroke="#df3936" stroke-width=".8" opacity=".42">
+    <path d="M14 34V69L26 81V91H32L41 100V119L46 124V134M18 34V51L28 61V71M28 36V54L33 59"/>
+    <path d="M77 35V54L69 62V71L63 77V89L54 98M73 33V45L64 54V58M60 34V52L57 55M14 84H20L30 94H35"/>
+    <path d="M75 111V97L67 89H57M73 110H60L52 118V133M12 110H23L36 123V133"/>
+  </g>
+  <g opacity=".65">
+    <use href="#smd" x="22" y="39"/><use href="#smd" x="22" y="44"/><use href="#smd" x="22" y="49"/>
+    <use href="#smd" x="68" y="41"/><use href="#smd" x="68" y="46"/>
+    <use href="#smd" x="22" y="81"/><use href="#smd" x="22" y="86"/>
+    <use href="#smd" x="68" y="83"/><use href="#smd" x="68" y="88"/>
+    <path fill="#29070c" d="M17 56H27V69H17ZM64 57H74V73H64ZM15 96H27V107H15ZM59 99H69V108H59Z"/>
+    <path d="M15 57V69M29 57V69M62 58V72M76 58V72M14 97V107M28 97V107" stroke="#eb3932" stroke-width="2" stroke-dasharray="1.2 2"/>
+    <path fill="#e34139" d="M14 75H19V79H14ZM65 76H76V79H65ZM71 98H77V101H71ZM33 102H37V109H33Z"/>
+    <circle cx="46" cy="122" r="5" fill="#3e0a0c" stroke="#9a2628" stroke-width="1.5"/>
+    <path d="M42 122H50M46 118V126" stroke="#b12d29" stroke-width="1.4"/>
+  </g>
+  <path d="M12 85H26C32 85 32 97 45.5 97S59 85 65 85H79V111H12Z" fill="#26070d" fill-opacity=".24" stroke="#d14b43" stroke-opacity=".55" stroke-width=".7"/>
+  <rect x="34.25" y="36" width="22.5" height="56" rx="11.25" fill="#300308" stroke="#df4233" stroke-width="1.1"/>
+  <rect x="36" y="37" width="19" height="53" rx="9.5" fill="#21030a" stroke="#120106" stroke-width="1.3"/>
+  <path d="M38 50V78M53 49V77" stroke="#a62421" opacity=".52"/>
+  <circle cx="45.5" cy="48" r="8.4" fill="url(#optic)" stroke="#520304" stroke-width="1.2"/>
+  <circle cx="45.5" cy="48" r="4" fill="#ea2c1d" fill-opacity=".56"/>
+  <path d="M40 46Q42 41 48 42" stroke="#ffa58a" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <circle cx="45.5" cy="79" r="8.3" fill="url(#sensor)" stroke="#61080a" stroke-width="1.2"/>
+  <path d="M40 77Q42 72 48 73M45 85Q50 85 51 81" fill="none" stroke="#ff8c74" stroke-width="1.3" stroke-linecap="round"/>
+  <circle cx="48" cy="81" r="1.5" fill="#f85237"/>
+  <use href="#cover" fill="url(#glaze)" stroke="url(#rim)" stroke-width="1.15"/>
+  <path d="M10.5 45V21Q10.5 10.5 22 10.5H65" fill="none" stroke="#ffd0b3" stroke-width=".8" opacity=".55"/>
+  <path d="M11 20Q11 11 21 11H53L11 51Z" fill="#ffe5db" opacity=".04"/>
+  <path d="M78 31V106" fill="none" stroke="#ff7970" stroke-width=".9" opacity=".28"/>
+  <!-- 指示灯的熄灭状态，点亮时由器件的两个独立图层覆盖。 -->
+  <use href="#socket" x="23" y="19"/><use href="#socket" x="68" y="19"/>
+  <g text-anchor="middle" font-family="Arial,sans-serif" font-size="8.4" font-weight="bold" fill="#ffe4da">
+    <text x="23" y="34">OUT</text><text x="68" y="34">PWR</text>
+  </g>
+</svg>

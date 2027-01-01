@@ -18,9 +18,9 @@
       "action": "toggle",
       "state": "pushed_1",
       "tips": "SB1 自复位按钮",
-      "x": 125,
-      "y": 54,
-      "r": 15
+      "x": 115,
+      "y": 64,
+      "r": 17
     },
     {
       "id": "b2",
@@ -28,9 +28,9 @@
       "action": "toggle",
       "state": "pushed_2",
       "tips": "SB2 自复位按钮",
-      "x": 125,
-      "y": 98,
-      "r": 15
+      "x": 115,
+      "y": 108,
+      "r": 17
     },
     {
       "id": "b3",
@@ -38,9 +38,9 @@
       "action": "toggle",
       "state": "pushed_3",
       "tips": "SB3 自复位按钮",
-      "x": 125,
-      "y": 142,
-      "r": 15
+      "x": 115,
+      "y": 152,
+      "r": 17
     },
     {
       "id": "b4",
@@ -48,9 +48,9 @@
       "action": "toggle",
       "state": "pushed_4",
       "tips": "SB4 自复位按钮",
-      "x": 125,
-      "y": 186,
-      "r": 15
+      "x": 115,
+      "y": 196,
+      "r": 17
     },
     {
       "id": "s1",
@@ -58,9 +58,9 @@
       "action": "toggle",
       "state": "pushed_5",
       "tips": "SB5 自保持按钮",
-      "x": 125,
-      "y": 278,
-      "r": 15
+      "x": 115,
+      "y": 288,
+      "r": 17
     },
     {
       "id": "s2",
@@ -68,9 +68,9 @@
       "action": "toggle",
       "state": "pushed_6",
       "tips": "SB6 自保持按钮",
-      "x": 125,
-      "y": 322,
-      "r": 15
+      "x": 115,
+      "y": 332,
+      "r": 17
     },
     {
       "id": "s3",
@@ -78,9 +78,9 @@
       "action": "toggle",
       "state": "pushed_7",
       "tips": "SB7 自保持按钮",
-      "x": 125,
-      "y": 366,
-      "r": 15
+      "x": 115,
+      "y": 376,
+      "r": 17
     },
     {
       "id": "s4",
@@ -88,9 +88,9 @@
       "action": "toggle",
       "state": "pushed_8",
       "tips": "SB8 自保持按钮",
-      "x": 125,
-      "y": 410,
-      "r": 15
+      "x": 115,
+      "y": 420,
+      "r": 17
     }
   ],
   "terminalHitRadius": 12,
@@ -98,68 +98,68 @@
     "width": 250,
     "height": 450
   },
-  "thumbnail": "<div><svg xmlns='http://www.w3.org/2000/svg' width='125' height='225' viewBox='0 0 250 450'><rect x='0' y='0' width='250' height='450' fill='#f6f4e8'/><path d='M215 64 V226 H21' stroke='#999' stroke-width='2' fill='none'/><rect x='107' y='42' width='36' height='12' fill='#2e7d32'/><rect x='107' y='86' width='36' height='12' fill='#2e7d32'/><rect x='107' y='130' width='36' height='12' fill='#2e7d32'/><rect x='107' y='174' width='36' height='12' fill='#2e7d32'/><rect x='107' y='266' width='36' height='12' fill='#2e7d32'/><rect x='107' y='310' width='36' height='12' fill='#2e7d32'/><rect x='107' y='354' width='36' height='12' fill='#2e7d32'/><rect x='107' y='398' width='36' height='12' fill='#2e7d32'/><circle cx='15' cy='64' r='6' fill='#fff' stroke='#999' stroke-width='2'/><circle cx='15' cy='108' r='6' fill='#fff' stroke='#999' stroke-width='2'/><circle cx='15' cy='152' r='6' fill='#fff' stroke='#999' stroke-width='2'/><circle cx='15' cy='196' r='6' fill='#fff' stroke='#999' stroke-width='2'/><circle cx='15' cy='226' r='6' fill='#fff' stroke='#999' stroke-width='2'/><circle cx='15' cy='288' r='6' fill='#fff' stroke='#999' stroke-width='2'/><circle cx='215' cy='288' r='6' fill='#fff' stroke='#999' stroke-width='2'/><circle cx='15' cy='332' r='6' fill='#fff' stroke='#999' stroke-width='2'/><circle cx='215' cy='332' r='6' fill='#fff' stroke='#999' stroke-width='2'/><circle cx='15' cy='376' r='6' fill='#fff' stroke='#999' stroke-width='2'/><circle cx='215' cy='376' r='6' fill='#fff' stroke='#999' stroke-width='2'/><circle cx='15' cy='420' r='6' fill='#fff' stroke='#999' stroke-width='2'/><circle cx='215' cy='420' r='6' fill='#fff' stroke='#999' stroke-width='2'/></svg></div>",
+  "thumbnail": "<img src='images/button_module_8.svg' width='125' height='225'>",
   "image": [
     {
       "id": "default",
       "x": 0,
       "y": 0,
-      "string": "<div><svg xmlns='http://www.w3.org/2000/svg' width='250' height='450' viewBox='0 0 250 450'><rect x='0' y='0' width='250' height='450' fill='#f6f4e8'/><path d='M215 64 V226 H21' stroke='#000' stroke-width='1.5' fill='none'/><text x='178' y='218' font-size='13' fill='#333' text-anchor='middle'>COM</text><rect x='107' y='42' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/><circle cx='104' cy='64' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><circle cx='146' cy='64' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><line x1='21' y1='64' x2='99.5' y2='64' stroke='#000' stroke-width='1.5'/><line x1='150.5' y1='64' x2='215' y2='64' stroke='#000' stroke-width='1.5'/><rect x='107' y='86' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/><circle cx='104' cy='108' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><circle cx='146' cy='108' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><line x1='21' y1='108' x2='99.5' y2='108' stroke='#000' stroke-width='1.5'/><line x1='150.5' y1='108' x2='215' y2='108' stroke='#000' stroke-width='1.5'/><rect x='107' y='130' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/><circle cx='104' cy='152' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><circle cx='146' cy='152' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><line x1='21' y1='152' x2='99.5' y2='152' stroke='#000' stroke-width='1.5'/><line x1='150.5' y1='152' x2='215' y2='152' stroke='#000' stroke-width='1.5'/><rect x='107' y='174' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/><circle cx='104' cy='196' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><circle cx='146' cy='196' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><line x1='21' y1='196' x2='99.5' y2='196' stroke='#000' stroke-width='1.5'/><line x1='150.5' y1='196' x2='215' y2='196' stroke='#000' stroke-width='1.5'/><rect x='107' y='266' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/><circle cx='104' cy='288' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><circle cx='146' cy='288' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><line x1='21' y1='288' x2='99.5' y2='288' stroke='#000' stroke-width='1.5'/><line x1='150.5' y1='288' x2='209' y2='288' stroke='#000' stroke-width='1.5'/><rect x='107' y='310' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/><circle cx='104' cy='332' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><circle cx='146' cy='332' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><line x1='21' y1='332' x2='99.5' y2='332' stroke='#000' stroke-width='1.5'/><line x1='150.5' y1='332' x2='209' y2='332' stroke='#000' stroke-width='1.5'/><rect x='107' y='354' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/><circle cx='104' cy='376' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><circle cx='146' cy='376' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><line x1='21' y1='376' x2='99.5' y2='376' stroke='#000' stroke-width='1.5'/><line x1='150.5' y1='376' x2='209' y2='376' stroke='#000' stroke-width='1.5'/><rect x='107' y='398' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/><circle cx='104' cy='420' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><circle cx='146' cy='420' r='4.5' fill='#fff' stroke='#333' stroke-width='1.5'/><line x1='21' y1='420' x2='99.5' y2='420' stroke='#000' stroke-width='1.5'/><line x1='150.5' y1='420' x2='209' y2='420' stroke='#000' stroke-width='1.5'/><circle cx='15' cy='64' r='6' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='15' cy='108' r='6' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='15' cy='152' r='6' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='15' cy='196' r='6' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='15' cy='226' r='6' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='15' cy='288' r='6' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='215' cy='288' r='6' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='15' cy='332' r='6' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='215' cy='332' r='6' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='15' cy='376' r='6' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='215' cy='376' r='6' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='15' cy='420' r='6' fill='#fff' stroke='#333' stroke-width='2'/><circle cx='215' cy='420' r='6' fill='#fff' stroke='#333' stroke-width='2'/></svg></div>"
+      "string": "<img src='images/button_module_8.svg' width='250' height='450'>"
     },
     {
       "id": "b1_down",
       "x": 0,
       "y": 0,
-      "string": "<div><svg xmlns='http://www.w3.org/2000/svg' width='250' height='450' viewBox='0 0 250 450'><rect x='105' y='39' width='40' height='22' fill='#f6f4e8'/><rect x='107' y='48' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/></svg></div>",
+      "string": "<div style='position:absolute;left:101px;top:50px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 50% 64%,#198457,#065737 64%,#162d27 72%);box-shadow:inset 0 3px 5px #0c231d'></div><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 450'><g transform='translate(61 64)'><rect x='-16' y='-11' width='32' height='15' fill='#f6f8fa'/><path d='M-16 0H16' stroke='#334352' stroke-width='1.5'/><path d='M-12 0H12' stroke='#067443' stroke-width='2.5'/><circle cx='-12' r='2.8' fill='#067443'/><circle cx='12' r='2.8' fill='#067443'/></g></svg>",
       "bind": "pushed_1"
     },
     {
       "id": "b2_down",
       "x": 0,
       "y": 0,
-      "string": "<div><svg xmlns='http://www.w3.org/2000/svg' width='250' height='450' viewBox='0 0 250 450'><rect x='105' y='83' width='40' height='22' fill='#f6f4e8'/><rect x='107' y='92' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/></svg></div>",
+      "string": "<div style='position:absolute;left:101px;top:94px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 50% 64%,#198457,#065737 64%,#162d27 72%);box-shadow:inset 0 3px 5px #0c231d'></div><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 450'><g transform='translate(61 108)'><rect x='-16' y='-11' width='32' height='15' fill='#f6f8fa'/><path d='M-16 0H16' stroke='#334352' stroke-width='1.5'/><path d='M-12 0H12' stroke='#067443' stroke-width='2.5'/><circle cx='-12' r='2.8' fill='#067443'/><circle cx='12' r='2.8' fill='#067443'/></g></svg>",
       "bind": "pushed_2"
     },
     {
       "id": "b3_down",
       "x": 0,
       "y": 0,
-      "string": "<div><svg xmlns='http://www.w3.org/2000/svg' width='250' height='450' viewBox='0 0 250 450'><rect x='105' y='127' width='40' height='22' fill='#f6f4e8'/><rect x='107' y='136' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/></svg></div>",
+      "string": "<div style='position:absolute;left:101px;top:138px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 50% 64%,#198457,#065737 64%,#162d27 72%);box-shadow:inset 0 3px 5px #0c231d'></div><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 450'><g transform='translate(61 152)'><rect x='-16' y='-11' width='32' height='15' fill='#f6f8fa'/><path d='M-16 0H16' stroke='#334352' stroke-width='1.5'/><path d='M-12 0H12' stroke='#067443' stroke-width='2.5'/><circle cx='-12' r='2.8' fill='#067443'/><circle cx='12' r='2.8' fill='#067443'/></g></svg>",
       "bind": "pushed_3"
     },
     {
       "id": "b4_down",
       "x": 0,
       "y": 0,
-      "string": "<div><svg xmlns='http://www.w3.org/2000/svg' width='250' height='450' viewBox='0 0 250 450'><rect x='105' y='171' width='40' height='22' fill='#f6f4e8'/><rect x='107' y='180' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/></svg></div>",
+      "string": "<div style='position:absolute;left:101px;top:182px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 50% 64%,#198457,#065737 64%,#162d27 72%);box-shadow:inset 0 3px 5px #0c231d'></div><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 450'><g transform='translate(61 196)'><rect x='-16' y='-11' width='32' height='15' fill='#f6f8fa'/><path d='M-16 0H16' stroke='#334352' stroke-width='1.5'/><path d='M-12 0H12' stroke='#067443' stroke-width='2.5'/><circle cx='-12' r='2.8' fill='#067443'/><circle cx='12' r='2.8' fill='#067443'/></g></svg>",
       "bind": "pushed_4"
     },
     {
       "id": "s1_down",
       "x": 0,
       "y": 0,
-      "string": "<div><svg xmlns='http://www.w3.org/2000/svg' width='250' height='450' viewBox='0 0 250 450'><rect x='105' y='263' width='40' height='22' fill='#f6f4e8'/><rect x='107' y='272' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/></svg></div>",
+      "string": "<div style='position:absolute;left:101px;top:274px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 50% 64%,#198457,#065737 64%,#162d27 72%);box-shadow:inset 0 3px 5px #0c231d'></div><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 450'><g transform='translate(61 288)'><rect x='-16' y='-11' width='32' height='15' fill='#f6f8fa'/><path d='M-16 0H16' stroke='#334352' stroke-width='1.5'/><path d='M-12 0H12' stroke='#067443' stroke-width='2.5'/><circle cx='-12' r='2.8' fill='#067443'/><circle cx='12' r='2.8' fill='#067443'/></g></svg>",
       "bind": "pushed_5"
     },
     {
       "id": "s2_down",
       "x": 0,
       "y": 0,
-      "string": "<div><svg xmlns='http://www.w3.org/2000/svg' width='250' height='450' viewBox='0 0 250 450'><rect x='105' y='307' width='40' height='22' fill='#f6f4e8'/><rect x='107' y='316' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/></svg></div>",
+      "string": "<div style='position:absolute;left:101px;top:318px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 50% 64%,#198457,#065737 64%,#162d27 72%);box-shadow:inset 0 3px 5px #0c231d'></div><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 450'><g transform='translate(61 332)'><rect x='-16' y='-11' width='32' height='15' fill='#f6f8fa'/><path d='M-16 0H16' stroke='#334352' stroke-width='1.5'/><path d='M-12 0H12' stroke='#067443' stroke-width='2.5'/><circle cx='-12' r='2.8' fill='#067443'/><circle cx='12' r='2.8' fill='#067443'/></g></svg>",
       "bind": "pushed_6"
     },
     {
       "id": "s3_down",
       "x": 0,
       "y": 0,
-      "string": "<div><svg xmlns='http://www.w3.org/2000/svg' width='250' height='450' viewBox='0 0 250 450'><rect x='105' y='351' width='40' height='22' fill='#f6f4e8'/><rect x='107' y='360' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/></svg></div>",
+      "string": "<div style='position:absolute;left:101px;top:362px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 50% 64%,#198457,#065737 64%,#162d27 72%);box-shadow:inset 0 3px 5px #0c231d'></div><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 450'><g transform='translate(61 376)'><rect x='-16' y='-11' width='32' height='15' fill='#f6f8fa'/><path d='M-16 0H16' stroke='#334352' stroke-width='1.5'/><path d='M-12 0H12' stroke='#067443' stroke-width='2.5'/><circle cx='-12' r='2.8' fill='#067443'/><circle cx='12' r='2.8' fill='#067443'/></g></svg>",
       "bind": "pushed_7"
     },
     {
       "id": "s4_down",
       "x": 0,
       "y": 0,
-      "string": "<div><svg xmlns='http://www.w3.org/2000/svg' width='250' height='450' viewBox='0 0 250 450'><rect x='105' y='395' width='40' height='22' fill='#f6f4e8'/><rect x='107' y='404' width='36' height='12' rx='2' fill='#2e7d32' stroke='#1b5e20'/></svg></div>",
+      "string": "<div style='position:absolute;left:101px;top:406px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 50% 64%,#198457,#065737 64%,#162d27 72%);box-shadow:inset 0 3px 5px #0c231d'></div><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 450'><g transform='translate(61 420)'><rect x='-16' y='-11' width='32' height='15' fill='#f6f8fa'/><path d='M-16 0H16' stroke='#334352' stroke-width='1.5'/><path d='M-12 0H12' stroke='#067443' stroke-width='2.5'/><circle cx='-12' r='2.8' fill='#067443'/><circle cx='12' r='2.8' fill='#067443'/></g></svg>",
       "bind": "pushed_8"
     }
   ],
@@ -404,9 +404,10 @@
       "default": "SB1",
       "adjustable": true,
       "display": {
-        "x": 186,
-        "y": 48,
-        "fontSize": 13
+        "x": 173,
+        "y": 52,
+        "fontSize": 13,
+        "color": "#173341"
       }
     },
     {
@@ -416,9 +417,10 @@
       "default": "SB2",
       "adjustable": true,
       "display": {
-        "x": 186,
-        "y": 92,
-        "fontSize": 13
+        "x": 173,
+        "y": 96,
+        "fontSize": 13,
+        "color": "#173341"
       }
     },
     {
@@ -428,9 +430,10 @@
       "default": "SB3",
       "adjustable": true,
       "display": {
-        "x": 186,
-        "y": 136,
-        "fontSize": 13
+        "x": 173,
+        "y": 140,
+        "fontSize": 13,
+        "color": "#173341"
       }
     },
     {
@@ -440,9 +443,10 @@
       "default": "SB4",
       "adjustable": true,
       "display": {
-        "x": 186,
-        "y": 180,
-        "fontSize": 13
+        "x": 173,
+        "y": 184,
+        "fontSize": 13,
+        "color": "#173341"
       }
     },
     {
@@ -452,9 +456,10 @@
       "default": "SB5",
       "adjustable": true,
       "display": {
-        "x": 186,
-        "y": 272,
-        "fontSize": 13
+        "x": 173,
+        "y": 276,
+        "fontSize": 13,
+        "color": "#173341"
       }
     },
     {
@@ -464,9 +469,10 @@
       "default": "SB6",
       "adjustable": true,
       "display": {
-        "x": 186,
-        "y": 316,
-        "fontSize": 13
+        "x": 173,
+        "y": 320,
+        "fontSize": 13,
+        "color": "#173341"
       }
     },
     {
@@ -476,9 +482,10 @@
       "default": "SB7",
       "adjustable": true,
       "display": {
-        "x": 186,
-        "y": 360,
-        "fontSize": 13
+        "x": 173,
+        "y": 364,
+        "fontSize": 13,
+        "color": "#173341"
       }
     },
     {
@@ -488,9 +495,10 @@
       "default": "SB8",
       "adjustable": true,
       "display": {
-        "x": 186,
-        "y": 404,
-        "fontSize": 13
+        "x": 173,
+        "y": 408,
+        "fontSize": 13,
+        "color": "#173341"
       }
     },
     {

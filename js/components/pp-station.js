@@ -1,96 +1,122 @@
-/** PP 站。仿真仅在气路扫描阶段推进，3D 窗关闭时仍可接线、读传感器。 */
+/** 所有机械与物料状态在扫描阶段更新。关闭 3D 窗不影响信号和碰撞。 */
 import { CylinderInstance } from './cylinder.js';
 import { G } from '../globals.js';
-import { conveyor } from '../pp-model.js';
+import { PPPhysics, initialState, beams, feed, refill, conveyor } from '../pp-physics.js';
 import { openStationWindow } from '../pp-station3d.js';
-
-const {travel: beltLength, radius, stopWidth, releaseAt} = conveyor;
-// 挡块的入口侧和出口侧分别限制正、反向输送，工件中心必须避开一个半径。
-const reverseStop = 0.5 + (2 * radius + stopWidth) / beltLength;
-
-const outputs = [
-  ['part', '工件位置 · 0 入口 / 0.5 装配 / 1 出口'],
-  ['entry', 'B1 入口有料'],
-  ['center', 'B2 装配到位'],
-  ['exit', 'B3 出口有料'],
-  ['holding', '吸盘吸附到位'],
-  ['installed', '嵌件已装入'],
-];
+import { dcInput } from './station-sensors.js';
 
 export class PPStationInstance extends CylinderInstance {
-  constructor(def, rowIndex) {
-    super(def, rowIndex);
-    this.vacPort = this.terminals.find(t => t.id === 'vac');
+  static capabilities = ['relative-position','photoelectric','pressure'];
+
+  constructor(def,rowIndex) {
+    super(def,rowIndex);
+    const pin = id => this.terminals.find(t => t.id===id);
+    this.vacPort = pin('vac');
+    this.plus = pin('feed_pos');
+    this.minus = pin('feed_neg');
+    Object.assign(this.params,initialState());
+    this.physics = new PPPhysics(this.params);
   }
 
-  relativePositions() {
-    return super.relativePositions().concat(outputs.map(([posKey, label]) => ({
-      label, posKey, position: Number(this.params[posKey]),
-    })));
+  // relativePositions 继承气缸实现，仅返回 X、Z、S。
+  photoelectricPoints() {
+    return beams.map(({label,key})=>({label,detected:this.params[key]}));
   }
 
-  scanPneumatic(pn, ctx) {
-    const motor = G.panel?.instances.get(this.params.beltMotor);
-    this.advance(pn, ctx, motor?.getSpeed?.() || 0);
+  pressurePoints() {
+    return [{label:'真空吸盘',mpa:this.params.pressure}];
   }
 
-  // 独立预览也通过此入口给定转速与各端口气压，不向接线盘注入演示信号。
-  advance(pn, ctx, rpm) {
+  onParamsChanged() {
     const p = this.params;
-    super.scanPneumatic(pn, ctx);
-    p.vacuum = pn.pressureOf(this.vacPort) > 0;
-    const travel = rpm / 1000 * ctx.dt / (p.travelTime || 6);
-    // 皮带持续运行。端部为接料位，挡停时允许皮带在壳体下打滑。
-    p.phase = (p.phase + travel) % 1;
-    let next = Math.min(1, Math.max(0, p.part + travel));
-    // 壳体横跨挡块时，提前断气也要等壳体通过后才能完全复位。
-    if (p.part > 0.5 && p.part < reverseStop) p.gate = Math.max(p.gate, releaseAt);
-    if (p.gate < releaseAt) {
-      if (p.part <= 0.5) next = Math.min(next, 0.5);
-      if (p.part >= reverseStop) next = Math.max(next, reverseStop);
+    if (Object.hasOwn(p,'part')) {
+      // 早期单壳体工程：0～1 的旧位置仅在导入时换算一次。
+      p.line = [{x:(p.part-0.5)*conveyor.travel,installed:!!p.installed}];
+      p.stock = p.holding || p.installed || p.dropped ? 4 : 5;
+      delete p.part;
+      delete p.installed;
+      delete p.dropped;
     }
-    p.part = next;
-    // B1、B3 看壳体是否覆盖端点，B2 要求中心与装配轴线相差不超过 2 mm。
-    const distance = p.part * beltLength;
-    const eps = 1e-9;  // mm，避免积分舍入把恰在边界上的工件判到区外
-    p.entry = distance <= radius + eps;
-    p.center = Math.abs(distance - beltLength / 2) <= 2 + eps;
-    p.exit = distance >= beltLength - radius - eps;
-
-    const down = p.lift >= 0.99;
-    const atSlide = p.slide <= 0.01 && down;
-    if (p.holding && !p.vacuum) {
-      if (p.slide >= 0.99 && down && p.center) p.installed = true;
-      else if (!atSlide) p.dropped = true;
-      p.holding = false;
-    } else if (p.vacuum && atSlide && !p.installed && !p.dropped) {
-      p.holding = true;
-    }
-    this.refreshDisplay();
-    this.view?.update(p, rpm);
+    this.physics = new PPPhysics(p);
   }
 
-  loadPart() {
-    if (this.params.holding) {
-      G.app?.showToast('请先释放吸盘上的嵌件', 'warn');
-      return;
-    }
-    Object.assign(this.params, { part: 0, entry: true, center: false, exit: false,
-      installed: false, dropped: false });
+  setFeedSignal(high) {
+    const rising = high && !this.params.feedHigh;
+    this.params.feedHigh = high;
+    return rising && feed(this.params);
+  }
+
+  scan(graph,ctx) {
+    super.scan(graph,ctx);
+    const high = dcInput(ctx.solve,this.plus,this.minus);
+    const changed = high !== this.params.feedHigh;
+    this.setFeedSignal(high);
+    return changed;
+  }
+
+  scanPneumatic(pn,ctx) {
+    const motor = G.panel?.instances.get(this.params.beltMotor);
+    this.advance(pn,ctx,motor?.getSpeed?.() || 0);
+  }
+
+  // 试运行页给定气压和转速，复用接线盘的物理扫描。
+  advance(pn,ctx,rpm) {
+    const previousSlide = this.params.slide;
+    const supply = pn.pressureOf(this.vacPort);
+    // 同一拍松开真空并移轴时，先按松开瞬间的坐标释放，再更新气缸。
+    if (this.params.holding && !supply) this.physics.release(this.params);
+    super.scanPneumatic(pn,ctx);
+    this.physics.advance(this.params,ctx.dt,rpm,supply,previousSlide);
+    this.refreshDisplay();
+    this.view?.update(this.params,rpm);
+  }
+
+  refillCaps() {
+    refill(this.params);
     this.refreshDisplay();
     this.view?.update(this.params);
   }
 
-  handleZoneAction(id, action, phase) {
-    if (phase !== 'down') return;
-    if (action === 'view3d') this.view ? this.destroy() : this.open3D();
-    else if (action === 'load') this.loadPart();
-    else super.handleZoneAction(id, action, phase);
+  resetStation() {
+    // 外部接线和配置保留，输入保持高电平时不制造额外上升沿。
+    Object.assign(this.params,initialState(),{feedHigh:this.params.feedHigh});
+    this.physics = new PPPhysics(this.params);
+    this.refreshDisplay();
+    this.view?.update(this.params);
+  }
+
+  refreshDisplay() {
+    super.refreshDisplay();
+    const svg = this._imageLayers?.[0]?.el.querySelector('svg');
+    if (!svg || !this.params.line) return;
+    const signature = this.params.line.map(b=>Math.round(b.x)+':'+Number(b.installed)).join(',');
+    if (this._card === svg && signature === this._signature) return;
+    this._card = svg;
+    this._signature = signature;
+    const ns = 'http://www.w3.org/2000/svg';
+    const g = svg.querySelector('[data-line]') || document.createElementNS(ns,'g');
+    g.setAttribute('data-line','');
+    g.replaceChildren(...this.params.line.map(b=>{
+      const circle = document.createElementNS(ns,'circle');
+      circle.setAttribute('cx',134 + b.x*92/156);
+      circle.setAttribute('cy',88);
+      circle.setAttribute('r',7);
+      circle.setAttribute('stroke','#ff644c');
+      circle.setAttribute('stroke-width',3);
+      circle.setAttribute('fill',b.installed ? '#75cfff' : '#192e41');
+      return circle;
+    }));
+    if (!g.parentNode) svg.appendChild(g);
+  }
+
+  handleZoneAction(id,action,phase) {
+    if (action === 'view3d' && phase === 'down') this.view ? this.destroy() : this.open3D();
+    else super.handleZoneAction(id,action,phase);
   }
 
   open3D() {
     if (this.view) return;
-    this.view = openStationWindow(this.displayName(), () => this.destroy(), () => this.loadPart());
+    this.view = openStationWindow(this.displayName(),()=>this.destroy(),()=>this.refillCaps(),()=>this.resetStation());
     this.view.update(this.params);
   }
 
@@ -99,4 +125,3 @@ export class PPStationInstance extends CylinderInstance {
     this.view = null;
   }
 }
-

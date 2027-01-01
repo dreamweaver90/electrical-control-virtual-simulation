@@ -208,6 +208,14 @@ body {
 }
 /* 空文本标签（如未填名称）不显示 */
 .component-card .comp-text-label:empty { display: none; }
+.component-card .comp-text-label.device-name {
+  max-width: 88px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #fff;
+  font-weight: 600;
+}
+.component-card .comp-text-label.device-name.wide { max-width: 134px; }
 .component-card .comp-label {
   color: #555; margin-top: 2px; text-align: center;
   max-width: 120px; min-width: 30px;
@@ -488,6 +496,11 @@ body.panel-dragging .term-dot:hover { background: transparent !important; }
   cursor: pointer; line-height: 1; padding: 0 6px; border-radius: 6px;
 }
 .table3d-close:hover { color: #fff; background: #d64550; }
+.table3d-pose {
+  border: 0; border-radius: 5px; padding: 5px 10px; margin-right: 6px;
+  color: #e5eff7; background: #364656; font: inherit; font-size: 12px; cursor: pointer;
+}
+.table3d-pose:hover { background: #465c70; }
 .table3d-canvas-wrap { flex: 1; position: relative; min-height: 0; }
 .table3d-canvas { display: block; width: 100%; height: 100%; cursor: grab; }
 .table3d-canvas:active { cursor: grabbing; }

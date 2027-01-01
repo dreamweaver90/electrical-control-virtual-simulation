@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" font-family="Arial,Microsoft YaHei,sans-serif">
+  <defs>
+    <linearGradient id="case" x2="0" y2="1">
+      <stop stop-color="#f5f8fa"/><stop offset=".94" stop-color="#dfe6eb"/><stop offset="1" stop-color="#bbc6d0"/>
+    </linearGradient>
+    <linearGradient id="lcd" x2=".15" y2="1">
+      <stop stop-color="#bed3ca"/><stop offset=".14" stop-color="#dcebe3"/><stop offset="1" stop-color="#cadfd5"/>
+    </linearGradient>
+    <g id="socket">
+      <circle r="10" fill="currentColor" stroke="#283742"/>
+      <circle r="7.2" fill="#b6bdc4" stroke="#131e27"/>
+      <circle r="5" fill="#101820" stroke="#f1f5f6" stroke-width=".8"/>
+    </g>
+  </defs>
+  <rect x="2" y="3" width="196" height="154" rx="7" fill="url(#case)" stroke="#8899a6" stroke-width="1.5"/>
+  <rect x="3" y="3" width="194" height="98" rx="6" fill="#293f51" stroke="#213444"/>
+  <path d="M49 10V28" stroke="#637889"/>
+  <text x="26" y="24" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">Wh</text>
+  <rect x="8" y="34" width="184" height="60" rx="4" fill="url(#lcd)" stroke="#122633" stroke-width="2"/>
+  <path d="M17 64H183" stroke="#aec4b9"/>
+  <g fill="#29473f" font-weight="bold" font-size="12" text-anchor="end">
+    <text x="181" y="54">kW</text>
+    <text x="181" y="83">kWh</text>
+  </g>
+  <g font-size="12" fill="#304253" text-anchor="middle" font-weight="bold">
+    <text x="30" y="120">1</text><text x="75" y="120">2</text>
+    <text x="120" y="120">3</text><text x="165" y="120">4</text>
+  </g>
+  <use href="#socket" x="30" y="140" color="#db483d"/>
+  <use href="#socket" x="75" y="140" color="#db483d"/>
+  <use href="#socket" x="120" y="140" color="#297db9"/>
+  <use href="#socket" x="165" y="140" color="#297db9"/>
+</svg>

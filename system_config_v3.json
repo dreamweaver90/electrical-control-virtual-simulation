@@ -137,6 +137,7 @@
     "electrical/speed_meter.json",
     "electrical/magnetic_sensor.json",
     "electrical/photoelectric_sensor.json",
+    "electrical/pressure_sensor.json",
     "electrical/limit_switch.json",
     "electrical/schneider_contactor_thermal.json",
     "pneumatic/pneumatic_source.json",
@@ -151,6 +152,7 @@
     "electrical/terminal_block_i1o2_6.json",
     "electrical/terminal_block_i1o2_12.json",
     "electrical/resistor.json",
+    "electrical/potentiometer.json",
     "electrical/resistor_3p.json",
     "electrical/delixi_ton.json",
     "electrical/delixi_tof.json"

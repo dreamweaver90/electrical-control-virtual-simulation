@@ -1,11 +1,11 @@
 /**
  * 虚拟接线仿真系统 — 气路器件（pneumatic-devices.js）
  *
- * PressureSourceInstance      气源（pressure-source 能力）：带开关 zone，出气端固定气压；
+ * PressureSourceInstance      气源（pressure-source、pressure）：带开关 zone，出气端固定气压；
  *                             无开关配置（无 switch 参数键）时 = 恒压气源。
  * PneumaticValveInstance      气路阀（一拖 N：手动气源开关 / 电磁阀 / 阀岛）：
  *                             位置状态机 + 气路触点（pneumatic contacts，when 驱动）配置化。
- * PressureRegulatorInstance   调压阀（pressure-source 能力，动态源）：出气 = min(设定, 进气)，
+ * PressureRegulatorInstance   调压阀（pressure-source、pressure，动态源）：出气 = min(设定, 进气)，
  *                             指针动画由 params.out_pressure（实际输出）驱动。
  *
  * 气路阀（PneumaticValveInstance）现行格式见本文件下方类注释（def.raw.pneumatic.valves 数组：
@@ -18,22 +18,28 @@ import { judgeCoilEntry } from './coil-judge.js';
    气源（pressure-source：恒压源）
    ================================================================ */
 export class PressureSourceInstance extends ComponentInstance {
-  static capabilities = ['pressure-source'];
+  static capabilities = ['pressure-source', 'pressure'];
 
   constructor(def, rowIndex) {
     super(def, rowIndex);
-    this.working = false;   // pressure-source 能力契约属性（scan 不参与，开关事件驱动）
     const src = def.raw && def.raw.pneumaticSource;
-    this._outletIds = (src && Array.isArray(src.outlets)) ? src.outlets : [];
+    const outlets = (src && Array.isArray(src.outlets)) ? src.outlets : [];
+    this._outTerms = outlets.map(id => this.terminals.find(t => t.id === id)).filter(Boolean);
     // 配置了 switch 参数键 = 带开关气源（开关闭合才出气）；无 = 恒压气源
     this._hasSwitch = Object.prototype.hasOwnProperty.call(this.params, 'switch');
-    this.working = this._hasSwitch ? !!this.params.switch : true;
+    this.onParamsChanged();
   }
 
   /** 出气端子（pressure-source 契约） */
-  outputTerminals() {
-    const tm = new Map(this.terminals.map(t => [t.id, t]));
-    return this._outletIds.map(id => tm.get(id)).filter(Boolean);
+  outputTerminals() { return this._outTerms; }
+
+  /** 气压传感器测量出气口所在气路的实际表压，包括并联气源的影响。 */
+  scanPneumatic(pn) {
+    this._outPressure = pn.pressureOf(this._outTerms[0]);
+  }
+
+  pressurePoints() {
+    return [{ label: '出气压力', mpa: this._outPressure }];
   }
 
   /** 出气气压 MPa（恒压源：params.pressure，与进气无关；inletP 恒为 null） */
@@ -50,13 +56,14 @@ export class PressureSourceInstance extends ComponentInstance {
       case 'off':    if (phase === 'down') this.params.switch = false; break;
       case 'press':  this.params.switch = phase === 'down';            break;
     }
-    if (this._hasSwitch) this.working = !!this.params.switch;
+    this.onParamsChanged();
     this.refreshDisplay();
   }
 
-  /** 参数面板写回（压力值变化）：working 与开关状态重新同步 */
+  /** 开关或设定改变时同步供气状态，下一次气路扫描按实际管路更新读数。 */
   onParamsChanged() {
-    if (this._hasSwitch) this.working = !!this.params.switch;
+    this.working = !this._hasSwitch || !!this.params.switch;
+    this._outPressure = this.working ? this.pressureValue() : 0;
   }
 }
 
@@ -168,7 +175,7 @@ export class PneumaticValveInstance extends ComponentInstance {
    调压阀（pressure-source：动态源，出气 = min(设定, 进气)）
    ================================================================ */
 export class PressureRegulatorInstance extends ComponentInstance {
-  static capabilities = ['pressure-source'];
+  static capabilities = ['pressure-source', 'pressure'];
 
   constructor(def, rowIndex) {
     super(def, rowIndex);
@@ -183,6 +190,11 @@ export class PressureRegulatorInstance extends ComponentInstance {
 
   /** 出气端子（pressure-source 契约）：全部出气端（可多个，等压） */
   outputTerminals() { return this._outTerms; }
+
+  /** 与指针共用气路扫描得到的实际出口压力。 */
+  pressurePoints() {
+    return [{ label: '出气压力', mpa: this.params.out_pressure }];
+  }
 
   /** 进气分量气压（computePneumatics 迭代中回调） */
   inletPressure(graph, pressure) {
